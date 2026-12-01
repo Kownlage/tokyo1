@@ -1,0 +1,20 @@
+{
+  "annotation": {
+    "fact": "Public elementary kids usually wear casual clothes, but almost all Japanese middle and high school students wear strict school uniforms. Randoseru are sturdy leather backpacks used for all 6 years of elementary school (~$350-$450).",
+    "title": "School Uniforms & Randoseru"
+  },
+  "background": "assets/bg_home_room.png",
+  "character": {
+    "name": "Yui",
+    "pose": "sleepy",
+    "sprite": "assets/sister_sleepy.png"
+  },
+  "day": 1,
+  "id": "day1-01",
+  "image_brief": "A red / black randoseru backpack on a school desk, close-up, no face",
+  "narration": "Ugh... I'm so sleepy... but I have to go to school! Good morning, Mom! Morning! Here's your breakfast—rice, miso soup, and grilled fish. Oh no! I'm gonna be late! Got my Randoseru!",
+  "narrator": "Yui",
+  "next": "day1-02",
+  "quiz": null,
+  "title": "Morning & Randoseru"
+}

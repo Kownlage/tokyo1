@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Japanese schools rarely hire janitors. Right after lunch, all students sweep and wipe down their own classrooms and hallways with rags (Soji).",
+    "title": "Lunch & Cleaning"
+  },
+  "background": "assets/bg_school_classroom.png",
+  "character": {
+    "name": "Yui",
+    "pose": "panic",
+    "sprite": "assets/sister_panic.png"
+  },
+  "day": 1,
+  "id": "day1-04",
+  "image_brief": "Children serving school lunch in a classroom, trays and serving bowls, faces not close-up",
+  "narration": "Time for class! Let's check today's schedule. Oh no, I forgot my pencil case! Ding-dong-dang-dong! Finally lunchtime, I'm starving!",
+  "narrator": "Yui",
+  "next": "day1-05",
+  "quiz": {
+    "question": "What is lunch like at a Japanese public elementary school?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Kyushoku school-provided meals served by students.",
+        "text": "Kyushoku — students wear white aprons and serve a school-provided meal to classmates"
+      },
+      {
+        "correct": false,
+        "explanation": "Actually, everyone eats the exact same school-provided meal!",
+        "text": "Bring a lunchbox from home every day"
+      },
+      {
+        "correct": false,
+        "explanation": "Japanese elementary schools don't have cafeterias!",
+        "text": "Buy food at a cafeteria"
+      }
+    ]
+  },
+  "title": "Lunch & Quiz #3"
+}

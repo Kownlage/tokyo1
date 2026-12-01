@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Students pin cloth name tags with their grade and class onto their shirts inside school. Zenkoshukai (School Assembly) involves sitting in Taiiku-zuwari (hugging knees).",
+    "title": "School Life & Assembly"
+  },
+  "background": "assets/bg_school_classroom.png",
+  "character": {
+    "name": "Yui",
+    "pose": "happy",
+    "sprite": "assets/sister_happy.png"
+  },
+  "day": 1,
+  "id": "day1-03",
+  "image_brief": "A row of uwabaki indoor shoes in a school shoe locker",
+  "narration": "Yay! We finally arrived! Oh my gosh!! We only have five minutes before the bell rings!! Everyone, line up! Today we have Zenkoshukai (School Assembly)! Ugh, Zenkoshukai... That's the worst!",
+  "narrator": "Yui",
+  "next": "day1-04",
+  "quiz": {
+    "question": "What must Japanese students do when entering the school building?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Changing into indoor shoes.",
+        "text": "Change into white indoor shoes (Uwabaki)"
+      },
+      {
+        "correct": false,
+        "explanation": "HEY! NO OUTDOOR SHOES INSIDE!! You got yelled at by a teacher!",
+        "text": "Walk in with outdoor shoes"
+      },
+      {
+        "correct": false,
+        "explanation": "PUT YOUR INDOOR SHOES ON RIGHT NOW!! Walking in socks is against school rules!",
+        "text": "Walk around in just socks"
+      }
+    ]
+  },
+  "title": "School Arrival & Quiz #2"
+}

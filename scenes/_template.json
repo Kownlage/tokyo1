@@ -1,0 +1,16 @@
+{
+  "annotation": {
+    "fact": "Japan: ~378,000 km², ~124 million people.",
+    "title": "Japan"
+  },
+  "background": "assets/bg/tokyo_aerial.jpg",
+  "character": null,
+  "day": 0,
+  "id": "prologue-03-tokyo",
+  "image_brief": "Tokyo skyline aerial, Tokyo Tower visible, bright summer",
+  "narration": "From up here, Japan is small enough to hold in one hand — and inside it, one family is about to start their day.",
+  "narrator": "god",
+  "next": "prologue-04-apartment",
+  "quiz": null,
+  "title": "Tokyo from above"
+}

@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Strict neighborhood school districts (Gakku) and walking in organized student groups without adults.",
+    "title": "Shudan Toko (Group Walking)"
+  },
+  "background": "assets/bg_home_room.png",
+  "character": {
+    "name": "Yui",
+    "pose": "randoseru",
+    "sprite": "assets/sister_randoseru.png"
+  },
+  "day": 1,
+  "id": "day1-02",
+  "image_brief": "Strict neighborhood school districts and walking in organized student groups without adults, bright saturated summer grade, Ghibli-like, no text",
+  "narration": "Alright, I'm off! Ittekimasu!",
+  "narrator": "Yui",
+  "next": "day1-03",
+  "quiz": {
+    "question": "How does she go to elementary school?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Walking in neighborhood groups.",
+        "text": "Walk in a group with neighborhood kids (Shudan Toko)"
+      },
+      {
+        "correct": false,
+        "explanation": "My public elementary school is right in my neighborhood—no train needed!",
+        "text": "Take the train alone"
+      },
+      {
+        "correct": false,
+        "explanation": "Public elementary schools don't have school buses, and driving kids to school is against the rules!",
+        "text": "School bus / Parent drop-off"
+      }
+    ]
+  },
+  "title": "Commute & Quiz #1"
+}

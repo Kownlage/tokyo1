@@ -1,0 +1,45 @@
+# NEXT.md — What to do now （今やること）
+
+> **Maiko's only command, every time:** `Read NEXT.md and do the current step, then update NEXT.md.`
+>
+> **No pasting.** Maiko never pastes a prompt. OpenCode reads `AGENTS.md`
+> automatically; `AGENTS.md` points to `game-docs/script.md` (the full prompt
+> + story, in one file) and `src/assets.ts` (all 61 media paths). Update the
+> prompt in exactly one place: `game-docs/script.md`. Never edit a prompt
+> inside `prompts/` — those files only point at `AGENTS.md` + `script.md`.
+
+## How this file works （このファイルの使い方）
+- `▶ CURRENT` marks the one step to do now. Do that step only.
+- When a step is done, the agent changes its marker to `✅ DONE`, moves `▶ CURRENT` to the next step, writes the date and a 3-line report under the finished step, and stops.
+- **Save after EVERY step (recommended, Maiko's choice):** after a step is finished AND checked, run `git add -A && git commit -m "<step name>: <what changed>" && git push` so that step is saved to GitHub. This is safer than a timed auto-save, which can push a half-finished, broken state. Never push before the step's check passes.
+- Maiko checks progress by reading this file — the topmost `▶ CURRENT` line is where the project is.
+- Never do two steps in one run unless the step itself says so.
+
+## Progress （進み具合）
+
+### Setup — assumed done （セットアップ済みのはず）
+- ✅ DONE — OpenCode installed, Gemini connected, project folder exists, `game-docs/` + `AGENTS.md` in place, first git commit made, Prologue test scene works.
+  - If any of this is NOT true, stop and tell Maiko — do not start Session 2.
+
+### Session 2 — Script + scenes data （台本と場面データ） — ~2.5–3 hours
+- ✅ DONE — **Step 2a: Day 1 scenes (Sister, quizzes #1–#5)** — pointer file: `prompts/session-2-script-scenes.md`, section 2a only. Branch `day1`.
+- ▶ CURRENT — **Step 2b: Day 2 scenes (Father, quizzes #6–#9 + 4 train facts)** — same pointer file, section 2b only. Branch `day2`.
+- ☐ TODO — Step 2c: Day 3 scenes (Brother, quizzes #10–#13 + finale) — same pointer file, section 2c only. Branch `day3`, then merge `day1 day2 day3` into main.
+
+### Session 3 — Images （画像） — ~2–3 hours
+- ☐ TODO — Step 3a: 1-image test first (Prologue Tokyo aerial) — pointer file: `prompts/session-3-images.md`, section 3a only. Branch `images`.
+- ☐ TODO — Step 3b: Backgrounds + quiz images, all 61 files in `src/assets.ts` — same pointer file, section 3b only.
+- ☐ TODO — Step 3c: Character sprites separately, in one run — same pointer file, section 3c only.
+
+### Session 4 — Engine + playtest （エンジンとテスト） — ~2 hours
+- ☐ TODO — Step 4a: Build the engine (`index.html`, 16:9, 5 mechanics) — pointer file: `prompts/session-4-engine-playtest.md`, section 4a only. Branch `engine`.
+- ☐ TODO — Step 4b: Full 85-scene playtest, by hand then Playwright — same pointer file, section 4b only. Then merge into main and `git tag v1`.
+
+### Session 5 — The video ONLY （動画は1本だけ） — ~1–1.5 hours
+- ☐ TODO — Step 5: Shinjuku crowd loop only (`shinjuku_crowd_video.mp4`) — pointer file: `prompts/session-5-videos.md`. Branch `videos`, then merge and `git tag v1-video`.
+
+### After v1 — Adjustment （完成してからの調整）
+- ☐ TODO — Adjust one thing at a time — pointer file: `prompts/adjust-one-thing.md`. One change, one commit, re-run the playtest after each one. Order: (1) image–description mismatches, (2) style drift, (3) narration wording, (4) quiz difficulty, (5) timing / motion.
+
+## Session reports （各ステップの報告 — 終わったらここに書く）
+- 2026-12-01 — Step 2a done. Created Day 1 scene files (`day1-01.json` to `day1-05.json`). Checked: each has `image_brief` and a quiz object where `script.md` specifies one.

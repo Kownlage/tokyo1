@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Japanese has 2,136 daily-use Kanji — 1,026 are drilled in elementary school. Elementary Juku typically runs from 5 PM to 9 PM.",
+    "title": "Kanji, Juku & Home"
+  },
+  "background": "assets/bg_home_room.png",
+  "character": {
+    "name": "Yui",
+    "pose": "happy",
+    "sprite": "assets/sister_happy.png"
+  },
+  "day": 1,
+  "id": "day1-05",
+  "image_brief": "A blackboard with kanji characters written on it, close-up",
+  "narration": "Oh no, a Kanji test?! I didn't study at all!! Sorry, I have Juku today! Phew, class is finally over! Look at the clock—it's already 9:00 PM! I gotta get home! I'm home! Tadaima!",
+  "narrator": "Yui",
+  "next": "day2-01",
+  "quiz": {
+    "question": "How many Kanji characters do students learn in elementary school alone (Grades 1–6)?",
+    "options": [
+      {
+        "correct": false,
+        "explanation": "Way more than 100!",
+        "text": "100"
+      },
+      {
+        "correct": false,
+        "explanation": "Keep going higher!",
+        "text": "500"
+      },
+      {
+        "correct": true,
+        "explanation": "Correct! About 1,026 Kanji!",
+        "text": "About 1,000 (1,026 Kanji!)"
+      }
+    ]
+  },
+  "title": "Kanji, Juku & Quizzes"
+}
