@@ -23,8 +23,8 @@
 
 ### Session 2 — Script + scenes data （台本と場面データ） — ~2.5–3 hours
 - ✅ DONE — **Step 2a: Day 1 scenes (Sister, quizzes #1–#5)** — pointer file: `prompts/session-2-script-scenes.md`, section 2a only. Branch `day1`.
-- ▶ CURRENT — **Step 2b: Day 2 scenes (Father, quizzes #6–#9 + 4 train facts)** — same pointer file, section 2b only. Branch `day2`.
-- ☐ TODO — Step 2c: Day 3 scenes (Brother, quizzes #10–#13 + finale) — same pointer file, section 2c only. Branch `day3`, then merge `day1 day2 day3` into main.
+- ✅ DONE — **Step 2b: Day 2 scenes (Father, quizzes #6–#9 + 4 train facts)** — same pointer file, section 2b only. Branch `day2`.
+- ▶ CURRENT — **Step 2c: Day 3 scenes (Brother, quizzes #10–#13 + finale)** — same pointer file, section 2c only. Branch `day3`, then merge `day1 day2 day3` into main.
 
 ### Session 3 — Images （画像） — ~2–3 hours
 - ☐ TODO — Step 3a: 1-image test first (Prologue Tokyo aerial) — pointer file: `prompts/session-3-images.md`, section 3a only. Branch `images`.
@@ -43,3 +43,4 @@
 
 ## Session reports （各ステップの報告 — 終わったらここに書く）
 - 2026-12-01 — Step 2a done. Created Day 1 scene files (`day1-01.json` to `day1-05.json`). Checked: each has `image_brief` and a quiz object where `script.md` specifies one.
+- 2026-12-01 — Step 2b done. Created Day 2 scene files (`day2-01.json` to `day2-03.json`). Checked: each has `image_brief` and quiz object for quizzes #6–#9.

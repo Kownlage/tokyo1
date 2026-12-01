@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Kamiza is the seat of honor farthest from the entrance. Tokyo trains shut down around 12:30-1:00 AM, leading to overnight karaoke, internet cafes, or street recovery.",
+    "title": "Izakaya & Missing the Last Train"
+  },
+  "background": "assets/bg_izakaya.png",
+  "character": {
+    "name": "Kenji",
+    "pose": "hangover",
+    "sprite": "assets/dad_hangover.png"
+  },
+  "day": 2,
+  "id": "day2-03",
+  "image_brief": "An izakaya interior at night, glasses and small dishes on a table, warm light",
+  "narration": "Where should the Boss sit at an Izakaya table? Oh no... Look at the time! We missed the last train (Shuden)!! Now we have to survive until 5 AM at a Nomikai or internet cafe!",
+  "narrator": "Kenji",
+  "next": "day3-01",
+  "quiz": {
+    "question": "Where should the Boss sit at an Izakaya table?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Kamiza is the seat farthest from the entrance.",
+        "text": "Kamiza — the seat farthest from the entrance"
+      },
+      {
+        "correct": false,
+        "explanation": "The seat near the door (Shimoza) is for juniors who handle orders and food!",
+        "text": "Shimoza — right next to the entrance"
+      },
+      {
+        "correct": false,
+        "explanation": "Japanese seating hierarchy is very strict!",
+        "text": "Anywhere randomly"
+      }
+    ]
+  },
+  "title": "Izakaya & Quiz #9"
+}
