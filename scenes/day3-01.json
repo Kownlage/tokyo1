@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "On-campus dorms are extremely rare at Japanese universities, and student parking lots basically don't exist. Most students commute ~1 hour by train.",
+    "title": "University Commute & Schedule"
+  },
+  "background": "assets/bg_home_room.png",
+  "character": {
+    "name": "Sora",
+    "pose": "sleepy",
+    "sprite": "assets/brother_sleepy.png"
+  },
+  "day": 3,
+  "id": "day3-01",
+  "image_brief": "Unlike U.S. colleges, on-campus dorms are extremely rare, bright saturated summer grade, Ghibli-like, no text",
+  "narration": "Ugh... I have an 8:50 AM lecture at university today. Time to commute!",
+  "narrator": "Sora",
+  "next": "day3-02",
+  "quiz": {
+    "question": "What is the average one-way commute time for a Japanese university student?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! About 1 hour (50–60 minutes).",
+        "text": "About 1 hour (50–60 minutes)"
+      },
+      {
+        "correct": false,
+        "explanation": "Most Japanese universities don't even have on-campus dorms!",
+        "text": "5–10 minutes from an on-campus dorm"
+      },
+      {
+        "correct": false,
+        "explanation": "Japanese universities don't have student parking lots!",
+        "text": "30 minutes by car"
+      }
+    ]
+  },
+  "title": "University Commute (Quiz #10)"
+}

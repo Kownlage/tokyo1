@@ -1,0 +1,34 @@
+{
+  "annotation": {
+    "fact": "Shinjuku Station holds the Guinness World Record for 3.5+ million daily passengers. Ignoring minor trips in dense crowds maintains flow and privacy.",
+    "title": "Shinjuku Station & Crowds"
+  },
+  "background": "assets/bg_shinjuku.png",
+  "character": {
+    "name": "Sora",
+    "pose": "panic",
+    "sprite": "assets/brother_panic.png"
+  },
+  "day": 3,
+  "id": "day3-02",
+  "image_brief": "Shibuya Scramble Crossing, wide shot, many people, daytime",
+  "narration": "Alright, I arrived 20 minutes early! Actually, it's my first time coming to Shinjuku—this place is massive! Whoa! Someone right over there just tripped and fell! Should I rush over to help them?!",
+  "narrator": "Sora",
+  "next": "day3-03",
+  "quiz": {
+    "question": "When someone lightly trips in crowded Shinjuku, what should you do?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Ignoring minor stumbles keeps traffic flowing and respects privacy.",
+        "text": "Ignore them & walk past smoothly without staring"
+      },
+      {
+        "correct": false,
+        "explanation": "If it's a serious injury, people help—but for a minor trip, rushing over blocks the massive crowd and embarrasses them!",
+        "text": "Rush over to help them up"
+      }
+    ]
+  },
+  "title": "Shinjuku Date & Quiz #11"
+}

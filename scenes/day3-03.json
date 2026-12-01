@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "Japanese convenience stores (Konbini) offer 24/7 food, bento, ATMs, and shipping services. Due to security and cost, Tokyo has almost no public street trash cans.",
+    "title": "Konbini & Trash Etiquette"
+  },
+  "background": "assets/bg_shinjuku.png",
+  "character": {
+    "name": "Sora",
+    "pose": "cool",
+    "sprite": "assets/brother_cool.png"
+  },
+  "day": 3,
+  "id": "day3-03",
+  "image_brief": "A clean Tokyo street with NO trash can visible, a person holding an empty drink bottle",
+  "narration": "Let's grab a quick snack at that Konbini! Japanese convenience stores are unbelievable! Munch, munch... Konbini food is SO good!! All done! Wait—where do we throw away our empty wrappers and cups?!",
+  "narrator": "Sora",
+  "next": "day3-04",
+  "quiz": {
+    "question": "What do you do with your trash on the streets of Tokyo?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Carry your trash home since public bins are rare.",
+        "text": "Put it in your bag and carry it home"
+      },
+      {
+        "correct": false,
+        "explanation": "Surprise!! There are actually almost NO public trash cans on the streets of Tokyo!!",
+        "text": "Throw it in a public street trash can"
+      },
+      {
+        "correct": false,
+        "explanation": "Never! Littering is a massive taboo in Japan!",
+        "text": "Litter it on the sidewalk"
+      }
+    ]
+  },
+  "title": "Konbini & Quiz #12"
+}

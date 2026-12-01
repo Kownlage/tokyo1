@@ -1,0 +1,39 @@
+{
+  "annotation": {
+    "fact": "'Tsuki ga kirei desu ne' (The moon is beautiful, isn't it?) is Natsume Soseki's famous indirect way of saying 'I love you'. Public displays of affection (PDA) are rare at Japanese train stations.",
+    "title": "Tsuki ga Kirei & Station Goodbye"
+  },
+  "background": "assets/bg_park_night.png",
+  "character": {
+    "name": "Sora",
+    "pose": "shy",
+    "sprite": "assets/brother_shy.png"
+  },
+  "day": 3,
+  "id": "day3-04",
+  "image_brief": "A full moon over a quiet park at night, two small figures on a bench, seen from behind",
+  "narration": "Today was the best day ever... Look how bright the moon is tonight. Yeah... 'Tsuki ga kirei desu ne'... At Shinjuku Station: Well, this is my train line! Thank you so much for today—see you next time! Time to say goodbye at the station... What should I do right now?!",
+  "narrator": "Sora",
+  "next": "finale",
+  "quiz": {
+    "question": "How should you say goodbye to your partner at a Japanese train station?",
+    "options": [
+      {
+        "correct": true,
+        "explanation": "Correct! Just wave goodbye — public displays of affection attract cold stares.",
+        "text": "Do nothing physical — just wave goodbye and say 'See you!'"
+      },
+      {
+        "correct": false,
+        "explanation": "WHOA!! Everybody at the station is staring at us like we're crazy, and she looks super embarrassed and disappointed!!",
+        "text": "Give her a big hug"
+      },
+      {
+        "correct": false,
+        "explanation": "DISASTER!! Kissing at a Japanese train station?! Everyone is glaring at us, and she's totally mortified!!",
+        "text": "Give her a goodbye kiss"
+      }
+    ]
+  },
+  "title": "Station Goodbye & Final Quiz #13"
+}
