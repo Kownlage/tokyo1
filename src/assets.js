@@ -43,9 +43,10 @@ const ASSETS = {
     },
   },
 
-  // 3. Prologue Photos & Floor Plans (4 files)
+  // 3. Prologue Photos & Floor Plans (5 files)
   prologue: {
     globeTokyo: "/assets/prologue_globe_tokyo.jpg",
+    tokyoAerial: "/assets/prologue_tokyo_aerial.jpg",
     madoriBase: "/assets/prologue_madori_base.png",
     madoriBathHighlight: "/assets/prologue_madori_bath_highlight.png",
     bunkBedReal: "/assets/prologue_bunk_bed_real.jpg",

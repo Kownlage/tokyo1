@@ -1,0 +1,16 @@
+{
+  "annotation": {
+    "fact": "Because Tokyo has very limited land and high rent, siblings often share a bedroom instead of getting private rooms. Bunk beds (nidan bed) are super common.",
+    "title": "Small Kids' Room & Bunk Beds"
+  },
+  "background": "/assets/prologue_bunk_bed_real.jpg",
+  "character": null,
+  "day": 0,
+  "id": "prologue-03",
+  "image_brief": "Small kids room and bunk beds (nidan bed)",
+  "narration": "Because Tokyo has very limited land and high rent, siblings often share a bedroom instead of getting private rooms. Bunk beds are super common!",
+  "narrator": "god",
+  "next": "day1-01",
+  "quiz": null,
+  "title": "Prologue: Bunk Beds"
+}

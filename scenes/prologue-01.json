@@ -1,0 +1,16 @@
+{
+  "annotation": {
+    "fact": "Japan is smaller than California, yet home to ~124 million people, with dense urban centers like Tokyo.",
+    "title": "Japan & Tokyo Skyline"
+  },
+  "background": "/assets/prologue_globe_tokyo.jpg",
+  "character": null,
+  "day": 0,
+  "id": "prologue-01",
+  "image_brief": "Earth from space, blue, day side, no text",
+  "narration": "From a view of the globe zooming into Japan, we enter the dense Tokyo skyline and approach a typical family apartment.",
+  "narrator": "god",
+  "next": "prologue-02",
+  "quiz": null,
+  "title": "Prologue: Zoom-In Intro"
+}

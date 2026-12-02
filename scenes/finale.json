@@ -1,0 +1,16 @@
+{
+  "annotation": {
+    "fact": "Thank you for joining our presentation on everyday life in Tokyo through one family.",
+    "title": "Thank You & Q&A"
+  },
+  "background": "/assets/bg_park_night.png",
+  "character": null,
+  "day": 3,
+  "id": "finale",
+  "image_brief": "A full moon over a quiet park at night",
+  "narration": "Thank You for Experiencing 3 Days in Tokyo! Questions?",
+  "narrator": "god",
+  "next": "prologue-01",
+  "quiz": null,
+  "title": "Finale: Q&A"
+}
