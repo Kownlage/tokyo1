@@ -1,0 +1,16 @@
+{
+  "annotation": {
+    "fact": "Instead of square feet, rooms are measured in Tatami mats—a standard 6-mat bedroom is only about 100 sq ft. In Japan, the bath/shower room and the toilet are completely separate rooms.",
+    "title": "Japanese 3LDK Floor Plan (Madori)"
+  },
+  "background": "/assets/prologue_madori_base.png",
+  "character": null,
+  "day": 0,
+  "id": "prologue-02",
+  "image_brief": "Typical Japanese 3LDK apartment floor plan",
+  "narration": "Here is a typical floor plan (Madori) for a Tokyo family of four plus a small indoor dog. Look at the highlighted areas—in Japan, the bath/shower room and the toilet are completely separate rooms!",
+  "narrator": "god",
+  "next": "prologue-03",
+  "quiz": null,
+  "title": "Prologue: 3LDK Floor Plan"
+}

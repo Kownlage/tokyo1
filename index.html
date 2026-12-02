@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Days in Tokyo: Everyday Life Through One Family</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 flex items-center justify-center min-h-screen p-2 md:p-6">
+
+  <!-- 16:9 Widescreen Container -->
+  <div id="game-container" class="relative w-full max-w-[1440px] aspect-video bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-800 flex flex-col select-none">
+    
+    <!-- Top Bar (Always Visible) -->
+    <header class="absolute top-0 left-0 right-0 h-16 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/60 z-30 flex items-center justify-between px-6">
+      <div class="flex items-center space-x-4">
+        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow">3 Days in Tokyo</span>
+        <span id="chapter-indicator" class="text-sm font-semibold text-slate-300">Prologue</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <!-- Quick Chapter Jump -->
+        <select id="chapter-jump" class="bg-slate-800 text-slate-200 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="0">Prologue</option>
+          <option value="3">Day 1: Sister</option>
+          <option value="8">Day 2: Father</option>
+          <option value="11">Day 3: Brother</option>
+          <option value="15">Finale (Q&A)</option>
+        </select>
+        <div class="text-xs font-medium text-indigo-400 animate-pulse bg-indigo-950/60 px-3 py-1.5 rounded-lg border border-indigo-800/50">
+          ▶ Click Anywhere / Space to Advance
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main id="viewport" class="relative flex-1 w-full h-full overflow-hidden flex flex-col justify-end cursor-pointer" onclick="handleAdvance()">
+      
+      <!-- Background Image -->
+      <div id="background-layer" class="absolute inset-0 z-0 bg-slate-900 flex items-center justify-center">
+        <img id="bg-img" src="" alt="Background" class="w-full h-full object-cover transition-transform duration-1000 scale-105" onerror="handleImageError(this, 'Background image')">
+      </div>
+
+      <!-- Character Sprite Layer -->
+      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-28">
+        <img id="char-img" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 transform translate-y-2 opacity-0" onerror="handleCharacterError(this)">
+      </div>
+
+      <!-- Dialogue Box Layer -->
+      <div id="dialogue-box" class="relative z-20 mx-8 mb-6 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-2xl transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span id="speaker-name" class="text-indigo-400 font-bold text-lg tracking-wide">Narrator</span>
+          <span id="scene-progress" class="text-xs text-slate-400 font-mono">1 / 16</span>
+        </div>
+        <p id="dialogue-text" class="text-slate-100 text-xl leading-relaxed font-normal min-h-[3.5rem]"></p>
+      </div>
+
+      <!-- Quiz Overlay (Hidden by default) -->
+      <div id="quiz-overlay" class="absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="event.stopPropagation()">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-3xl w-full shadow-2xl relative">
+          <div class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest animate-bounce">⚡ HERE'S A QUIZ!</div>
+          <h2 id="quiz-question" class="text-2xl font-bold text-white mb-6 leading-snug"></h2>
+          <div id="quiz-options" class="space-y-4 mb-6"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-lg font-medium mb-4"></div>
+          <button id="quiz-retry-btn" class="hidden w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition shadow-lg" onclick="resetQuiz()">Try Again</button>
+        </div>
+      </div>
+
+      <!-- Cultural Modal (Hidden by default) -->
+      <div id="culture-modal" class="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="event.stopPropagation()">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-2xl w-full shadow-2xl flex flex-col items-center text-center">
+          <h3 id="modal-title" class="text-2xl font-bold text-indigo-400 mb-4"></h3>
+          <div class="w-full h-64 bg-slate-800 rounded-xl overflow-hidden mb-6 flex items-center justify-center border border-slate-700">
+            <img id="modal-img" src="" alt="Cultural Fact" class="w-full h-full object-cover" onerror="handleImageError(this, 'Cultural Fact Image')">
+          </div>
+          <p id="modal-fact" class="text-slate-200 text-lg leading-relaxed mb-8"></p>
+          <button onclick="closeModal()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition shadow-lg">Close & Continue</button>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // Scene playlist
+    const scenePlaylist = [
+      'prologue-01', 'prologue-02', 'prologue-03',
+      'day1-01', 'day1-02', 'day1-03', 'day1-04', 'day1-05',
+      'day2-01', 'day2-02', 'day2-03',
+      'day3-01', 'day3-02', 'day3-03', 'day3-04',
+      'finale'
+    ];
+
+    let currentSceneIndex = 0;
+    let currentSceneData = null;
+    let isQuizActive = false;
+    let isModalActive = false;
+
+    // Load scene on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      loadScene(currentSceneIndex);
+      
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowRight') {
+          e.preventDefault();
+          handleAdvance();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          handleGoBack();
+        }
+      });
+
+      // Chapter jump listener
+      document.getElementById('chapter-jump').addEventListener('change', (e) => {
+        currentSceneIndex = parseInt(e.target.value);
+        loadScene(currentSceneIndex);
+      });
+    });
+
+    async function loadScene(index) {
+      if (index < 0 || index >= scenePlaylist.length) return;
+      currentSceneIndex = index;
+      document.getElementById('chapter-jump').value = index;
+
+      const sceneId = scenePlaylist[index];
+      try {
+        const res = await fetch(`scenes/${sceneId}.json`);
+        if (!res.ok) throw new Error(`Failed to load ${sceneId}.json`);
+        currentSceneData = await res.json();
+        renderScene();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('dialogue-text').innerText = `Error loading scene: ${sceneId}`;
+      }
+    }
+
+    function renderScene() {
+      const data = currentSceneData;
+      
+      // Update chapter indicator & progress
+      document.getElementById('chapter-indicator').innerText = data.title || `Scene ${currentSceneIndex + 1}`;
+      document.getElementById('scene-progress').innerText = `${currentSceneIndex + 1} / ${scenePlaylist.length}`;
+
+      // Background
+      const bgImg = document.getElementById('bg-img');
+      bgImg.src = data.background || '/assets/bg_home_room.png';
+
+      // Character
+      const charImg = document.getElementById('char-img');
+      if (data.character && data.character.sprite) {
+        charImg.src = data.character.sprite;
+        charImg.alt = data.character.name || 'Character';
+        charImg.classList.remove('opacity-0');
+      } else {
+        charImg.src = '';
+        charImg.classList.add('opacity-0');
+      }
+
+      // Speaker & Narration with clickable keywords if any
+      document.getElementById('speaker-name').innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
+      
+      let text = data.narration || '';
+      // Simple keyword highlighting simulation for demo/test
+      text = text.replace(/Randoseru/g, '<button onclick="openKeywordModal(\'Randoseru\', \'/assets/popup_randoseru_real.jpg\', \'The sturdy leather backpack used for all 6 years of elementary school (~$350-$450), often bought by grandparents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Randoseru</button>');
+      text = text.replace(/Zenkoshukai/g, '<button onclick="openKeywordModal(\'Zenkoshukai\', \'/assets/popup_assembly_taiikuzuwari.jpg\', \'School Assembly: students lined up in the gym sitting in Taiiku-zuwari (hugging knees).\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Zenkoshukai</button>');
+      text = text.replace(/Juku/g, '<button onclick="openKeywordModal(\'Juku\', \'/assets/popup_juku_exam_real.jpg\', \'Cram schools (Juku), competitive middle/high school entrance exams, and education-focused parents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Juku</button>');
+      
+      document.getElementById('dialogue-text').innerHTML = text;
+
+      // Check for Quiz
+      if (data.quiz) {
+        setupQuiz(data.quiz);
+      } else {
+        document.getElementById('quiz-overlay').classList.add('hidden');
+        isQuizActive = false;
+      }
+    }
+
+    function handleAdvance() {
+      if (isQuizActive || isModalActive) return;
+      if (currentSceneData && currentSceneData.quiz) {
+        // Show quiz if present
+        document.getElementById('quiz-overlay').classList.remove('hidden');
+        isQuizActive = true;
+        return;
+      }
+      if (currentSceneIndex < scenePlaylist.length - 1) {
+        loadScene(currentSceneIndex + 1);
+      } else {
+        loadScene(0); // loop back to prologue
+      }
+    }
+
+    function handleGoBack() {
+      if (isQuizActive || isModalActive) return;
+      if (currentSceneIndex > 0) {
+        loadScene(currentSceneIndex - 1);
+      }
+    }
+
+    function setupQuiz(quiz) {
+      document.getElementById('quiz-question').innerText = quiz.question;
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-retry-btn').classList.add('hidden');
+
+      quiz.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-lg font-medium transition shadow';
+        btn.innerText = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          handleQuizAnswer(opt);
+        };
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(opt) {
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      if (opt.correct) {
+        feedback.className = 'p-4 rounded-xl text-lg font-medium mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        feedback.innerText = `✓ Correct! ${opt.explanation}`;
+        setTimeout(() => {
+          document.getElementById('quiz-overlay').classList.add('hidden');
+          isQuizActive = false;
+          if (currentSceneIndex < scenePlaylist.length - 1) {
+            loadScene(currentSceneIndex + 1);
+          } else {
+            loadScene(0);
+          }
+        }, 2000);
+      } else {
+        feedback.className = 'p-4 rounded-xl text-lg font-medium mb-4 bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse';
+        feedback.innerText = `✗ Incorrect. ${opt.explanation}`;
+        document.getElementById('quiz-retry-btn').classList.remove('hidden');
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-retry-btn').classList.add('hidden');
+    }
+
+    function openKeywordModal(title, imgUrl, fact) {
+      isModalActive = true;
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-img').src = imgUrl;
+      document.getElementById('modal-fact').innerText = fact;
+      document.getElementById('culture-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('culture-modal').classList.add('hidden');
+      isModalActive = false;
+    }
+
+    function handleImageError(img, desc) {
+      img.onerror = null;
+      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="28">[Missing Asset: ' + desc + ']</text></svg>';
+    }
+
+    function handleCharacterError(img) {
+      img.onerror = null;
+      img.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
