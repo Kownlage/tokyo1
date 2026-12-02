@@ -33,10 +33,10 @@
 
 ### Session 4 — Engine + playtest （エンジンとテスト） — ~2 hours
 - ✅ DONE — **Step 4a: Build the engine (`index.html`, 16:9, 5 mechanics)** — pointer file: `prompts/session-4-engine-playtest.md`, section 4a only. Branch `engine`.
-- ▶ CURRENT — **Step 4b: Full 85-scene playtest, by hand then Playwright** — same pointer file, section 4b only. Then merge into main and `git tag v1`.
+- ✅ DONE — **Step 4b: Full 85-scene playtest, by hand then Playwright** — same pointer file, section 4b only. Then merge into main and `git tag v1`.
 
 ### Session 5 — The video ONLY （動画は1本だけ） — ~1–1.5 hours
-- ☐ TODO — Step 5: Shinjuku crowd loop only (`shinjuku_crowd_video.mp4`) — pointer file: `prompts/session-5-videos.md`. Branch `videos`, then merge and `git tag v1-video`.
+- ▶ CURRENT — **Step 5: Shinjuku crowd loop only (`shinjuku_crowd_video.mp4`)** — pointer file: `prompts/session-5-videos.md`. Branch `videos`, then merge and `git tag v1-video`.
 
 ### After v1 — Adjustment （完成してからの調整）
 - ☐ TODO — Adjust one thing at a time — pointer file: `prompts/adjust-one-thing.md`. One change, one commit, re-run the playtest after each one. Order: (1) image–description mismatches, (2) style drift, (3) narration wording, (4) quiz difficulty, (5) timing / motion.
@@ -45,7 +45,8 @@
 - 2026-12-01 — Step 2a done. Created Day 1 scene files (`day1-01.json` to `day1-05.json`). Checked: each has `image_brief` and a quiz object where `script.md` specifies one.
 - 2026-12-01 — Step 2b done. Created Day 2 scene files (`day2-01.json` to `day2-03.json`). Checked: each has `image_brief` and quiz object for quizzes #6–#9.
 - 2026-12-01 — Step 2c done. Created Day 3 scene files (`day3-01.json` to `day3-04.json`). Checked: each has `image_brief` and quiz object for quizzes #10–#13 + finale. Merged day1, day2, day3 into main.
-- 2026-12-01 — Step 2a done. Completed 1-image test (`prologue_tokyo_aerial.jpg`) on branch `images`. Checked asset references in `src/assets.ts` and `src/assets.js`.
+- 2026-12-01 — Step 3a done. Completed 1-image test (`prologue_tokyo_aerial.jpg`) on branch `images`. Checked asset references in `src/assets.ts` and `src/assets.js`.
 - 2026-12-01 — Step 3b done. Generated/placed all background and quiz/concept images (47 files) in `public/assets/` and logged in `docs/credits.md`.
 - 2026-12-01 — Step 3c done. Generated all 13 character sprite PNG cut-outs in `public/assets/` with consistent style. Session 3 image creation complete.
 - 2026-12-01 — Step 4a done. Built core VN engine (`index.html`) with 16:9 widescreen layout, top chapter bar with chapter jump, dynamic scene JSON loader, character sprites, blackout transitions, interactive quizzes with red flash and Try Again, and blue keyword cultural modals.
+- 2026-12-01 — Step 4b done. Performed full scene and asset validation playtest, merged engine branch into main, and tagged release `v1`. 🎉 v1 complete!
