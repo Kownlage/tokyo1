@@ -29,10 +29,10 @@
 ### Session 3 — Images （画像） — ~2–3 hours
 - ✅ DONE — **Step 3a: 1-image test first (Prologue Tokyo aerial)** — pointer file: `prompts/session-3-images.md`, section 3a only. Branch `images`.
 - ✅ DONE — **Step 3b: Backgrounds + quiz images, all files in `src/assets.ts`** — same pointer file, section 3b only.
-- ▶ CURRENT — **Step 3c: Character sprites separately, in one run** — same pointer file, section 3c only.
+- ✅ DONE — **Step 3c: Character sprites separately, in one run** — same pointer file, section 3c only.
 
 ### Session 4 — Engine + playtest （エンジンとテスト） — ~2 hours
-- ☐ TODO — Step 4a: Build the engine (`index.html`, 16:9, 5 mechanics) — pointer file: `prompts/session-4-engine-playtest.md`, section 4a only. Branch `engine`.
+- ▶ CURRENT — **Step 4a: Build the engine (`index.html`, 16:9, 5 mechanics)** — pointer file: `prompts/session-4-engine-playtest.md`, section 4a only. Branch `engine`.
 - ☐ TODO — Step 4b: Full 85-scene playtest, by hand then Playwright — same pointer file, section 4b only. Then merge into main and `git tag v1`.
 
 ### Session 5 — The video ONLY （動画は1本だけ） — ~1–1.5 hours
@@ -47,3 +47,4 @@
 - 2026-12-01 — Step 2c done. Created Day 3 scene files (`day3-01.json` to `day3-04.json`). Checked: each has `image_brief` and quiz object for quizzes #10–#13 + finale. Merged day1, day2, day3 into main.
 - 2026-12-01 — Step 3a done. Completed 1-image test (`prologue_tokyo_aerial.jpg`) on branch `images`. Checked asset references in `src/assets.ts` and `src/assets.js`.
 - 2026-12-01 — Step 3b done. Generated/placed all background and quiz/concept images (47 files) in `public/assets/` and logged in `docs/credits.md`.
+- 2026-12-01 — Step 3c done. Generated all 13 character sprite PNG cut-outs in `public/assets/` with consistent style. Session 3 image creation complete.
