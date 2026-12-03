@@ -50,6 +50,19 @@
         <img id="char-img" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 transform translate-y-2 opacity-0" onerror="handleCharacterError(this)">
       </div>
 
+      <!-- Explanation / Media Frame Layer (<MediaFrame />) -->
+      <div id="media-frame" class="absolute top-20 right-6 z-20 w-80 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 shadow-2xl flex flex-col hidden" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider" id="media-title">Explanation / Media</span>
+          <span class="text-[10px] text-slate-400 font-mono">Real Photo</span>
+        </div>
+        <div class="relative w-full aspect-video bg-slate-800 rounded-xl overflow-hidden mb-2 border border-slate-700 flex items-center justify-center">
+          <img id="media-img" src="" alt="Media" class="w-full h-full object-cover" onerror="handleMediaError(this)">
+          <video id="media-vid" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
+        </div>
+        <p id="media-fact" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+
       <!-- Dialogue Box Layer -->
       <div id="dialogue-box" class="relative z-20 mx-8 mb-6 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-2xl transition-all">
         <div class="flex items-center justify-between mb-2">
@@ -88,6 +101,90 @@
   </div>
 
   <script>
+    // ASSETS single source of truth (matching src/assets.js)
+    const ASSETS = {
+      backgrounds: {
+        homeRoom: "/assets/bg_home_room.png",
+        schoolClassroom: "/assets/bg_school_classroom.png",
+        office: "/assets/bg_office.png",
+        izakaya: "/assets/bg_izakaya.png",
+        shinjuku: "/assets/bg_shinjuku.png",
+        parkNight: "/assets/bg_park_night.png",
+      },
+      characters: {
+        sister: {
+          sleepy: "/assets/sister_sleepy.png",
+          happy: "/assets/sister_happy.png",
+          panic: "/assets/sister_panic.png",
+          randoseru: "/assets/sister_randoseru.png",
+        },
+        dad: {
+          sleepy: "/assets/dad_sleepy.png",
+          panic: "/assets/dad_panic.png",
+          suit: "/assets/dad_suit.png",
+          bow: "/assets/dad_bow.png",
+          hangover: "/assets/dad_hangover.png",
+        },
+        brother: {
+          sleepy: "/assets/brother_sleepy.png",
+          cool: "/assets/brother_cool.png",
+          panic: "/assets/brother_panic.png",
+          shy: "/assets/brother_shy.png",
+        },
+      },
+      prologue: {
+        globeTokyo: "/assets/prologue_globe_tokyo.jpg",
+        tokyoAerial: "/assets/prologue_tokyo_aerial.jpg",
+        madoriBase: "/assets/prologue_madori_base.png",
+        madoriBathHighlight: "/assets/prologue_madori_bath_highlight.png",
+        bunkBedReal: "/assets/prologue_bunk_bed_real.jpg",
+      },
+      day1: {
+        popupRandoseru: "/assets/popup_randoseru_real.jpg",
+        descSeifuku: "/assets/desc_seifuku_real.jpg",
+        revealShudanToko: "/assets/reveal_shudan_toko_real.jpg",
+        revealUwabaki: "/assets/reveal_uwabaki_real.jpg",
+        descNafuda: "/assets/desc_nafuda_real.jpg",
+        popupAssemblyTaiikuzuwari: "/assets/popup_assembly_taiikuzuwari.jpg",
+        scheduleElementary: "/assets/schedule_elementary_real.jpg",
+        descChalkboard: "/assets/desc_chalkboard_fudebako.jpg",
+        popupFudebako: "/assets/popup_fudebako_real.jpg",
+        revealKyushoku: "/assets/reveal_kyushoku_real.jpg",
+        descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
+        revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
+        popupJukuExam: "/assets/popup_juku_exam_real.jpg",
+        revealKidTrain: "/assets/reveal_kid_train_real.jpg",
+        popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
+      },
+      day2: {
+        popupSalarymanSuit: "/assets/popup_salaryman_suit_real.jpg",
+        failTokyoTraffic: "/assets/fail_tokyo_traffic_real.jpg",
+        trainFact1Frequency: "/assets/train_fact_1_frequency.jpg",
+        trainFact2Lineup: "/assets/train_fact_2_lineup.jpg",
+        trainFact3PackedQuiet: "/assets/train_fact_3_packed_quiet.jpg",
+        trainFact4DelayCert: "/assets/train_fact_4_delay_cert.jpg",
+        revealOfficeKnock: "/assets/reveal_office_knock_real.jpg",
+        revealHumilityProverbs: "/assets/reveal_humility_proverbs.jpg",
+        descZangyoOvertime: "/assets/desc_zangyo_overtime.jpg",
+        revealKamizaShimoza: "/assets/reveal_kamiza_shimoza.jpg",
+        descOtoshiNomihodai: "/assets/desc_otoshi_nomihodai.jpg",
+        popupLastTrain: "/assets/popup_last_train_real.jpg",
+        descKaraokeKaikatsu: "/assets/desc_karaoke_kaikatsu.jpg",
+        descStreetDrinkingChaos: "/assets/desc_street_drinking_chaos.jpg",
+      },
+      day3: {
+        descUniNoDorms: "/assets/desc_uni_no_dorms.jpg",
+        descUniStemSchedule: "/assets/desc_uni_stem_schedule.jpg",
+        shinjukuCrowdVideo: "/assets/shinjuku_crowd_video.mp4",
+        shinjukuCrowdFallback: "/assets/shinjuku_crowd_fallback.jpg",
+        revealTokyoCrowdIgnore: "/assets/reveal_tokyo_crowd_ignore.jpg",
+        popupKonbiniServices: "/assets/popup_konbini_services.jpg",
+        revealNoTrashCan: "/assets/reveal_no_trash_can.jpg",
+        revealBeautifulMoon: "/assets/reveal_beautiful_moon.jpg",
+        revealStationWaveGoodbye: "/assets/reveal_station_wave_goodbye.jpg",
+      },
+    };
+
     // Scene playlist
     const scenePlaylist = [
       'prologue-01', 'prologue-02', 'prologue-03',
@@ -97,10 +194,32 @@
       'finale'
     ];
 
+    // Scene Media Map connecting each scene to ASSETS.prologue / day1 / day2 / day3
+    const sceneMediaMap = {
+      'prologue-01': { url: ASSETS.prologue.globeTokyo, caption: 'Earth from space, blue, day side.' },
+      'prologue-02': { url: ASSETS.prologue.madoriBase, caption: 'Japanese 3LDK apartment floor plan (Madori).' },
+      'prologue-03': { url: ASSETS.prologue.bunkBedReal, caption: 'Small kids room and bunk beds (nidan bed).' },
+      'day1-01': { url: ASSETS.day1.popupRandoseru, caption: 'Red / black randoseru backpack on school desk.' },
+      'day1-02': { url: ASSETS.day1.revealShudanToko, caption: 'Shudan Toko — walking in neighborhood groups.' },
+      'day1-03': { url: ASSETS.day1.revealUwabaki, caption: 'Uwabaki indoor shoes in school locker.' },
+      'day1-04': { url: ASSETS.day1.revealKyushoku, caption: 'Kyūshoku school lunch service in classroom.' },
+      'day1-05': { url: ASSETS.day1.revealKanjiDrill, caption: 'Blackboard with kanji characters written on it.' },
+      'day2-01': { url: ASSETS.day2.popupSalarymanSuit, caption: 'Alarm clock & salaryman suit.' },
+      'day2-02': { url: ASSETS.day2.revealOfficeKnock, caption: 'Office meeting room and door knocking.' },
+      'day2-03': { url: ASSETS.day2.revealKamizaShimoza, caption: 'Izakaya Kamiza and Shimoza seating.' },
+      'day3-01': { url: ASSETS.day3.descUniNoDorms, caption: 'University commute and schedule.' },
+      'day3-02': { url: ASSETS.day3.revealTokyoCrowdIgnore, caption: 'Shinjuku crowd and pedestrian flow.' },
+      'day3-03': { url: ASSETS.day3.popupKonbiniServices, caption: 'Konbini services and public streets.' },
+      'day3-04': { url: ASSETS.day3.revealBeautifulMoon, caption: 'Full moon over park & station goodbye.' },
+      'finale': { url: ASSETS.day3.revealStationWaveGoodbye, caption: 'Station goodbye & Q&A finale.' }
+    };
+
     let currentSceneIndex = 0;
     let currentSceneData = null;
     let isQuizActive = false;
     let isModalActive = false;
+    let narrationSteps = [];
+    let currentNarrationStep = 0;
 
     // Load scene on startup
     window.addEventListener('DOMContentLoaded', () => {
@@ -134,6 +253,11 @@
         const res = await fetch(`scenes/${sceneId}.json`);
         if (!res.ok) throw new Error(`Failed to load ${sceneId}.json`);
         currentSceneData = await res.json();
+        
+        // Split narration into step-by-step lines/sentences
+        narrationSteps = splitNarration(currentSceneData.narration || '');
+        currentNarrationStep = 0;
+
         renderScene();
       } catch (err) {
         console.error(err);
@@ -141,39 +265,58 @@
       }
     }
 
+    function splitNarration(text) {
+      if (!text) return [""];
+      // Split by sentence boundaries (. ! ? followed by space or end of string)
+      const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g);
+      if (!sentences || sentences.length === 0) return [text];
+      return sentences.map(s => s.trim()).filter(Boolean);
+    }
+
     function renderScene() {
       const data = currentSceneData;
       
       // Update chapter indicator & progress
       document.getElementById('chapter-indicator').innerText = data.title || `Scene ${currentSceneIndex + 1}`;
-      document.getElementById('scene-progress').innerText = `${currentSceneIndex + 1} / ${scenePlaylist.length}`;
 
       // Background
       const bgImg = document.getElementById('bg-img');
-      bgImg.src = data.background || '/assets/bg_home_room.png';
+      let bgSrc = data.background || ASSETS.backgrounds.homeRoom;
+      if (!bgSrc.startsWith('/')) bgSrc = '/' + bgSrc;
+      bgImg.src = bgSrc;
 
-      // Character
+      // Character Sprite Layer
       const charImg = document.getElementById('char-img');
-      if (data.character && data.character.sprite) {
-        charImg.src = data.character.sprite;
+      if (data.character && data.character.name && data.character.pose) {
+        const charName = data.character.name.toLowerCase();
+        const charKey = charName === 'yui' ? 'sister' :
+                        charName === 'kenji' ? 'dad' :
+                        charName === 'sora' ? 'brother' : null;
+        const poseKey = data.character.pose;
+        
+        if (charKey && ASSETS.characters[charKey] && ASSETS.characters[charKey][poseKey]) {
+          charImg.src = ASSETS.characters[charKey][poseKey];
+        } else if (data.character.sprite) {
+          let spritePath = data.character.sprite;
+          if (!spritePath.startsWith('/')) spritePath = '/' + spritePath;
+          charImg.src = spritePath;
+        }
         charImg.alt = data.character.name || 'Character';
+        charImg.style.display = 'block';
         charImg.classList.remove('opacity-0');
+        charImg.classList.add('opacity-100');
       } else {
         charImg.src = '';
+        charImg.style.display = 'none';
         charImg.classList.add('opacity-0');
+        charImg.classList.remove('opacity-100');
       }
 
-      // Speaker & Narration with clickable keywords if any
-      document.getElementById('speaker-name').innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
-      
-      let text = data.narration || '';
-      // Simple keyword highlighting simulation for demo/test
-      text = text.replace(/Randoseru/g, '<button onclick="openKeywordModal(\'Randoseru\', \'/assets/popup_randoseru_real.jpg\', \'The sturdy leather backpack used for all 6 years of elementary school (~$350-$450), often bought by grandparents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Randoseru</button>');
-      text = text.replace(/Zenkoshukai/g, '<button onclick="openKeywordModal(\'Zenkoshukai\', \'/assets/popup_assembly_taiikuzuwari.jpg\', \'School Assembly: students lined up in the gym sitting in Taiiku-zuwari (hugging knees).\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Zenkoshukai</button>');
-      text = text.replace(/Juku/g, '<button onclick="openKeywordModal(\'Juku\', \'/assets/popup_juku_exam_real.jpg\', \'Cram schools (Juku), competitive middle/high school entrance exams, and education-focused parents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Juku</button>');
-      text = text.replace(/Shinjuku/g, '<button onclick="openVideoModal(\'Shinjuku Station: The World\\\'s Busiest Maze\', \'/assets/shinjuku_crowd_video.mp4\', \'/assets/shinjuku_crowd_fallback.jpg\', \'Guinness World Record: 3.5+ million daily passengers, 10+ lines, 200+ exits. Even as someone from Tokyo, I STILL get lost in Shinjuku Station! Living here trains you to dodge people automatically without eye contact.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Shinjuku</button>');
-      
-      document.getElementById('dialogue-text').innerHTML = text;
+      // Media Frame Layer (<MediaFrame />)
+      updateMediaFrame();
+
+      // Narration & Dialogue Step Display
+      updateNarrationDisplay();
 
       // Check for Quiz
       if (data.quiz) {
@@ -184,14 +327,63 @@
       }
     }
 
+    function updateNarrationDisplay() {
+      const data = currentSceneData;
+      if (!data) return;
+
+      document.getElementById('speaker-name').innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
+      
+      let text = narrationSteps[currentNarrationStep] || data.narration || '';
+      
+      // Keyword highlighting
+      text = text.replace(/Randoseru/g, '<button onclick="openKeywordModal(\'Randoseru\', \'/assets/popup_randoseru_real.jpg\', \'The sturdy leather backpack used for all 6 years of elementary school (~$350-$450), often bought by grandparents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Randoseru</button>');
+      text = text.replace(/Zenkoshukai/g, '<button onclick="openKeywordModal(\'Zenkoshukai\', \'/assets/popup_assembly_taiikuzuwari.jpg\', \'School Assembly: students lined up in the gym sitting in Taiiku-zuwari (hugging knees).\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Zenkoshukai</button>');
+      text = text.replace(/Juku/g, '<button onclick="openKeywordModal(\'Juku\', \'/assets/popup_juku_exam_real.jpg\', \'Cram schools (Juku), competitive middle/high school entrance exams, and education-focused parents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Juku</button>');
+      text = text.replace(/Shinjuku/g, '<button onclick="openVideoModal(\'Shinjuku Station: The World\\\'s Busiest Maze\', \'/assets/shinjuku_crowd_video.mp4\', \'/assets/shinjuku_crowd_fallback.jpg\', \'Guinness World Record: 3.5+ million daily passengers, 10+ lines, 200+ exits. Even as someone from Tokyo, I STILL get lost in Shinjuku Station! Living here trains you to dodge people automatically without eye contact.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Shinjuku</button>');
+      
+      document.getElementById('dialogue-text').innerHTML = text;
+      document.getElementById('scene-progress').innerText = `Step ${currentNarrationStep + 1} / ${narrationSteps.length} (Scene ${currentSceneIndex + 1} / ${scenePlaylist.length})`;
+    }
+
+    function updateMediaFrame() {
+      const data = currentSceneData;
+      const mediaFrame = document.getElementById('media-frame');
+      const mediaImg = document.getElementById('media-img');
+      const mediaTitle = document.getElementById('media-title');
+      const mediaFact = document.getElementById('media-fact');
+
+      const sceneId = scenePlaylist[currentSceneIndex];
+      const mediaInfo = sceneMediaMap[sceneId];
+
+      if (mediaInfo) {
+        mediaFrame.classList.remove('hidden');
+        mediaTitle.innerText = data.annotation && data.annotation.title ? data.annotation.title : 'Explanation & Media';
+        mediaImg.src = mediaInfo.url;
+        mediaImg.alt = mediaInfo.caption;
+        mediaFact.innerText = data.annotation && data.annotation.fact ? data.annotation.fact : mediaInfo.caption;
+      } else {
+        mediaFrame.classList.add('hidden');
+      }
+    }
+
     function handleAdvance() {
       if (isQuizActive || isModalActive) return;
+
+      // Advance step-by-step through narration lines/sentences first
+      if (currentNarrationStep < narrationSteps.length - 1) {
+        currentNarrationStep++;
+        updateNarrationDisplay();
+        return;
+      }
+
+      // If narration steps finished, check if quiz present
       if (currentSceneData && currentSceneData.quiz) {
-        // Show quiz if present
         document.getElementById('quiz-overlay').classList.remove('hidden');
         isQuizActive = true;
         return;
       }
+
+      // Otherwise advance to next scene
       if (currentSceneIndex < scenePlaylist.length - 1) {
         loadScene(currentSceneIndex + 1);
       } else {
@@ -201,7 +393,10 @@
 
     function handleGoBack() {
       if (isQuizActive || isModalActive) return;
-      if (currentSceneIndex > 0) {
+      if (currentNarrationStep > 0) {
+        currentNarrationStep--;
+        updateNarrationDisplay();
+      } else if (currentSceneIndex > 0) {
         loadScene(currentSceneIndex - 1);
       }
     }
@@ -288,8 +483,17 @@
     }
 
     function handleImageError(img, desc) {
+      const src = img.src;
+      const filename = src.split('/').pop() || desc;
       img.onerror = null;
-      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="28">[Missing Asset: ' + desc + ']</text></svg>';
+      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="28">[Missing Asset: ' + filename + ']</text></svg>';
+    }
+
+    function handleMediaError(img) {
+      const src = img.src;
+      const filename = src.split('/').pop() || 'media file';
+      img.onerror = null;
+      img.parentElement.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-900 text-slate-400 text-center"><span class="text-xs font-mono text-red-400 mb-1">[Missing Asset: ${filename}]</span><span class="text-[10px]">Please check public/assets/</span></div>`;
     }
 
     function handleVideoError(vid) {
