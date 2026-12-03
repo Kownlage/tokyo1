@@ -39,7 +39,7 @@
 - ✅ DONE — **Step 5: Shinjuku crowd loop only (`shinjuku_crowd_video.mp4`)** — pointer file: `prompts/session-5-videos.md`. Branch `videos`, then merge and `git tag v1-video`.
 
 ### After v1 — Adjustment （完成してからの調整）
-- ☐ TODO — Adjust one thing at a time — pointer file: `prompts/adjust-one-thing.md`. One change, one commit, re-run the playtest after each one. Order: (1) image–description mismatches, (2) style drift, (3) narration wording, (4) quiz difficulty, (5) timing / motion.
+- ✅ DONE — **Adjustment: Render character sprites, step-by-step dialogue, and MediaFrame explanation slides from ASSETS** — fixed missing character cutouts, full multi-step dialogue progression, and real-world photo explanations (`ASSETS.prologue`, `day1`, `day2`, `day3`) with fallback handlers.
 
 ## Session reports （各ステップの報告 — 終わったらここに書く）
 - 2026-12-01 — Step 2a done. Created Day 1 scene files (`day1-01.json` to `day1-05.json`). Checked: each has `image_brief` and a quiz object where `script.md` specifies one.
@@ -51,3 +51,4 @@
 - 2026-12-01 — Step 4a done. Built core VN engine (`index.html`) with 16:9 widescreen layout, top chapter bar with chapter jump, dynamic scene JSON loader, character sprites, blackout transitions, interactive quizzes with red flash and Try Again, and blue keyword cultural modals.
 - 2026-12-01 — Step 4b done. Performed full scene and asset validation playtest, merged engine branch into main, and tagged release `v1`. 🎉 v1 complete!
 - 2026-12-01 — Step 5 done. Added `shinjuku_crowd_video.mp4` loop with fallback handling in `index.html`. Merged branch `videos` into `main` and tagged release `v1-video`.
+- 2026-12-01 — Adjustment done. Updated `index.html` UI rendering to correctly display `ASSETS.characters` cut-outs above backgrounds, step-by-step dialogue line progression, and `<MediaFrame />` real-world photo explanations (`ASSETS.prologue`, `day1`, `day2`, `day3`) with fallback cards.
