@@ -275,41 +275,49 @@
 
     function renderScene() {
       const data = currentSceneData;
+      if (!data) return;
       
       // Update chapter indicator & progress
-      document.getElementById('chapter-indicator').innerText = data.title || `Scene ${currentSceneIndex + 1}`;
+      const chapterIndicator = document.getElementById('chapter-indicator');
+      if (chapterIndicator) {
+        chapterIndicator.innerText = data.title || `Scene ${currentSceneIndex + 1}`;
+      }
 
       // Background
       const bgImg = document.getElementById('bg-img');
-      let bgSrc = data.background || ASSETS.backgrounds.homeRoom;
-      if (!bgSrc.startsWith('/')) bgSrc = '/' + bgSrc;
-      bgImg.src = bgSrc;
+      if (bgImg) {
+        let bgSrc = data.background || ASSETS.backgrounds.homeRoom;
+        if (!bgSrc.startsWith('/')) bgSrc = '/' + bgSrc;
+        bgImg.src = bgSrc;
+      }
 
       // Character Sprite Layer
       const charImg = document.getElementById('char-img');
-      if (data.character && data.character.name && data.character.pose) {
-        const charName = data.character.name.toLowerCase();
-        const charKey = charName === 'yui' ? 'sister' :
-                        charName === 'kenji' ? 'dad' :
-                        charName === 'sora' ? 'brother' : null;
-        const poseKey = data.character.pose;
-        
-        if (charKey && ASSETS.characters[charKey] && ASSETS.characters[charKey][poseKey]) {
-          charImg.src = ASSETS.characters[charKey][poseKey];
-        } else if (data.character.sprite) {
-          let spritePath = data.character.sprite;
-          if (!spritePath.startsWith('/')) spritePath = '/' + spritePath;
-          charImg.src = spritePath;
+      if (charImg) {
+        if (data.character && data.character.name && data.character.pose) {
+          const charName = data.character.name.toLowerCase();
+          const charKey = charName === 'yui' ? 'sister' :
+                          charName === 'kenji' ? 'dad' :
+                          charName === 'sora' ? 'brother' : null;
+          const poseKey = data.character.pose;
+          
+          if (charKey && ASSETS.characters[charKey] && ASSETS.characters[charKey][poseKey]) {
+            charImg.src = ASSETS.characters[charKey][poseKey];
+          } else if (data.character.sprite) {
+            let spritePath = data.character.sprite;
+            if (!spritePath.startsWith('/')) spritePath = '/' + spritePath;
+            charImg.src = spritePath;
+          }
+          charImg.alt = data.character.name || 'Character';
+          charImg.style.display = 'block';
+          charImg.classList.remove('opacity-0');
+          charImg.classList.add('opacity-100');
+        } else {
+          charImg.src = '';
+          charImg.style.display = 'none';
+          charImg.classList.add('opacity-0');
+          charImg.classList.remove('opacity-100');
         }
-        charImg.alt = data.character.name || 'Character';
-        charImg.style.display = 'block';
-        charImg.classList.remove('opacity-0');
-        charImg.classList.add('opacity-100');
-      } else {
-        charImg.src = '';
-        charImg.style.display = 'none';
-        charImg.classList.add('opacity-0');
-        charImg.classList.remove('opacity-100');
       }
 
       // Media Frame Layer (<MediaFrame />)
@@ -319,10 +327,11 @@
       updateNarrationDisplay();
 
       // Check for Quiz
+      const quizOverlay = document.getElementById('quiz-overlay');
       if (data.quiz) {
         setupQuiz(data.quiz);
       } else {
-        document.getElementById('quiz-overlay').classList.add('hidden');
+        if (quizOverlay) quizOverlay.classList.add('hidden');
         isQuizActive = false;
       }
     }
@@ -331,7 +340,10 @@
       const data = currentSceneData;
       if (!data) return;
 
-      document.getElementById('speaker-name').innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
+      const speakerName = document.getElementById('speaker-name');
+      if (speakerName) {
+        speakerName.innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
+      }
       
       let text = narrationSteps[currentNarrationStep] || data.narration || '';
       
@@ -341,28 +353,64 @@
       text = text.replace(/Juku/g, '<button onclick="openKeywordModal(\'Juku\', \'/assets/popup_juku_exam_real.jpg\', \'Cram schools (Juku), competitive middle/high school entrance exams, and education-focused parents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Juku</button>');
       text = text.replace(/Shinjuku/g, '<button onclick="openVideoModal(\'Shinjuku Station: The World\\\'s Busiest Maze\', \'/assets/shinjuku_crowd_video.mp4\', \'/assets/shinjuku_crowd_fallback.jpg\', \'Guinness World Record: 3.5+ million daily passengers, 10+ lines, 200+ exits. Even as someone from Tokyo, I STILL get lost in Shinjuku Station! Living here trains you to dodge people automatically without eye contact.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Shinjuku</button>');
       
-      document.getElementById('dialogue-text').innerHTML = text;
-      document.getElementById('scene-progress').innerText = `Step ${currentNarrationStep + 1} / ${narrationSteps.length} (Scene ${currentSceneIndex + 1} / ${scenePlaylist.length})`;
+      const dialogueText = document.getElementById('dialogue-text');
+      if (dialogueText) {
+        dialogueText.innerHTML = text;
+      }
+      const sceneProgress = document.getElementById('scene-progress');
+      if (sceneProgress) {
+        sceneProgress.innerText = `Step ${currentNarrationStep + 1} / ${narrationSteps.length} (Scene ${currentSceneIndex + 1} / ${scenePlaylist.length})`;
+      }
     }
 
     function updateMediaFrame() {
-      const data = currentSceneData;
       const mediaFrame = document.getElementById('media-frame');
-      const mediaImg = document.getElementById('media-img');
-      const mediaTitle = document.getElementById('media-title');
-      const mediaFact = document.getElementById('media-fact');
+      if (!mediaFrame) return;
 
+      const data = currentSceneData;
       const sceneId = scenePlaylist[currentSceneIndex];
       const mediaInfo = sceneMediaMap[sceneId];
 
-      if (mediaInfo) {
+      const mediaImg = document.getElementById('media-img');
+      const mediaVid = document.getElementById('media-vid');
+      const mediaTitle = document.getElementById('media-title');
+      const mediaFact = document.getElementById('media-fact');
+
+      if (mediaInfo && mediaInfo.url) {
         mediaFrame.classList.remove('hidden');
-        mediaTitle.innerText = data.annotation && data.annotation.title ? data.annotation.title : 'Explanation & Media';
-        mediaImg.src = mediaInfo.url;
-        mediaImg.alt = mediaInfo.caption;
-        mediaFact.innerText = data.annotation && data.annotation.fact ? data.annotation.fact : mediaInfo.caption;
+        if (mediaTitle) {
+          mediaTitle.innerText = (data && data.annotation && data.annotation.title) ? data.annotation.title : 'Explanation & Media';
+        }
+        
+        const isVideo = mediaInfo.url.endsWith('.mp4');
+        if (isVideo) {
+          if (mediaImg) mediaImg.classList.add('hidden');
+          if (mediaVid) {
+            mediaVid.classList.remove('hidden');
+            mediaVid.src = mediaInfo.url;
+            mediaVid.dataset.fallback = mediaInfo.fallback || ASSETS.day3.shinjukuCrowdFallback || '';
+            mediaVid.play().catch(e => console.log("MediaFrame video autoplay blocked", e));
+          }
+        } else {
+          if (mediaVid) {
+            mediaVid.pause();
+            mediaVid.classList.add('hidden');
+          }
+          if (mediaImg) {
+            mediaImg.classList.remove('hidden');
+            mediaImg.src = mediaInfo.url;
+            mediaImg.alt = mediaInfo.caption || 'Media';
+          }
+        }
+
+        if (mediaFact) {
+          mediaFact.innerText = (data && data.annotation && data.annotation.fact) ? data.annotation.fact : (mediaInfo.caption || '');
+        }
       } else {
         mediaFrame.classList.add('hidden');
+        if (mediaVid) {
+          mediaVid.pause();
+        }
       }
     }
 
@@ -504,7 +552,7 @@
       const src = img.src;
       const filename = src.split('/').pop() || 'media file';
       img.onerror = null;
-      img.parentElement.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-900 text-slate-400 text-center"><span class="text-xs font-mono text-red-400 mb-1">[Missing Asset: ${filename}]</span><span class="text-[10px]">Please check public/assets/</span></div>`;
+      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ef4444" font-family="sans-serif" font-size="16">[Missing Media: ' + filename + ']</text></svg>';
     }
 
     function handleVideoError(vid) {
