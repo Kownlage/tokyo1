@@ -11,27 +11,27 @@
     h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 flex items-center justify-center min-h-screen p-2 md:p-6">
+<body class="bg-slate-950 text-slate-100 flex items-center justify-center min-h-screen p-0 m-0 overflow-hidden">
 
   <!-- 16:9 Widescreen Container -->
-  <div id="game-container" class="relative w-full max-w-[1440px] aspect-video bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-800 flex flex-col select-none">
+  <div id="game-container" class="relative w-full h-screen max-w-none aspect-video bg-slate-900 rounded-none shadow-none overflow-hidden border-0 flex flex-col select-none">
     
     <!-- Top Bar (Always Visible) -->
-    <header class="absolute top-0 left-0 right-0 h-16 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/60 z-30 flex items-center justify-between px-6">
+    <header class="absolute top-0 left-0 right-0 h-16 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/60 z-30 flex items-center justify-between px-6">
       <div class="flex items-center space-x-4">
-        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow">3 Days in Tokyo</span>
+        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-none uppercase tracking-wider">3 Days in Tokyo</span>
         <span id="chapter-indicator" class="text-sm font-semibold text-slate-300">Prologue</span>
       </div>
       <div class="flex items-center space-x-4">
         <!-- Quick Chapter Jump -->
-        <select id="chapter-jump" class="bg-slate-800 text-slate-200 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <select id="chapter-jump" class="bg-slate-800 text-slate-200 text-xs font-medium px-3 py-1.5 rounded-none border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <option value="0">Prologue</option>
           <option value="3">Day 1: Sister</option>
           <option value="8">Day 2: Father</option>
           <option value="11">Day 3: Brother</option>
           <option value="15">Finale (Q&A)</option>
         </select>
-        <div class="text-xs font-medium text-indigo-400 animate-pulse bg-indigo-950/60 px-3 py-1.5 rounded-lg border border-indigo-800/50">
+        <div class="text-xs font-medium text-indigo-400 animate-pulse bg-indigo-950/60 px-3 py-1.5 rounded-none border border-indigo-800/50">
           ▶ Click Anywhere / Space to Advance
         </div>
       </div>
@@ -46,17 +46,17 @@
       </div>
 
       <!-- Character Sprite Layer -->
-      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-28">
-        <img id="char-img" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 transform translate-y-2 opacity-0" onerror="handleCharacterError(this)">
+      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-24">
+        <img id="char-img" src="" alt="" class="max-h-[75%] object-contain transition-all duration-300 transform translate-y-2 opacity-0" onerror="handleCharacterError(this)">
       </div>
 
       <!-- Explanation / Media Frame Layer (<MediaFrame />) -->
-      <div id="media-frame" class="absolute top-20 right-6 z-20 w-80 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 shadow-2xl flex flex-col hidden" onclick="event.stopPropagation()">
+      <div id="media-frame" class="absolute top-20 right-4 z-20 w-80 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-none p-3 shadow-2xl flex flex-col hidden" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider" id="media-title">Explanation / Media</span>
           <span class="text-[10px] text-slate-400 font-mono">Real Photo</span>
         </div>
-        <div class="relative w-full aspect-video bg-slate-800 rounded-xl overflow-hidden mb-2 border border-slate-700 flex items-center justify-center">
+        <div class="relative w-full aspect-video bg-slate-800 rounded-none overflow-hidden mb-2 border border-slate-700 flex items-center justify-center">
           <img id="media-img" src="" alt="Media" class="w-full h-full object-cover" onerror="handleMediaError(this)">
           <video id="media-vid" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
         </div>
@@ -64,7 +64,7 @@
       </div>
 
       <!-- Dialogue Box Layer -->
-      <div id="dialogue-box" class="relative z-20 mx-8 mb-6 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-2xl transition-all">
+      <div id="dialogue-box" class="relative z-20 mx-4 mb-4 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-none p-5 shadow-2xl transition-all">
         <div class="flex items-center justify-between mb-2">
           <span id="speaker-name" class="text-indigo-400 font-bold text-lg tracking-wide">Narrator</span>
           <span id="scene-progress" class="text-xs text-slate-400 font-mono">1 / 16</span>
@@ -73,26 +73,26 @@
       </div>
 
       <!-- Quiz Overlay (Hidden by default) -->
-      <div id="quiz-overlay" class="absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="event.stopPropagation()">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-3xl w-full shadow-2xl relative">
-          <div class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest animate-bounce">⚡ HERE'S A QUIZ!</div>
-          <h2 id="quiz-question" class="text-2xl font-bold text-white mb-6 leading-snug"></h2>
-          <div id="quiz-options" class="space-y-4 mb-6"></div>
-          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-lg font-medium mb-4"></div>
-          <button id="quiz-retry-btn" class="hidden w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition shadow-lg" onclick="resetQuiz()">Try Again</button>
+      <div id="quiz-overlay" class="absolute inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 hidden" onclick="event.stopPropagation()">
+        <div class="bg-slate-900 border border-slate-700 rounded-none p-8 max-w-5xl w-full shadow-2xl relative">
+          <div class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-none mb-4 uppercase tracking-widest animate-bounce">⚡ HERE'S A QUIZ!</div>
+          <h2 id="quiz-question" class="text-2xl font-bold text-white mb-6 leading-snug text-center"></h2>
+          <div id="quiz-options" class="flex flex-row flex-wrap gap-4 mb-6 justify-center items-stretch"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-none text-lg font-medium mb-4 text-center"></div>
+          <button id="quiz-retry-btn" class="hidden w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-none transition shadow-lg" onclick="resetQuiz()">Try Again</button>
         </div>
       </div>
 
       <!-- Cultural Modal (Hidden by default) -->
-      <div id="culture-modal" class="absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="event.stopPropagation()">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-2xl w-full shadow-2xl flex flex-col items-center text-center">
+      <div id="culture-modal" class="absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 hidden" onclick="event.stopPropagation()">
+        <div class="bg-slate-900 border border-slate-700 rounded-none p-8 max-w-2xl w-full shadow-2xl flex flex-col items-center text-center">
           <h3 id="modal-title" class="text-2xl font-bold text-indigo-400 mb-4"></h3>
-          <div class="w-full h-64 bg-slate-800 rounded-xl overflow-hidden mb-6 flex items-center justify-center border border-slate-700 relative">
+          <div class="w-full h-64 bg-slate-800 rounded-none overflow-hidden mb-6 flex items-center justify-center border border-slate-700 relative">
             <img id="modal-img" src="" alt="Cultural Fact" class="w-full h-full object-cover" onerror="handleImageError(this, 'Cultural Fact Image')">
             <video id="modal-video" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
           </div>
           <p id="modal-fact" class="text-slate-200 text-lg leading-relaxed mb-8"></p>
-          <button onclick="closeModal()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition shadow-lg">Close & Continue</button>
+          <button onclick="closeModal()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-none transition shadow-lg">Close & Continue</button>
         </div>
       </div>
 
@@ -404,6 +404,7 @@
     function setupQuiz(quiz) {
       document.getElementById('quiz-question').innerText = quiz.question;
       const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.className = 'flex flex-row flex-wrap gap-4 mb-6 justify-center items-stretch';
       optionsContainer.innerHTML = '';
       
       document.getElementById('quiz-feedback').classList.add('hidden');
@@ -411,8 +412,18 @@
 
       quiz.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-lg font-medium transition shadow';
-        btn.innerText = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+        btn.className = 'flex flex-col items-center justify-between p-4 rounded-none bg-slate-800 hover:bg-slate-700 border border-slate-700 text-center font-medium transition shadow flex-1 min-w-[200px] max-w-[280px]';
+        
+        const imgSlot = opt.image ? `<img src="${opt.image}" class="w-full h-24 object-cover mb-3 rounded-none border border-slate-700" onerror="this.style.display='none'">` : '';
+        
+        btn.innerHTML = `
+          ${imgSlot}
+          <div class="w-full">
+            <span class="inline-block bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-none mb-1">Option ${String.fromCharCode(65 + idx)}</span>
+            <div class="text-slate-100 text-sm md:text-base font-semibold leading-snug">${opt.text}</div>
+          </div>
+        `;
+
         btn.onclick = (e) => {
           e.stopPropagation();
           handleQuizAnswer(opt);
