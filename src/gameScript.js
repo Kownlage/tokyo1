@@ -855,7 +855,7 @@ const GAME_SCRIPT = {
     {
       id: 'd3_32',
       type: 'dialogue',
-      bg: '/assets/bg_tokyo_train_rush.jpg',
+      bg: '/assets/bg_shinjuku.png',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: '/assets/char_girlfriend_happy.jpg' },
       secondaryCharacter: { id: 'sora', assetKey: '/assets/brother_cool.png' },
@@ -864,7 +864,7 @@ const GAME_SCRIPT = {
     {
       id: 'd3_33',
       type: 'dialogue',
-      bg: '/assets/bg_tokyo_train_rush.jpg',
+      bg: '/assets/bg_shinjuku.png',
       speaker: 'Sora',
       character: { id: 'sora', assetKey: '/assets/brother_cool.png' },
       text: 'Goodnight! Have a safe ride home.'
