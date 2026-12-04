@@ -398,6 +398,10 @@
         madoriBase: "/assets/prologue_madori_base.jpg",
         madoriBathHighlight: "/assets/prologue_madori_bath_highlight.jpg",
         bunkBedReal: "/assets/prologue_bunk_bed_real.jpg",
+        zoom1Earth: "/assets/prologue_zoom_1_earth.jpg",
+        zoom2Japan: "/assets/prologue_zoom_2_japan.jpg",
+        zoom3Tokyo: "/assets/prologue_zoom_3_tokyo.jpg",
+        zoom4Apartment: "/assets/prologue_zoom_4_apartment.png",
       },
       day1: {
         popupRandoseru: "/assets/popup_randoseru_real.jpg",
@@ -634,13 +638,13 @@
         'bg_shinjuku_street_night': ASSETS.backgrounds.shinjuku,
         'bg_tokyo_park_view_night': ASSETS.backgrounds.parkNight,
         'bg_station_gate_night': ASSETS.backgrounds.shinjuku,
-        'bg_space_stars': ASSETS.prologue.tokyoAerial,
-        'bg_zoom_earth': ASSETS.prologue.globeTokyo,
-        'bg_zoom_japan': ASSETS.prologue.globeTokyo,
-        'bg_zoom_tokyo': ASSETS.prologue.tokyoAerial,
-        'bg_zoom_neighborhood': ASSETS.prologue.tokyoAerial,
-        'bg_zoom_building': ASSETS.prologue.bunkBedReal,
-        'bg_sato_family_lineup': ASSETS.prologue.bunkBedReal,
+        'bg_space_stars': ASSETS.prologue.zoom1Earth,
+        'bg_zoom_earth': ASSETS.prologue.zoom1Earth,
+        'bg_zoom_japan': ASSETS.prologue.zoom2Japan,
+        'bg_zoom_tokyo': ASSETS.prologue.zoom3Tokyo,
+        'bg_zoom_neighborhood': ASSETS.prologue.zoom4Apartment,
+        'bg_zoom_building': ASSETS.prologue.zoom4Apartment,
+        'bg_sato_family_lineup': ASSETS.backgrounds.homeRoom,
         'bg_sato_floorplan': ASSETS.prologue.madoriBase
       };
 
@@ -837,7 +841,7 @@
       const titleCard = document.getElementById('title-card');
 
       // per-step margin jitter so no two scenes sit on exactly the same grid
-      document.getElementById('game-container').style.setProperty('--jitter', ((hashStr(step.id) % 5) - 2) * 9 + 'px');
+      document.getElementById('game-container').style.setProperty('--jitter', chapter === 'prologue' ? '0px' : ((hashStr(step.id) % 5) - 2) * 9 + 'px'); // prologue: full, even width
 
       const bgChanged = setBackground(step);
       updateAmbient(step);

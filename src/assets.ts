@@ -74,6 +74,10 @@ export const ASSETS = {
     madoriBase: "/assets/prologue_madori_base.jpg",
     madoriBathHighlight: "/assets/prologue_madori_bath_highlight.jpg",
     bunkBedReal: "/assets/prologue_bunk_bed_real.jpg",
+    zoom1Earth: "/assets/prologue_zoom_1_earth.jpg",
+    zoom2Japan: "/assets/prologue_zoom_2_japan.jpg",
+    zoom3Tokyo: "/assets/prologue_zoom_3_tokyo.jpg",
+    zoom4Apartment: "/assets/prologue_zoom_4_apartment.png",
   },
 
   // 4. Day 1: Elementary School Sister Photos
