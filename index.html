@@ -51,9 +51,13 @@
       </div>
 
       <!-- Character Sprite Layer -->
-      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-24 space-x-6">
-        <img id="char-img-1" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0" onerror="handleCharacterError(this)">
-        <img id="char-img-2" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0 hidden" onerror="handleCharacterError(this)">
+      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-between px-12 pb-24">
+        <div id="char-container-1" class="transition-all duration-300 flex items-end justify-center w-1/2 transform scale-100">
+          <img id="char-img-1" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0" onerror="handleCharacterError(this)">
+        </div>
+        <div id="char-container-2" class="transition-all duration-300 flex items-end justify-center w-1/2 transform scale-100 hidden">
+          <img id="char-img-2" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0" onerror="handleCharacterError(this)">
+        </div>
       </div>
 
       <!-- Family Lineup Layer for p_08 (Hidden by default) -->
@@ -297,8 +301,139 @@
       const familyLineupLayer = document.getElementById('family-lineup-layer');
       const dialogueBox = document.getElementById('dialogue-box');
 
+      function resolveMediaKey(key) {
+        if (!key) return ASSETS.prologue.tokyoAerial;
+        if (key.startsWith('/') || key.startsWith('http')) return key;
+        if (key.includes('.')) {
+          const parts = key.split('.');
+          let obj = ASSETS;
+          for (const p of parts) {
+            if (obj && obj[p]) {
+              obj = obj[p];
+            } else {
+              obj = null;
+              break;
+            }
+          }
+          if (typeof obj === 'string') return obj;
+        }
+        for (const cat of ['prologue', 'day1', 'day2', 'day3', 'backgrounds']) {
+          if (ASSETS[cat] && ASSETS[cat][key]) return ASSETS[cat][key];
+        }
+        return '/' + (key.includes('.') ? key : key + '.jpg');
+      }
+
+      function resolveBg(bgKey) {
+        if (!bgKey) return ASSETS.backgrounds.homeRoom;
+        if (bgKey === 'bg_black') return 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="100%" height="100%" fill="%230f172a"/></svg>';
+        if (bgKey.startsWith('/') || bgKey.startsWith('http')) return bgKey;
+        if (bgKey.includes('.')) {
+          return resolveMediaKey(bgKey);
+        }
+        
+        const bgMap = {
+          'bg_home_room': ASSETS.backgrounds.homeRoom,
+          'bg_school_classroom': ASSETS.backgrounds.schoolClassroom,
+          'bg_office': ASSETS.backgrounds.office,
+          'bg_izakaya': ASSETS.backgrounds.izakaya,
+          'bg_shinjuku': ASSETS.backgrounds.shinjuku,
+          'bg_park_night': ASSETS.backgrounds.parkNight,
+          'bg_sato_living_morning': ASSETS.backgrounds.homeRoom,
+          'bg_sato_entrance_morning': ASSETS.backgrounds.homeRoom,
+          'bg_sato_entrance_night': ASSETS.backgrounds.homeRoom,
+          'bg_sato_living_night': ASSETS.backgrounds.homeRoom,
+          'bg_residential_street_morning': ASSETS.backgrounds.parkNight,
+          'bg_school_entrance': ASSETS.backgrounds.schoolClassroom,
+          'bg_juku_classroom_evening': ASSETS.backgrounds.office,
+          'bg_tokyo_train_night': ASSETS.backgrounds.shinjuku,
+          'bg_tokyo_train_rush': ASSETS.backgrounds.shinjuku,
+          'bg_office_day': ASSETS.backgrounds.office,
+          'bg_office_night': ASSETS.backgrounds.office,
+          'bg_izakaya_night': ASSETS.backgrounds.izakaya,
+          'bg_tokyo_park_night': ASSETS.backgrounds.parkNight,
+          'bg_university_campus': ASSETS.backgrounds.schoolClassroom,
+          'bg_shinjuku_station': ASSETS.backgrounds.shinjuku,
+          'bg_konbini_night': ASSETS.backgrounds.shinjuku,
+          'bg_space_stars': ASSETS.prologue.tokyoAerial,
+          'bg_zoom_earth': ASSETS.prologue.globeTokyo,
+          'bg_zoom_japan': ASSETS.prologue.globeTokyo,
+          'bg_zoom_tokyo': ASSETS.prologue.tokyoAerial,
+          'bg_zoom_neighborhood': ASSETS.prologue.tokyoAerial,
+          'bg_zoom_building': ASSETS.prologue.bunkBedReal,
+          'bg_sato_family_lineup': ASSETS.prologue.bunkBedReal,
+          'bg_sato_floorplan': ASSETS.prologue.madoriBase
+        };
+
+        if (bgMap[bgKey]) return bgMap[bgKey];
+        if (ASSETS.backgrounds && ASSETS.backgrounds[bgKey]) return ASSETS.backgrounds[bgKey];
+        return ASSETS.backgrounds.homeRoom;
+      }
+
+      function resolveCharacterSrc(charInfo) {
+        if (!charInfo) return '';
+        let src = charInfo.assetKey || charInfo.sprite || '';
+        if (!src && charInfo.id) {
+          const id = charInfo.id.toLowerCase();
+          const emo = charInfo.emotion || 'normal';
+          const mapId = {
+            'yui': 'sister',
+            'sister': 'sister',
+            'kenji': 'dad',
+            'dad': 'dad',
+            'sora': 'brother',
+            'brother': 'brother',
+            'kaori': 'mother',
+            'mother': 'mother',
+            'boss': 'boss',
+            'teacher': 'teacher',
+            'girlfriend': 'girlfriend',
+            'mochi': 'mochi'
+          };
+          const mapped = mapId[id] || id;
+          if (ASSETS.characters[mapped]) {
+            src = ASSETS.characters[mapped][emo] || ASSETS.characters[mapped].happy || ASSETS.characters[mapped].normal || Object.values(ASSETS.characters[mapped])[0];
+          }
+        }
+        if (!src) return '';
+        if (src.endsWith('.jpg')) {
+          src = src.replace('.jpg', '.png');
+        }
+        if (!src.startsWith('/') && !src.startsWith('http')) src = '/' + src;
+        return src;
+      }
+
+      function isSpeaking(speaker, charInfo) {
+        if (!speaker || !charInfo) return false;
+        const s = speaker.toLowerCase();
+        const id = (charInfo.id || '').toLowerCase();
+        const assetKey = (charInfo.assetKey || '').toLowerCase();
+        
+        if (id && s.includes(id)) return true;
+        if (assetKey && assetKey.includes(s)) return true;
+        
+        const nameMap = {
+          'yui': ['yui', 'sister'],
+          'mother': ['mother', 'kaori'],
+          'kaori': ['mother', 'kaori'],
+          'kenji': ['kenji', 'dad', 'father', 'sato'],
+          'dad': ['kenji', 'dad', 'father'],
+          'boss': ['boss'],
+          'sora': ['sora', 'brother'],
+          'brother': ['sora', 'brother'],
+          'girlfriend': ['girlfriend'],
+          'teacher': ['teacher']
+        };
+        
+        for (const [key, aliases] of Object.entries(nameMap)) {
+          if (aliases.includes(s) && (aliases.includes(id) || aliases.some(a => assetKey.includes(a)))) {
+            return true;
+          }
+        }
+        return false;
+      }
+
       if (bgImg) {
-        let bgSrc = step.bg || ASSETS.backgrounds.homeRoom;
+        let bgSrc = resolveBg(step.bg);
         if (!bgSrc.startsWith('/') && !bgSrc.startsWith('http')) bgSrc = '/' + bgSrc;
         bgImg.src = bgSrc;
       }
@@ -326,45 +461,67 @@
 
         const charImg1 = document.getElementById('char-img-1');
         const charImg2 = document.getElementById('char-img-2');
+        const charContainer1 = document.getElementById('char-container-1');
+        const charContainer2 = document.getElementById('char-container-2');
+
+        const subChar = step.secondaryCharacter || step.subCharacter || (step.subCharacters && step.subCharacters[0]);
 
         // Primary Character
         if (step.character) {
-          let src = step.character.assetKey || '';
-          if (!src && step.character.id) {
-            const id = step.character.id;
-            const emo = step.character.emotion || 'normal';
-            if (ASSETS.characters[id]) {
-              src = ASSETS.characters[id][emo] || Object.values(ASSETS.characters[id])[0];
-            }
+          let src = resolveCharacterSrc(step.character);
+          if (src) {
+            charImg1.src = src;
+            charImg1.classList.remove('opacity-0');
+            charImg1.classList.add('opacity-100');
+            charImg1.style.display = 'block';
+          } else {
+            charImg1.src = '';
+            charImg1.style.display = 'none';
           }
-          if (!src.startsWith('/') && !src.startsWith('http')) src = '/' + src;
-          charImg1.src = src;
-          charImg1.classList.remove('opacity-0');
-          charImg1.classList.add('opacity-100');
-          charImg1.style.display = 'block';
         } else {
           charImg1.src = '';
           charImg1.style.display = 'none';
         }
 
-        // Secondary Character (2-character side-by-side layout)
-        if (step.secondaryCharacter) {
-          let secSrc = step.secondaryCharacter.assetKey || '';
-          if (!secSrc && step.secondaryCharacter.id) {
-            const id = step.secondaryCharacter.id;
-            if (ASSETS.characters[id]) {
-              secSrc = ASSETS.characters[id].happy || ASSETS.characters[id].normal || Object.values(ASSETS.characters[id])[0];
-            }
+        // Secondary / Sub Character
+        if (subChar) {
+          let secSrc = resolveCharacterSrc(subChar);
+          if (secSrc) {
+            charImg2.src = secSrc;
+            charImg2.classList.remove('opacity-0', 'hidden');
+            charImg2.classList.add('opacity-100');
+            charContainer2.classList.remove('hidden');
+            charContainer2.style.display = 'flex';
+            charContainer1.style.width = '50%';
+          } else {
+            charContainer2.classList.add('hidden');
+            charContainer2.style.display = 'none';
+            charContainer1.style.width = '100%';
           }
-          if (!secSrc.startsWith('/') && !secSrc.startsWith('http')) secSrc = '/' + secSrc;
-          charImg2.src = secSrc;
-          charImg2.classList.remove('opacity-0', 'hidden');
-          charImg2.classList.add('opacity-100');
-          charImg2.style.display = 'block';
         } else {
-          charImg2.src = '';
-          charImg2.style.display = 'none';
-          charImg2.classList.add('hidden');
+          charContainer2.classList.add('hidden');
+          charContainer2.style.display = 'none';
+          charContainer1.style.width = '100%';
+        }
+
+        // Active / Inactive animation & performance styling
+        const speaker = step.speaker || '';
+        const char1Active = isSpeaking(speaker, step.character) || (!isSpeaking(speaker, subChar));
+        const char2Active = isSpeaking(speaker, subChar);
+
+        if (subChar) {
+          if (char1Active && !char2Active) {
+            charContainer1.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-105 brightness-100 z-25';
+            charContainer2.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-95 brightness-75 z-10 opacity-80';
+          } else if (char2Active && !char1Active) {
+            charContainer1.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-95 brightness-75 z-10 opacity-80';
+            charContainer2.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-105 brightness-100 z-25';
+          } else {
+            charContainer1.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-100 brightness-100 z-15';
+            charContainer2.className = 'transition-all duration-300 flex items-end justify-center w-1/2 transform scale-100 brightness-100 z-15';
+          }
+        } else {
+          charContainer1.className = 'transition-all duration-300 flex items-end justify-center w-full transform scale-100 brightness-100 z-10';
         }
       }
 
@@ -384,6 +541,11 @@
       const dialogueText = document.getElementById('dialogue-text');
       if (dialogueText) {
         dialogueText.innerHTML = text;
+        if (step.isMonologue) {
+          dialogueText.className = 'text-indigo-200 text-xl leading-relaxed italic min-h-[3.5rem]';
+        } else {
+          dialogueText.className = 'text-slate-100 text-xl leading-relaxed font-normal min-h-[3.5rem]';
+        }
       }
 
       // Data Labels if present
@@ -438,36 +600,44 @@
       document.getElementById('quiz-feedback').classList.add('hidden');
       document.getElementById('quiz-retry-btn').classList.add('hidden');
 
-      quiz.options.forEach((opt, idx) => {
+      quiz.options.forEach((optText, idx) => {
         const btn = document.createElement('button');
         btn.className = 'flex flex-col items-center justify-between p-4 rounded-none bg-slate-800 hover:bg-slate-700 border border-slate-700 text-center font-medium transition shadow flex-1 min-w-[200px] max-w-[280px]';
         
         btn.innerHTML = `
           <div class="w-full flex items-center justify-center">
-            <div class="text-slate-100 text-sm md:text-base font-semibold leading-snug">${opt.text}</div>
+            <div class="text-slate-100 text-sm md:text-base font-semibold leading-snug">${optText}</div>
           </div>
         `;
 
         btn.onclick = (e) => {
           e.stopPropagation();
-          handleQuizAnswer(opt);
+          handleQuizAnswer(idx, quiz);
         };
         optionsContainer.appendChild(btn);
       });
     }
 
-    function handleQuizAnswer(opt) {
+    function handleQuizAnswer(selectedIdx, quiz) {
       const feedback = document.getElementById('quiz-feedback');
       feedback.classList.remove('hidden');
-      if (opt.correct) {
+      
+      const correctIdx = Number(quiz.correctIndex ?? 0);
+      const isCorrect = (Number(selectedIdx) === correctIdx);
+
+      if (isCorrect) {
         feedback.className = 'p-4 rounded-none text-lg font-medium mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-        feedback.innerText = `✓ Correct! ${opt.explanation}`;
+        feedback.innerText = `✓ Correct! Well done.`;
         setTimeout(() => {
-          openExplanationOverlay(opt);
+          openExplanationOverlayFromQuiz(quiz);
         }, 1200);
       } else {
         feedback.className = 'p-4 rounded-none text-lg font-medium mb-4 bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse';
-        feedback.innerText = `✗ Incorrect. ${opt.explanation}`;
+        let wrongMsg = 'Incorrect. Try another option!';
+        if (quiz.wrongFeedback && quiz.wrongFeedback[selectedIdx]) {
+          wrongMsg = quiz.wrongFeedback[selectedIdx];
+        }
+        feedback.innerText = `✗ ${wrongMsg}`;
         document.getElementById('quiz-retry-btn').classList.remove('hidden');
       }
     }
@@ -477,22 +647,26 @@
       document.getElementById('quiz-retry-btn').classList.add('hidden');
     }
 
-    function openExplanationOverlay(correctOpt) {
+    function openExplanationOverlayFromQuiz(quiz) {
       isQuizActive = false;
       document.getElementById('quiz-overlay').classList.add('hidden');
       
-      explanationSlides = [
-        {
-          title: "Correct Answer Insight",
-          text: correctOpt.explanation,
-          image: currentStepData.bg || ASSETS.prologue.tokyoAerial
-        }
-      ];
-      
-      currentExplanationSlideIndex = 0;
-      isExplanationActive = true;
-      document.getElementById('explanation-overlay').classList.remove('hidden');
-      renderExplanationSlide();
+      if (quiz.revealSlides && quiz.revealSlides.length > 0) {
+        openKeywordSlides(quiz.revealSlides.map(s => ({
+          title: s.title,
+          bullets: s.bullets || [],
+          mediaKey: s.mediaKey || currentStepData.bg || ASSETS.prologue.tokyoAerial,
+          mediaType: s.mediaType || 'image'
+        })), "QUIZ REVEAL");
+      } else {
+        openKeywordSlides([
+          {
+            title: "Correct Answer Insight",
+            bullets: [{ heading: 'Correct Answer', body: 'You successfully answered the quiz!' }],
+            mediaKey: currentStepData.bg || ASSETS.prologue.tokyoAerial
+          }
+        ], "QUIZ REVEAL");
+      }
     }
 
     // 3. Keyword Popup with Multi-slide support

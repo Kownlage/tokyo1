@@ -142,62 +142,98 @@ export const GAME_SCRIPT: {
   ],
 
   // ==========================================================================
-  // DAY 1: 妹・Yui編（東京の小学生の1日）
+  // DAY 1: 妹・Yui編（東京の小学生の1日 — 全訂正反映・完全版）
   // ==========================================================================
   day1: [
+    // --- Scene 1-1 〜 1-8: 自宅リビングの朝〜登校クイズ ---
     {
       id: 'd1_01',
       type: 'dialogue',
-      bg: 'bg_sato_entrance_morning',
+      bg: 'bg_home_room',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'happy' },
-      secondaryCharacter: { id: 'kaori', assetKey: 'char_mother_happy' },
-      text: "Good morning! I'm all packed and ready for school!"
+      character: { id: 'yui', emotion: 'sleepy' },
+      text: "Ugh... I'm so sleepy, but I have to go to school. Good morning, Mom."
     },
     {
       id: 'd1_02',
       type: 'dialogue',
-      bg: 'bg_sato_entrance_morning',
-      speaker: 'Mother',
-      character: { id: 'kaori', assetKey: 'char_mother_happy' },
-      secondaryCharacter: { id: 'yui', assetKey: 'yui_happy' },
-      text: "Have a great day, Yui! Don't forget your yellow safety hat!"
+      bg: 'bg_home_room',
+      speaker: 'Mom',
+      text: "Morning! Here's your breakfast—rice, miso soup, and grilled fish."
     },
     {
       id: 'd1_03',
       type: 'dialogue',
-      bg: 'bg_sato_entrance_morning',
+      bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'happy' },
-      text: "I'm heading out!"
+      text: 'Thank you! Munch, munch... That was so good!'
     },
     {
       id: 'd1_04',
-      type: 'quiz',
-      bg: 'bg_residential_street_morning',
+      type: 'dialogue',
+      bg: 'bg_home_room',
+      speaker: 'Mom',
+      text: 'Look at the clock! You only have five minutes left—hurry up!'
+    },
+    {
+      id: 'd1_05',
+      type: 'dialogue',
+      bg: 'bg_home_room',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'normal' },
-      text: 'Look, my neighborhood group is already waiting at the corner!',
-      quiz: {
-        question: 'How do elementary school students in Tokyo usually get to school?',
-        options: ['Walk in a group', 'Yellow school bus', 'Driven by parents'],
-        correctIndex: 0,
-        wrongFeedback: {
-          1: 'Actually, Japanese public elementary schools almost never use yellow school buses!',
-          2: 'Most parents do not drive their kids to school in Tokyo—kids walk together!'
-        },
-        revealSlides: [
+      character: { id: 'yui', emotion: 'panic' },
+      text: "Oh no, I'm gonna be late! Okay, I'll hurry!"
+    },
+    {
+      id: 'd1_06',
+      type: 'dialogue',
+      bg: 'bg_home_room',
+      speaker: 'Mom',
+      text: 'Make sure you grab your backpack before you run out!'
+    },
+    {
+      id: 'd1_07',
+      type: 'dialogue',
+      bg: 'bg_home_room',
+      speaker: 'Yui',
+      character: { id: 'yui', assetKey: 'yui_randoseru' },
+      text: 'Got it! I really love this color on my [Randoseru]!',
+      keywordPopup: {
+        keyword: 'Randoseru',
+        slides: [
           {
-            mediaKey: 'day1.revealShudanToko',
-            title: 'Correct! Group Walking — Shudan Toko',
+            mediaKey: 'day1.popupRandoseru',
+            title: 'Randoseru — Japanese Elementary School Backpack',
             bullets: [
               {
-                heading: 'Neighborhood Walking Groups',
-                body: 'Elementary students walk to school together in organized neighborhood groups led by older 5th and 6th graders.'
+                heading: 'Built for 6 Years',
+                body: 'A sturdy, handcrafted leather backpack used every day from Grade 1 through Grade 6, typically costing $350 to $450.'
               },
               {
-                heading: 'Safe & Independent Commutes',
-                body: 'Drivers stop carefully at crosswalks where crossing guards wave yellow flags, helping young kids build independence early.'
+                heading: 'High Functionality & Capacity',
+                body: 'Engineered to hold heavy textbooks, notebooks, a pencil case, and water bottles neatly inside a rigid box frame.'
+              },
+              {
+                heading: 'Ergonomic Shoulder Support',
+                body: "Specially designed padded straps and back cushions distribute weight evenly so it does not strain a child's shoulders or posture."
+              }
+            ]
+          },
+          {
+            mediaKey: 'day1.descSeifuku',
+            title: 'School Uniforms — Seifuku',
+            bullets: [
+              {
+                heading: 'Casual Clothes in Public Elementary School',
+                body: 'Public elementary school students in Japan generally do not wear uniforms, while standardized uniforms called Seifuku become mandatory starting in junior high school at age 12.'
+              },
+              {
+                heading: 'Active Play & Easy Washing',
+                body: 'Elementary kids run around and get dirty every day, so comfortable, washable everyday clothes are far more practical.'
+              },
+              {
+                heading: 'Rapid Growth Spurts',
+                body: 'Children grow out of their clothes quickly between ages 6 and 12, making expensive tailored uniforms hard to keep up with.'
               }
             ]
           }
@@ -205,13 +241,56 @@ export const GAME_SCRIPT: {
       }
     },
     {
-      id: 'd1_05',
+      id: 'd1_08',
+      type: 'quiz',
+      bg: 'bg_home_room',
+      speaker: 'Yui',
+      character: { id: 'yui', assetKey: 'yui_randoseru' },
+      text: "Alright, I'm off! Ittekimasu!",
+      quiz: {
+        question: 'How does Yui get to her elementary school?',
+        options: ['Walk in a group', 'Train alone', 'School bus'],
+        correctIndex: 0,
+        wrongFeedback: {
+          1: 'My public elementary school is right in my neighborhood—no train needed!',
+          2: 'Public elementary schools don\'t have school buses, and parent drop-offs are usually against the rules!'
+        },
+        revealSlides: [
+          {
+            mediaKey: 'day1.revealShudanToko',
+            title: 'Correct! Shudan Toko — Group Walking',
+            bullets: [
+              {
+                heading: 'Strict School Districts',
+                body: 'Kids attend assigned neighborhood elementary schools within a 5-to-20-minute walk.'
+              },
+              {
+                heading: 'Grade 1–6 Walking Groups',
+                body: 'Neighborhood students form mixed-grade groups and walk together with no parents.'
+              },
+              {
+                heading: 'Protecting Younger Kids',
+                body: 'Older students walk at the front and back with 1st-graders safely in the middle.'
+              },
+              {
+                heading: 'Core Values',
+                body: 'Builds teamwork, responsibility, and mutual support from age six.'
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    // --- 学校到着後テロップ & Quiz #2: 上履き＆名札（2枚スライド） ---
+    {
+      id: 'd1_09',
       type: 'telop',
       bg: 'bg_black',
       title: 'Arriving at School'
     },
     {
-      id: 'd1_06',
+      id: 'd1_10',
       type: 'quiz',
       bg: 'bg_school_entrance',
       speaker: 'Yui',
@@ -228,29 +307,88 @@ export const GAME_SCRIPT: {
         revealSlides: [
           {
             mediaKey: 'day1.revealUwabaki',
-            title: 'Correct! Indoor School Shoes — Uwabaki',
+            title: 'Correct! Indoor Shoes — Uwabaki',
             bullets: [
               {
-                heading: 'Keeping Classrooms Spotless',
-                body: 'Every student removes outdoor sneakers at the entrance locker and puts on white indoor slippers called Uwabaki.'
+                heading: 'Mandatory Indoor Shoes',
+                body: 'Every student must prepare their own pair of indoor shoes called Uwabaki and switch into them at the entrance lockers.'
               },
               {
-                heading: 'Shared Responsibility',
-                body: 'Because students clean their own classrooms every day without janitors, keeping outdoor dirt out is essential.'
+                heading: 'Matching Design',
+                body: 'Almost all students wear the exact same plain white slip-on design, avoiding competition over brand-name sneakers.'
+              },
+              {
+                heading: 'Separate Gym Shoes',
+                body: 'On top of regular Uwabaki, students keep a separate pair of athletic indoor shoes strictly for the gymnasium.'
+              },
+              {
+                heading: 'Cleanliness & Discipline',
+                body: 'Keeps classrooms spotless and builds daily respect for shared spaces.'
               }
             ]
           },
           {
-            mediaKey: 'day1.revealNafuda',
-            title: 'School Uniforms & Name Tags — Nafuda',
+            mediaKey: 'day1.descNafuda',
+            title: 'School Name Tags — Nafuda',
             bullets: [
               {
-                heading: 'Mandatory Name Badges',
-                body: 'Public elementary students wear pinned name badges called Nafuda showing their grade, class, and full name while inside the school building.'
+                heading: 'Daily Name Tags',
+                body: 'Besides changing shoes, students must pin a cloth name tag called Nafuda showing their grade, class, and name onto their shirt every morning.'
               },
               {
-                heading: 'Safety Outside Campus',
-                body: 'For child safety, students remove or flip their name tags inside their pockets before walking home so strangers cannot read their names on the street.'
+                heading: 'Large Tokyo Student Bodies',
+                body: "Tokyo elementary schools often have hundreds of students per grade, so name tags help classmates and teachers quickly learn everyone's names."
+              },
+              {
+                heading: 'Building Good Habits',
+                body: 'Putting on Uwabaki and Nafuda every day instills responsibility, routine, and a sense of belonging.'
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    // --- 始業チャイム（独立シーン）→ ギリギリ到着 → 全校集会 ---
+    {
+      id: 'd1_11a',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      sfx: 'chime',
+      text: 'Kin-kon-kan-kon...'
+    },
+    {
+      id: 'd1_11b',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      speaker: 'Yui',
+      character: { id: 'yui', emotion: 'panic' },
+      text: 'Phew, I barely made it in time!!'
+    },
+    {
+      id: 'd1_12',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      speaker: 'Teacher',
+      text: 'Everyone, line up in the hallway right now—we have [Zenkoshukai] today!',
+      keywordPopup: {
+        keyword: 'Zenkoshukai',
+        slides: [
+          {
+            mediaKey: 'day1.popupAssemblyTaiikuzuwari',
+            title: 'School Assembly — Zenkoshukai',
+            bullets: [
+              {
+                heading: 'Standing While Listening',
+                body: 'When the principal or teachers speak during an assembly, students are generally expected to stand straight and pay attention.'
+              },
+              {
+                heading: 'Sitting Style — Taiiku-zuwari',
+                body: 'While waiting for teachers or during longer announcements on the gym floor, students must sit with their knees hugged to their chest in a formal posture called Taiiku-zuwari.'
+              },
+              {
+                heading: 'Group Discipline',
+                body: 'Practiced from age six so hundreds of students stay organized and focused without chairs.'
               }
             ]
           }
@@ -258,129 +396,237 @@ export const GAME_SCRIPT: {
       }
     },
     {
-      id: 'd1_07',
+      id: 'd1_13',
       type: 'dialogue',
       bg: 'bg_school_classroom',
-      speaker: 'Teacher',
-      character: { id: 'teacher', assetKey: 'char_teacher_normal' },
-      secondaryCharacter: { id: 'yui', assetKey: 'yui_normal' },
-      text: 'Everyone, take out your Kanji drill notebooks for morning practice!'
+      speaker: 'Yui',
+      character: { id: 'yui', emotion: 'sleepy' },
+      text: 'Ugh, Zenkoshukai was the absolute worst... Sitting on that hard gym floor is so boring.'
+    },
+
+    // --- 授業開始チャイム → 結衣セリフ → 時間割紙のみ表示 ---
+    {
+      id: 'd1_14a',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      sfx: 'chime',
+      text: 'Kin-kon-kan-kon...'
     },
     {
-      id: 'd1_08',
+      id: 'd1_14b',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      speaker: 'Yui',
+      character: { id: 'yui', emotion: 'happy' },
+      text: "Alright, time for class! Let's check today's schedule."
+    },
+    {
+      id: 'd1_15',
+      type: 'dialogue',
+      bg: 'day1.scheduleElementary',
+      speaker: 'Yui',
+      text: "Each period is 45 minutes long! Looks like we have Moral Education first today. I can't wait!"
+    },
+
+    // --- 授業後テロップ（背景そのまま）→ 4時間目終了チャイム → Quiz #3: 給食＆掃除（2枚スライド） ---
+    {
+      id: 'd1_16',
+      type: 'telop',
+      bg: 'bg_school_classroom',
+      title: 'After Class'
+    },
+    {
+      id: 'd1_17a',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      sfx: 'chime',
+      text: 'Kin-kon-kan-kon...'
+    },
+    {
+      id: 'd1_17b',
       type: 'quiz',
       bg: 'bg_school_classroom',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'normal' },
-      secondaryCharacter: { id: 'teacher', assetKey: 'char_teacher_normal' },
-      text: "Time for [Kanji] practice! Let's see how many characters I remember today.",
+      character: { id: 'yui', emotion: 'happy' },
+      text: "Phew, 4th period is finally over! Next up is lunchtime—I'm starving!",
       quiz: {
-        question: 'How many Kanji characters do Japanese students learn by the end of elementary school?',
-        options: ['1,026 characters', '100 characters', '5,000 characters'],
+        question: 'What is lunch like at a Japanese public elementary school?',
+        options: ['School-provided meal', 'Lunchbox every day', 'School cafeteria'],
         correctIndex: 0,
         wrongFeedback: {
-          1: 'Way more than 100—first graders alone learn 80 characters!',
-          2: 'Not quite 5,000 in elementary school, though adults know a few thousand!'
+          1: 'Actually, everyone eats the exact same school-provided meal!',
+          2: "Japanese public elementary schools don't even have cafeterias!"
+        },
+        revealSlides: [
+          {
+            mediaKey: 'day1.revealKyushoku',
+            title: 'Correct! School Lunch — Kyushoku',
+            bullets: [
+              {
+                heading: 'Nutritionally Balanced Meals',
+                body: 'Instead of bringing lunch from home, students eat hot, balanced meals planned by a school nutritionist.'
+              },
+              {
+                heading: 'Rotating Lunch Duty — Kyushoku Toban',
+                body: 'Every student takes turns on lunch duty, wearing white aprons, caps, and masks to serve the food brought from the school kitchen to their classmates.'
+              }
+            ]
+          },
+          {
+            mediaKey: 'day1.descSojiCleaning',
+            title: 'School Cleaning Time — Soji',
+            bullets: [
+              {
+                heading: 'Daily Cleaning Routine',
+                body: 'Every day after lunch, students use brooms and damp rags to clean their own classrooms and nearby hallways during Soji.'
+              },
+              {
+                heading: 'Responsibility & Teamwork',
+                body: 'Both serving lunch and cleaning shared spaces are designed to teach kids responsibility for what they eat and use, as well as how to cooperate with others.'
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    // --- 午後授業チャイム → 先生 → 漢字青字解説 → Quiz #4: 漢字1,026字 ---
+    {
+      id: 'd1_18a',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      sfx: 'chime',
+      text: 'Kin-kon-kan-kon...'
+    },
+    {
+      id: 'd1_18b',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      speaker: 'Teacher',
+      text: "Next up is Japanese class—we're starting with a Kanji quiz today!"
+    },
+    {
+      id: 'd1_19',
+      type: 'quiz',
+      bg: 'bg_school_classroom',
+      speaker: 'Yui',
+      character: { id: 'yui', emotion: 'panic' },
+      text: "A [Kanji] quiz?! Ugh, I'm so bad at Kanji—I can never remember how to write them!",
+      keywordPopup: {
+        keyword: 'Kanji',
+        slides: [
+          {
+            mediaKey: 'day1.revealKanjiDrill',
+            title: 'Japanese Writing System — Kanji',
+            bullets: [
+              {
+                heading: 'Three Writing Systems',
+                body: 'Japanese uses three scripts together—Hiragana, Katakana, and complex characters adopted from Chinese called Kanji.'
+              },
+              {
+                heading: 'Daily Handwriting Drills',
+                body: 'Unlike alphabets, each Kanji has its own meaning, multiple readings, and strict stroke order that students memorize by writing repeatedly in grid notebooks.'
+              }
+            ]
+          }
+        ]
+      },
+      quiz: {
+        question: 'How many Kanji characters do students learn in elementary school alone?',
+        options: ['100', '500', '1,026'],
+        correctIndex: 2,
+        wrongFeedback: {
+          0: 'Way more than 100!',
+          1: 'Keep going higher!'
         },
         revealSlides: [
           {
             mediaKey: 'day1.revealKanjiDrill',
-            title: 'Correct! Mastering 1,026 Kanji in Elementary School',
+            title: 'Correct! 1,026 Elementary Kanji',
             bullets: [
               {
-                heading: 'Grade-by-Grade Curriculum',
-                body: 'First graders start with 80 basic characters, jumping to 160 in 2nd grade and 200 each in 3rd through 6th grade.'
+                heading: '1,026 Characters by Grade 6',
+                body: 'Elementary students learn 1,026 specific Kanji between ages 6 and 12.'
               },
               {
-                heading: 'Stroke Order & Repetition',
-                body: 'Students practice writing each character dozens of times in square-grid notebooks, memorizing both stroke order and multiple readings.'
+                heading: 'Repetitive Kanji Drills',
+                body: 'Students use dedicated practice workbooks called Kanji Drills, writing the exact same character hundreds of times until muscle memory takes over.'
+              },
+              {
+                heading: 'Lifelong Foundation',
+                body: 'Those 1,026 characters make up nearly half of the 2,136 Joyo Kanji required to read newspapers and books in daily adult life.'
               }
             ]
           }
         ]
       }
     },
+
+    // --- 下校チャイム → 疲れセリフ → Quiz #5: 放課後の塾＆夜のひとり電車（2枚スライド） ---
     {
-      id: 'd1_09',
-      type: 'telop',
-      bg: 'bg_black',
-      title: 'After School'
+      id: 'd1_20a',
+      type: 'dialogue',
+      bg: 'bg_school_classroom',
+      sfx: 'chime',
+      text: 'Kin-kon-kan-kon...'
     },
     {
-      id: 'd1_10',
+      id: 'd1_20b',
       type: 'quiz',
-      bg: 'bg_juku_classroom_evening',
-      speaker: 'Yui',
-      character: { id: 'yui', emotion: 'normal' },
-      text: "Regular school is over, so now I'm heading straight to [Juku]!",
-      quiz: {
-        question: 'What is Juku, where many Tokyo kids go after regular school ends?',
-        options: ['Private cram school', 'Soccer practice', 'Video game arcade'],
-        correctIndex: 0,
-        wrongFeedback: {
-          1: 'Not sports—many Tokyo kids head straight to extra evening academic classes!',
-          2: 'Wish it were an arcade, but Juku is actually an intense after-school study academy!'
-        },
-        revealSlides: [
-          {
-            mediaKey: 'day1.revealJuku',
-            title: 'Correct! After-School Cram School — Juku',
-            bullets: [
-              {
-                heading: 'Intense Exam Preparation',
-                body: 'Many Tokyo elementary students attend private evening cram schools called Juku several nights a week to prepare for competitive junior high entrance exams.'
-              },
-              {
-                heading: 'Long Study Days',
-                body: 'With lessons often running until 8:00 or 9:00 PM, busy students eat packed bento dinners during short breaks between classes.'
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      id: 'd1_11',
-      type: 'quiz',
-      bg: 'bg_tokyo_train_night',
+      bg: 'bg_school_classroom',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'sleepy' },
-      sfx: 'train_chime',
-      text: 'Juku finally ended at 9:00 PM... Time to catch the train home!',
+      text: "School's finally over for today! Phew, I'm exhausted!",
       quiz: {
-        question: 'How do elementary school kids in Tokyo usually get home from evening cram school?',
-        options: ['Ride train alone', 'Wait for parents', 'Take a taxi'],
+        question: 'What do many elementary school students in Tokyo do right after school?',
+        options: ['Go to cram school', 'Play at the park', 'Go straight home'],
         correctIndex: 0,
         wrongFeedback: {
-          1: 'Parents rarely pick them up by car—even young kids take public transit themselves!',
-          2: 'Taxis are way too expensive for daily commutes—kids use IC train cards!'
+          1: 'I wish! In Tokyo, lots of kids head straight to cram school instead of the park!',
+          2: 'Not yet—my day is only half over! I still have evening classes at Juku!'
         },
         revealSlides: [
           {
-            mediaKey: 'day1.revealSoloCommute',
-            title: 'Correct! Riding Public Transit Alone',
+            mediaKey: 'day1.descJukuNight',
+            title: 'Correct! Cram School — Juku',
             bullets: [
               {
-                heading: 'High Public Safety',
-                body: "Thanks to Tokyo's low crime rate and punctual transit system, kids as young as 7 or 8 routinely ride trains and buses alone even at night."
+                heading: 'After-School Study',
+                body: 'Many Tokyo elementary students head straight to private cram schools called Juku to prepare for competitive junior high entrance exams.'
               },
               {
-                heading: 'IC Card Tap & Parent Alerts',
-                body: "Kids tap prepaid IC cards like Suica at ticket gates, automatically sending a notification to their parents' smartphones."
+                heading: 'Long Evening Hours',
+                body: 'Classes often run from 5:00 PM until 9:00 PM, meaning kids eat boxed dinners during short breaks between lessons.'
+              }
+            ]
+          },
+          {
+            mediaKey: 'day1.revealKidTrain',
+            title: 'Commuting Alone at Night',
+            bullets: [
+              {
+                heading: 'Solo Train Rides',
+                body: 'Even late at night around 9:00 PM, it is very common in Tokyo for elementary school kids to ride crowded commuter trains completely alone without parents.'
+              },
+              {
+                heading: 'High Public Safety & Independence',
+                body: "Reflects Tokyo's remarkably low street crime rate and a culture that encourages children to navigate public transit independently from a young age."
               }
             ]
           }
         ]
       }
     },
+
+    // --- 帰宅後テロップ → 22時帰宅 → ガチャ → ただいま／おかえり → END ---
     {
-      id: 'd1_12',
+      id: 'd1_21',
       type: 'telop',
       bg: 'bg_black',
       title: 'Back Home'
     },
     {
-      id: 'd1_13',
+      id: 'd1_22',
       type: 'dialogue',
       bg: 'bg_sato_entrance_night',
       speaker: 'Yui',
@@ -388,29 +634,25 @@ export const GAME_SCRIPT: {
       text: "Finally made it home... It's already 10:00 PM! What a long day."
     },
     {
-      id: 'd1_14',
+      id: 'd1_23',
       type: 'dialogue',
-      bg: 'bg_sato_living_night',
-      speaker: 'SFX',
+      bg: 'bg_sato_entrance_night',
       sfx: 'door_open',
       text: '*Clack...*'
     },
     {
-      id: 'd1_15',
+      id: 'd1_24',
       type: 'dialogue',
       bg: 'bg_sato_living_night',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'happy' },
-      secondaryCharacter: { id: 'kaori', assetKey: 'char_mother_happy' },
       text: "I'm home!!"
     },
     {
-      id: 'd1_16',
+      id: 'd1_25',
       type: 'dialogue',
       bg: 'bg_sato_living_night',
-      speaker: 'Mother',
-      character: { id: 'kaori', assetKey: 'char_mother_happy' },
-      secondaryCharacter: { id: 'yui', assetKey: 'yui_happy' },
+      speaker: 'Mom',
       text: 'Welcome home!'
     },
     {
@@ -422,9 +664,10 @@ export const GAME_SCRIPT: {
   ],
 
   // ==========================================================================
-  // DAY 2: 父・Kenji編（東京の会社員の1日）
+  // DAY 2: 父・Kenji編（東京の会社員の1日 — 全訂正反映・完全版）
   // ==========================================================================
   day2: [
+    // --- Scene 2-1 〜 2-3: 朝の玄関＆満員電車クイズ（5枚スライド） ---
     {
       id: 'd2_01',
       type: 'dialogue',
@@ -466,7 +709,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'day2.revealOshiya',
+            mediaKey: 'day2.revealTokyoTrainNetwork',
             title: "Correct! Tokyo's Incredible Train System",
             bullets: [
               {
@@ -480,7 +723,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'bg_tokyo_train_rush',
+            mediaKey: 'day2.revealTrainFrequency',
             title: 'Trains Arrive Every 3 Minutes',
             bullets: [
               {
@@ -490,7 +733,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'bg_tokyo_train_rush',
+            mediaKey: 'day2.revealTrainQueue',
             title: 'Always Lining Up in Neat Queues',
             bullets: [
               {
@@ -514,7 +757,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'bg_tokyo_train_rush',
+            mediaKey: 'day2.revealDelayCertificate',
             title: 'Official Delay Certificates',
             bullets: [
               {
@@ -530,6 +773,8 @@ export const GAME_SCRIPT: {
         ]
       }
     },
+
+    // --- Scene 2-4 〜 2-5: オフィス到着テロップ＆ノッククイズ ---
     {
       id: 'd2_05',
       type: 'telop',
@@ -539,7 +784,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd2_06',
       type: 'quiz',
-      bg: 'bg_office_day',
+      bg: 'bg_office_door',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'panic' },
       text: "Phew, I barely made it in time! My meeting starts right now—let's head into the conference room!",
@@ -553,7 +798,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'bg_office_day',
+            mediaKey: 'day2.revealBusinessKnock',
             title: 'Correct! Business Knocking Etiquette — Three Knocks',
             bullets: [
               {
@@ -569,6 +814,8 @@ export const GAME_SCRIPT: {
         ]
       }
     },
+
+    // --- Scene 2-6 〜 2-7: 会議終了テロップ＆謙遜クイズ ---
     {
       id: 'd2_07',
       type: 'telop',
@@ -601,7 +848,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'day2.revealKamiza',
+            mediaKey: 'day2.revealHumbleBow',
             title: 'Correct! Modesty & Humility — Kenkyo',
             bullets: [
               {
@@ -617,6 +864,8 @@ export const GAME_SCRIPT: {
         ]
       }
     },
+
+    // --- Scene 2-8 〜 2-9: 定時テロップ＆残業（ブラック企業解説） ---
     {
       id: 'd2_10',
       type: 'telop',
@@ -634,7 +883,7 @@ export const GAME_SCRIPT: {
         keyword: 'Zangyo',
         slides: [
           {
-            mediaKey: 'bg_office_night',
+            mediaKey: 'day2.popupZangyo',
             title: 'Overtime Work — Zangyo',
             bullets: [
               {
@@ -650,6 +899,8 @@ export const GAME_SCRIPT: {
         ]
       }
     },
+
+    // --- Scene 2-10 〜 2-12: 3時間後テロップ＆飲み会への誘い ---
     {
       id: 'd2_12',
       type: 'telop',
@@ -705,19 +956,20 @@ export const GAME_SCRIPT: {
       bg: 'bg_black',
       title: 'Heading to the Izakaya'
     },
+
+    // --- Scene 2-13 〜 2-14: 居酒屋（2枚スライド）＆二軒目 ---
     {
       id: 'd2_19',
       type: 'dialogue',
       bg: 'bg_izakaya_night',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'happy' },
-      secondaryCharacter: { id: 'boss', assetKey: 'char_boss_drunk' },
       text: 'We made it to the [Izakaya]!',
       keywordPopup: {
         keyword: 'Izakaya',
         slides: [
           {
-            mediaKey: 'day2.popupNomikai',
+            mediaKey: 'day2.popupIzakayaNomihodai',
             title: 'Japanese Pub Culture — Izakaya',
             bullets: [
               {
@@ -735,7 +987,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'day2.revealKamiza',
+            mediaKey: 'day2.popupIzakayaEtiquette',
             title: 'Company Drinking Etiquette',
             bullets: [
               {
@@ -764,14 +1016,14 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_izakaya_night',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'char_boss_drunk' },
+      character: { id: 'boss', assetKey: 'char_boss_normal' },
       secondaryCharacter: { id: 'kenji', assetKey: 'kenji_panic' },
       text: "Kenji! Let's head to [Nikenme]!",
       keywordPopup: {
         keyword: 'Nikenme',
         slides: [
           {
-            mediaKey: 'bg_izakaya_night',
+            mediaKey: 'day2.popupNikenme',
             title: 'Bar Hopping Culture — Nikenme',
             bullets: [
               {
@@ -791,6 +1043,8 @@ export const GAME_SCRIPT: {
       character: { id: 'kenji', emotion: 'panic' },
       text: 'A second bar?! ... ... ... Yes, sir!'
     },
+
+    // --- Scene 2-15 〜 2-17: 二軒目終わり〜終電逃し（2枚スライド）〜公園で夜明かし ---
     {
       id: 'd2_23',
       type: 'telop',
@@ -800,7 +1054,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd2_24',
       type: 'dialogue',
-      bg: 'bg_tokyo_train_night',
+      bg: 'bg_tokyo_station_midnight',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'panic' },
       text: 'Oh no... I missed the [Shuden]!!',
@@ -808,7 +1062,7 @@ export const GAME_SCRIPT: {
         keyword: 'Shuden',
         slides: [
           {
-            mediaKey: 'bg_tokyo_train_night',
+            mediaKey: 'day2.popupShudenGate',
             title: 'The Last Train — Shuden',
             bullets: [
               {
@@ -822,7 +1076,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'bg_tokyo_park_night',
+            mediaKey: 'day2.popupMissedLastTrain',
             title: 'Surviving Until the First Train',
             bullets: [
               {
@@ -859,9 +1113,10 @@ export const GAME_SCRIPT: {
   ],
 
   // ==========================================================================
-  // DAY 3: 兄・Sora編（東京の大学生の1日）
+  // DAY 3: 兄・Sora編（東京の大学生の1日 — 全訂正反映・完全版）
   // ==========================================================================
   day3: [
+    // --- Scene 3-1 〜 3-5: 朝の出発・通学クイズ〜大学1限（2枚スライド）〜授業後 ---
     {
       id: 'd3_01',
       type: 'dialogue',
@@ -887,7 +1142,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'bg_university_campus',
+            mediaKey: 'day3.revealCommuterCampus',
             title: 'Correct! Commuter Campuses in Tokyo',
             bullets: [
               {
@@ -920,7 +1175,7 @@ export const GAME_SCRIPT: {
         keyword: '1st Period',
         slides: [
           {
-            mediaKey: 'bg_university_campus',
+            mediaKey: 'day3.popupUniversitySchedule',
             title: 'University Class Schedule — 1st Period',
             bullets: [
               {
@@ -934,7 +1189,7 @@ export const GAME_SCRIPT: {
             ]
           },
           {
-            mediaKey: 'bg_university_campus',
+            mediaKey: 'day3.popupUniversityWorkload',
             title: 'University Workload — Humanities vs. STEM',
             bullets: [
               {
@@ -964,6 +1219,8 @@ export const GAME_SCRIPT: {
       character: { id: 'sora', emotion: 'happy' },
       text: "Class is finally over! Now I'm heading to Shinjuku for a date with my girlfriend—I can't wait!"
     },
+
+    // --- Scene 3-6 〜 3-10: 新宿駅（アメリカ比較＋動画）〜転んだ女性クイズ〜彼女と合流 ---
     {
       id: 'd3_07',
       type: 'telop',
@@ -981,7 +1238,7 @@ export const GAME_SCRIPT: {
         keyword: 'Shinjuku',
         slides: [
           {
-            mediaKey: 'bg_shinjuku_station',
+            mediaKey: 'day3.popupShinjukuMaze',
             title: 'The Ultimate Labyrinth — Shinjuku Station',
             bullets: [
               {
@@ -1015,7 +1272,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_09',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'panic' },
       text: 'Finally made it to the meetup spot! Five minutes early—barely safe, though it is packed out here.'
@@ -1023,7 +1280,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_10',
       type: 'quiz',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_woman_trip',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'normal' },
       text: 'Huh? Look over there—that woman just tripped and fell. Should I rush over and help her up?',
@@ -1032,12 +1289,12 @@ export const GAME_SCRIPT: {
         options: ['Leave them alone', 'Crowd around', 'Loudly ask if okay'],
         correctIndex: 0,
         wrongFeedback: {
-          1: 'Swarming someone in Japan usually makes them feel even more embarrassed!',
+          1: 'Actually, swarming someone in Japan usually makes them feel even more embarrassed!',
           2: 'Shouting across a quiet crowd draws way too much unwanted attention!'
         },
         revealSlides: [
           {
-            mediaKey: 'bg_shinjuku_station',
+            mediaKey: 'day3.revealPublicPrivacy',
             title: 'Correct! Saving Face in Public — Enryo',
             bullets: [
               {
@@ -1056,24 +1313,23 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_11',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Sora',
-      character: { id: 'sora', emotion: 'normal' },
+      character: { id: 'sora', emotion: 'happy' },
       text: "Right, I shouldn't draw unnecessary attention to her. She looks okay, so I'll give her space."
     },
     {
       id: 'd3_12',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       text: "Oh! There's my girlfriend! Over here!!"
     },
     {
       id: 'd3_13',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
@@ -1082,7 +1338,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_14',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
       secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
@@ -1091,12 +1347,14 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_15',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_meetup',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
       text: "So, right off the bat—I'm feeling a little peckish. Mind if we stop by a [Konbini]?"
     },
+
+    // --- Scene 3-11 〜 3-16: コンビニ〜1時間後・ゴミ箱クイズ ---
     {
       id: 'd3_16',
       type: 'telop',
@@ -1115,7 +1373,7 @@ export const GAME_SCRIPT: {
         keyword: 'Konbini',
         slides: [
           {
-            mediaKey: 'bg_konbini_night',
+            mediaKey: 'day3.popupKonbini',
             title: 'Japanese Convenience Stores — Konbini',
             bullets: [
               {
@@ -1167,7 +1425,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_22',
       type: 'quiz',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'normal' },
       secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
@@ -1182,7 +1440,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'bg_shinjuku_station',
+            mediaKey: 'day3.revealNoTrashCans',
             title: 'Correct! Why Japan Has Almost No Street Trash Cans',
             bullets: [
               {
@@ -1205,7 +1463,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_23',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
       secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
@@ -1214,12 +1472,14 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_24',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_street_night',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
       text: 'Thank you! Oh, look at the time—our dinner reservation is coming right up!'
     },
+
+    // --- Scene 3-17 〜 3-24: 夕飯後〜公園「月がきれいですね」〜駅改札の別れ〜Day 3 END ---
     {
       id: 'd3_25',
       type: 'telop',
@@ -1229,7 +1489,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_26',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
       secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
@@ -1238,7 +1498,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_27',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku_street_night',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
@@ -1253,7 +1513,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_29',
       type: 'quiz',
-      bg: 'bg_tokyo_park_night',
+      bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
@@ -1268,7 +1528,7 @@ export const GAME_SCRIPT: {
         },
         revealSlides: [
           {
-            mediaKey: 'bg_tokyo_park_night',
+            mediaKey: 'day3.revealMoonIsPretty',
             title: 'Correct! Indirect Romance — Tsuki ga Kirei Desu Ne',
             bullets: [
               {
@@ -1287,7 +1547,7 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_30',
       type: 'dialogue',
-      bg: 'bg_tokyo_park_night',
+      bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
       secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
@@ -1302,7 +1562,98 @@ export const GAME_SCRIPT: {
     {
       id: 'd3_32',
       type: 'dialogue',
-      bg: 'bg_tokyo_train_night',
+      bg: 'bg_station_gate_night',
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_
+      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      text: "Well, this is my train line, so I'll head off here today!"
+    },
+    {
+      id: 'd3_33',
+      type: 'quiz',
+      bg: 'bg_station_gate_night',
+      speaker: 'Sora',
+      character: { id: 'sora', emotion: 'normal' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      text: 'Alright, see you soon!',
+      quiz: {
+        question: "Why don't Japanese couples usually hug or kiss goodbye at a crowded train station?",
+        options: ['Avoid public PDA', 'Illegal on trains', 'Blocked by gates'],
+        correctIndex: 0,
+        wrongFeedback: {
+          1: "It's not against the law—it's all about social manners and avoiding stares!",
+          2: "Ticket gates aren't in the way—it's cultural modesty in public spaces!"
+        },
+        revealSlides: [
+          {
+            mediaKey: 'day3.revealNoPublicPda',
+            title: 'Correct! Public Restraint & Reading the Room',
+            bullets: [
+              {
+                heading: 'Low Public Affection',
+                body: 'Public displays of affection like kissing or hugging at stations are generally discouraged, and many people feel shy saying I love you out loud in public.'
+              },
+              {
+                heading: 'Reading the Air — Kuuki wo Yomu',
+                body: "Japanese culture assumes partners can sense each other's feelings without exaggerated gestures or overt words."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'd3_34',
+      type: 'dialogue',
+      bg: 'bg_station_gate_night',
+      speaker: 'Sora',
+      character: { id: 'sora', emotion: 'happy' },
+      text: 'See you next time!'
+    },
+    {
+      id: 'd3_35',
+      type: 'dialogue',
+      bg: 'bg_station_gate_night',
+      speaker: 'Sora',
+      isMonologue: true,
+      character: { id: 'sora', emotion: 'happy' },
+      text: "Today was so much fun—I'm already looking forward to our next date."
+    },
+    {
+      id: 'd3_36',
+      type: 'dialogue',
+      bg: 'bg_station_gate_night',
+      speaker: 'Sora',
+      character: { id: 'sora', emotion: 'happy' },
+      text: 'Now then, time for me to head home too.'
+    },
+    {
+      id: 'd3_end',
+      type: 'day_end',
+      bg: 'bg_black',
+      title: 'END'
+    }
+  ],
+
+  // ==========================================================================
+  // FINALE: まとめスライド（2項目確定版）＆ THANK YOU
+  // ==========================================================================
+  finale: [
+    {
+      id: 'f_01',
+      type: 'summary',
+      bg: 'finale.summaryTokyo',
+      title: 'Life in Tokyo — A Place of Contrasts',
+      dataLabels: [
+        'A Little Weird at First: Especially in Tokyo, life can look pretty strange compared to the US—huge crowds, tons of rules, and unique daily habits everywhere you look.',
+        'Amazing Tech, Food & Order: At the same time, behind all those rules is an awesome country powered by high-tech innovation, incredible food, and a super smooth, organized system.'
+      ]
+    },
+    {
+      id: 'f_02',
+      type: 'thank_you',
+      bg: 'bg_zoom_earth',
+      title: 'THANK YOU FOR PLAYING!'
+    }
+  ]
+};
