@@ -44,18 +44,18 @@ export const ASSETS = {
       happy: "/assets/char_mochi_happy.png",
     },
     girlfriend: {
-      happy: "/assets/char_girlfriend_happy.jpg",
+      happy: "/assets/char_girlfriend_happy.png",
       blush: "/assets/char_girlfriend_blush.jpg",
     },
     boss: {
-      normal: "/assets/char_boss_normal.jpg",
-      drunk: "/assets/char_boss_drunk.jpg",
+      normal: "/assets/char_boss_normal.png",
+      drunk: "/assets/char_boss_drunk.png",
     },
     mother: {
-      happy: "/assets/char_mother_happy.jpg",
+      happy: "/assets/char_mother_happy.png",
     },
     teacher: {
-      normal: "/assets/char_teacher_normal.jpg",
+      normal: "/assets/char_teacher_normal.png",
     },
   },
 
@@ -63,12 +63,12 @@ export const ASSETS = {
   prologue: {
     globeTokyo: "/assets/prologue_globe_tokyo.jpg",
     tokyoAerial: "/assets/prologue_tokyo_aerial.jpg",
-    madoriBase: "/assets/prologue_madori_base.png",
-    madoriBathHighlight: "/assets/prologue_madori_bath_highlight.png",
+    madoriBase: "/assets/prologue_madori_base.jpg",
+    madoriBathHighlight: "/assets/prologue_madori_bath_highlight.jpg",
     bunkBedReal: "/assets/prologue_bunk_bed_real.jpg",
   },
 
-  // 4. Day 1: Elementary School Sister Photos (15 files)
+  // 4. Day 1: Elementary School Sister Photos
   day1: {
     popupRandoseru: "/assets/popup_randoseru_real.jpg",
     descSeifuku: "/assets/desc_seifuku_real.jpg",
@@ -85,36 +85,61 @@ export const ASSETS = {
     popupJukuExam: "/assets/popup_juku_exam_real.jpg",
     revealKidTrain: "/assets/reveal_kid_train_real.jpg",
     popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
+    descJukuNight: "/assets/popup_juku_9pm_real.jpg",
   },
 
-  // 5. Day 2: Salaryman Father Photos (14 files)
+  // 5. Day 2: Salaryman Father Photos
   day2: {
     popupSalarymanSuit: "/assets/popup_salaryman_suit_real.jpg",
     failTokyoTraffic: "/assets/fail_tokyo_traffic_real.jpg",
-    trainFact1Frequency: "/assets/train_fact_1_frequency.jpg",
+    revealTokyoTrainNetwork: "/assets/train_fact_1_frequency.png",
+    trainFact1Frequency: "/assets/train_fact_1_frequency.png",
     trainFact2Lineup: "/assets/train_fact_2_lineup.jpg",
     trainFact3PackedQuiet: "/assets/train_fact_3_packed_quiet.jpg",
     trainFact4DelayCert: "/assets/train_fact_4_delay_cert.jpg",
     revealOfficeKnock: "/assets/reveal_office_knock_real.jpg",
+    revealBusinessKnock: "/assets/reveal_office_knock_real.jpg",
     revealHumilityProverbs: "/assets/reveal_humility_proverbs.jpg",
+    revealHumbleBow: "/assets/reveal_humility_proverbs.jpg",
     descZangyoOvertime: "/assets/desc_zangyo_overtime.jpg",
+    popupZangyo: "/assets/desc_zangyo_overtime.jpg",
     revealKamizaShimoza: "/assets/reveal_kamiza_shimoza.jpg",
+    popupIzakayaEtiquette: "/assets/reveal_kamiza_shimoza.jpg",
     descOtoshiNomihodai: "/assets/desc_otoshi_nomihodai.jpg",
+    popupIzakayaNomihodai: "/assets/desc_otoshi_nomihodai.jpg",
     popupLastTrain: "/assets/popup_last_train_real.jpg",
+    popupShudenGate: "/assets/popup_last_train_real.jpg",
+    popupMissedLastTrain: "/assets/desc_street_drinking_chaos.jpg",
     descKaraokeKaikatsu: "/assets/desc_karaoke_kaikatsu.jpg",
+    popupNikenme: "/assets/desc_karaoke_kaikatsu.jpg",
     descStreetDrinkingChaos: "/assets/desc_street_drinking_chaos.jpg",
   },
 
-  // 6. Day 3: University Brother Photos & Video (9 files)
+  // 6. Day 3: University Brother Photos & Video
   day3: {
     descUniNoDorms: "/assets/desc_uni_no_dorms.jpg",
+    revealCommuterCampus: "/assets/desc_uni_no_dorms.jpg",
     descUniStemSchedule: "/assets/desc_uni_stem_schedule.jpg",
+    popupUniversitySchedule: "/assets/desc_uni_stem_schedule.jpg",
+    popupUniversityWorkload: "/assets/desc_uni_stem_schedule.jpg",
     shinjukuCrowdVideo: "/assets/shinjuku_crowd_video.mp4",
+    videoShinjukuCrowd: "/assets/shinjuku_crowd_video.mp4",
     shinjukuCrowdFallback: "/assets/shinjuku_crowd_fallback.jpg",
     revealTokyoCrowdIgnore: "/assets/reveal_tokyo_crowd_ignore.jpg",
+    revealPublicPrivacy: "/assets/reveal_tokyo_crowd_ignore.jpg",
     popupKonbiniServices: "/assets/popup_konbini_services.jpg",
+    popupKonbini: "/assets/popup_konbini_services.jpg",
     revealNoTrashCan: "/assets/reveal_no_trash_can.jpg",
+    revealNoTrashCans: "/assets/reveal_no_trash_can.jpg",
     revealBeautifulMoon: "/assets/reveal_beautiful_moon.jpg",
+    revealMoonIsPretty: "/assets/reveal_beautiful_moon.jpg",
     revealStationWaveGoodbye: "/assets/reveal_station_wave_goodbye.jpg",
+    revealNoPublicPda: "/assets/reveal_station_wave_goodbye.jpg",
+    popupShinjukuMaze: "/assets/prologue_tokyo_aerial.jpg",
+  },
+
+  // 7. Finale Summary
+  finale: {
+    summaryTokyo: "/assets/prologue_tokyo_aerial.jpg",
   },
 } as const;
