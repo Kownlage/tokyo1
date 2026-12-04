@@ -26,10 +26,10 @@
         <!-- Quick Chapter Jump -->
         <select id="chapter-jump" class="bg-slate-800 text-slate-200 text-xs font-medium px-3 py-1.5 rounded-none border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <option value="0">Prologue</option>
-          <option value="3">Day 1: Sister</option>
-          <option value="8">Day 2: Father</option>
-          <option value="11">Day 3: Brother</option>
-          <option value="15">Finale (Q&A)</option>
+          <option value="9">Day 1: Sister</option>
+          <option value="26">Day 2: Father</option>
+          <option value="52">Day 3: Brother</option>
+          <option value="86">Finale</option>
         </select>
         <div class="text-xs font-medium text-indigo-400 animate-pulse bg-indigo-950/60 px-3 py-1.5 rounded-none border border-indigo-800/50">
           ▶ Click Anywhere / Space to Advance
@@ -45,31 +45,56 @@
         <img id="bg-img" src="" alt="Background" class="w-full h-full object-cover transition-transform duration-1000 scale-105" onerror="handleImageError(this, 'Background image')">
       </div>
 
-      <!-- Character Sprite Layer -->
-      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-24">
-        <img id="char-img" src="" alt="" class="max-h-[75%] object-contain transition-all duration-300 transform translate-y-2 opacity-0" onerror="handleCharacterError(this)">
+      <!-- Telop / Time-Lapse Center View (Hidden by default) -->
+      <div id="telop-layer" class="absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-8 hidden">
+        <h1 id="telop-title" class="text-3xl md:text-5xl font-extrabold text-white tracking-wide text-center drop-shadow-2xl"></h1>
       </div>
 
-      <!-- Explanation / Media Frame Layer (<MediaFrame />) -->
-      <div id="media-frame" class="absolute top-20 right-4 z-20 w-80 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-none p-3 shadow-2xl flex flex-col hidden" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider" id="media-title">Explanation / Media</span>
-          <span class="text-[10px] text-slate-400 font-mono">Real Photo</span>
+      <!-- Character Sprite Layer -->
+      <div id="character-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-24 space-x-6">
+        <img id="char-img-1" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0" onerror="handleCharacterError(this)">
+        <img id="char-img-2" src="" alt="" class="max-h-[70%] object-contain transition-all duration-300 opacity-0 hidden" onerror="handleCharacterError(this)">
+      </div>
+
+      <!-- Family Lineup Layer for p_08 (Hidden by default) -->
+      <div id="family-lineup-layer" class="absolute inset-0 z-10 pointer-events-none flex items-end justify-center pb-24 space-x-4 px-8 hidden">
+        <div class="flex flex-col items-center"><img src="/assets/dad_suit.png" class="max-h-[55%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Kenji</span></div>
+        <div class="flex flex-col items-center"><img src="/assets/char_mother_happy.jpg" class="max-h-[55%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Kaori</span></div>
+        <div class="flex flex-col items-center"><img src="/assets/brother_cool.png" class="max-h-[55%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Sora</span></div>
+        <div class="flex flex-col items-center"><img src="/assets/sister_happy.png" class="max-h-[55%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Yui</span></div>
+        <div class="flex flex-col items-center"><img src="/assets/char_mochi_happy.png" class="max-h-[45%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Mochi</span></div>
+      </div>
+
+      <!-- Explanation / Keyword Slide Overlay (Full-screen, hidden by default) -->
+      <div id="explanation-overlay" class="absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="advanceExplanationSlide()">
+        <div class="bg-slate-900 border border-slate-700 rounded-none p-8 max-w-4xl w-full shadow-2xl flex flex-col items-center relative" onclick="event.stopPropagation()">
+          <div class="absolute top-4 left-4 bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold px-3 py-1 rounded-none uppercase tracking-widest" id="explanation-badge">CULTURAL INSIGHT</div>
+          <div class="absolute top-4 right-4 text-xs font-mono text-slate-400" id="explanation-slide-counter">Slide 1 / 1</div>
+          
+          <h2 id="explanation-title" class="text-2xl font-bold text-white mb-4 mt-6 text-center"></h2>
+          
+          <div class="w-full aspect-video bg-slate-800 rounded-none overflow-hidden mb-6 flex items-center justify-center border border-slate-700 relative max-h-[40vh]">
+            <img id="explanation-img" src="" alt="Photo" class="w-full h-full object-cover" onerror="handleMediaError(this)">
+            <video id="explanation-vid" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
+          </div>
+          
+          <div id="explanation-content" class="w-full text-slate-200 text-base leading-relaxed mb-6 space-y-3 overflow-y-auto max-h-[30vh] px-2"></div>
+          
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-medium text-indigo-400 animate-pulse">▶ Click Anywhere / Space to Advance</span>
+            <button onclick="advanceExplanationSlide()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-none transition">Next Slide →</button>
+          </div>
         </div>
-        <div class="relative w-full aspect-video bg-slate-800 rounded-none overflow-hidden mb-2 border border-slate-700 flex items-center justify-center">
-          <img id="media-img" src="" alt="Media" class="w-full h-full object-cover" onerror="handleMediaError(this)">
-          <video id="media-vid" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
-        </div>
-        <p id="media-fact" class="text-xs text-slate-300 leading-relaxed"></p>
       </div>
 
       <!-- Dialogue Box Layer -->
       <div id="dialogue-box" class="relative z-20 mx-4 mb-4 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-none p-5 shadow-2xl transition-all">
         <div class="flex items-center justify-between mb-2">
           <span id="speaker-name" class="text-indigo-400 font-bold text-lg tracking-wide">Narrator</span>
-          <span id="scene-progress" class="text-xs text-slate-400 font-mono">1 / 16</span>
+          <span id="scene-progress" class="text-xs text-slate-400 font-mono">1 / 1</span>
         </div>
         <p id="dialogue-text" class="text-slate-100 text-xl leading-relaxed font-normal min-h-[3.5rem]"></p>
+        <div id="data-labels-container" class="mt-3 flex flex-wrap gap-2 hidden"></div>
       </div>
 
       <!-- Quiz Overlay (Hidden by default) -->
@@ -83,25 +108,15 @@
         </div>
       </div>
 
-      <!-- Cultural Modal (Hidden by default) -->
-      <div id="culture-modal" class="absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 hidden" onclick="event.stopPropagation()">
-        <div class="bg-slate-900 border border-slate-700 rounded-none p-8 max-w-2xl w-full shadow-2xl flex flex-col items-center text-center">
-          <h3 id="modal-title" class="text-2xl font-bold text-indigo-400 mb-4"></h3>
-          <div class="w-full h-64 bg-slate-800 rounded-none overflow-hidden mb-6 flex items-center justify-center border border-slate-700 relative">
-            <img id="modal-img" src="" alt="Cultural Fact" class="w-full h-full object-cover" onerror="handleImageError(this, 'Cultural Fact Image')">
-            <video id="modal-video" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
-          </div>
-          <p id="modal-fact" class="text-slate-200 text-lg leading-relaxed mb-8"></p>
-          <button onclick="closeModal()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-none transition shadow-lg">Close & Continue</button>
-        </div>
-      </div>
-
     </main>
 
   </div>
 
+  <!-- Load Master Script Data -->
+  <script src="src/gameScript.js"></script>
+
   <script>
-    // ASSETS single source of truth (matching src/assets.js)
+    // ASSETS single source of truth
     const ASSETS = {
       backgrounds: {
         homeRoom: "/assets/bg_home_room.png",
@@ -130,6 +145,23 @@
           cool: "/assets/brother_cool.png",
           panic: "/assets/brother_panic.png",
           shy: "/assets/brother_shy.png",
+        },
+        mochi: {
+          happy: "/assets/char_mochi_happy.png",
+        },
+        girlfriend: {
+          happy: "/assets/char_girlfriend_happy.jpg",
+          blush: "/assets/char_girlfriend_blush.jpg",
+        },
+        boss: {
+          normal: "/assets/char_boss_normal.jpg",
+          drunk: "/assets/char_boss_drunk.jpg",
+        },
+        mother: {
+          happy: "/assets/char_mother_happy.jpg",
+        },
+        teacher: {
+          normal: "/assets/char_teacher_normal.jpg",
         },
       },
       prologue: {
@@ -185,51 +217,41 @@
       },
     };
 
-    // Scene playlist
-    const scenePlaylist = [
-      'prologue-01', 'prologue-02', 'prologue-03',
-      'day1-01', 'day1-02', 'day1-03', 'day1-04', 'day1-05',
-      'day2-01', 'day2-02', 'day2-03',
-      'day3-01', 'day3-02', 'day3-03', 'day3-04',
-      'finale'
-    ];
+    // Flatten GAME_SCRIPT into a master step playlist
+    let masterPlaylist = [];
+    if (typeof GAME_SCRIPT !== 'undefined') {
+      masterPlaylist = [
+        ...(GAME_SCRIPT.prologue || []),
+        ...(GAME_SCRIPT.day1 || []),
+        ...(GAME_SCRIPT.day2 || []),
+        ...(GAME_SCRIPT.day3 || []),
+        ...(GAME_SCRIPT.finale || [])
+      ];
+    }
 
-    // Scene Media Map connecting each scene to ASSETS.prologue / day1 / day2 / day3
-    const sceneMediaMap = {
-      'prologue-01': { url: ASSETS.prologue.globeTokyo, caption: 'Earth from space, blue, day side.' },
-      'prologue-02': { url: ASSETS.prologue.madoriBase, caption: 'Japanese 3LDK apartment floor plan (Madori).' },
-      'prologue-03': { url: ASSETS.prologue.bunkBedReal, caption: 'Small kids room and bunk beds (nidan bed).' },
-      'day1-01': { url: ASSETS.day1.popupRandoseru, caption: 'Red / black randoseru backpack on school desk.' },
-      'day1-02': { url: ASSETS.day1.revealShudanToko, caption: 'Shudan Toko — walking in neighborhood groups.' },
-      'day1-03': { url: ASSETS.day1.revealUwabaki, caption: 'Uwabaki indoor shoes in school locker.' },
-      'day1-04': { url: ASSETS.day1.revealKyushoku, caption: 'Kyūshoku school lunch service in classroom.' },
-      'day1-05': { url: ASSETS.day1.revealKanjiDrill, caption: 'Blackboard with kanji characters written on it.' },
-      'day2-01': { url: ASSETS.day2.popupSalarymanSuit, caption: 'Alarm clock & salaryman suit.' },
-      'day2-02': { url: ASSETS.day2.revealOfficeKnock, caption: 'Office meeting room and door knocking.' },
-      'day2-03': { url: ASSETS.day2.revealKamizaShimoza, caption: 'Izakaya Kamiza and Shimoza seating.' },
-      'day3-01': { url: ASSETS.day3.descUniNoDorms, caption: 'University commute and schedule.' },
-      'day3-02': { url: ASSETS.day3.revealTokyoCrowdIgnore, caption: 'Shinjuku crowd and pedestrian flow.' },
-      'day3-03': { url: ASSETS.day3.popupKonbiniServices, caption: 'Konbini services and public streets.' },
-      'day3-04': { url: ASSETS.day3.revealBeautifulMoon, caption: 'Full moon over park & station goodbye.' },
-      'finale': { url: ASSETS.day3.revealStationWaveGoodbye, caption: 'Station goodbye & Q&A finale.' }
-    };
-
-    let currentSceneIndex = 0;
-    let currentSceneData = null;
+    let currentStepIndex = 0;
+    let currentStepData = null;
     let isQuizActive = false;
-    let isModalActive = false;
-    let narrationSteps = [];
-    let currentNarrationStep = 0;
+    let isExplanationActive = false;
+    let explanationSlides = [];
+    let currentExplanationSlideIndex = 0;
 
-    // Load scene on startup
     window.addEventListener('DOMContentLoaded', () => {
-      loadScene(currentSceneIndex);
-      
+      if (masterPlaylist.length > 0) {
+        loadStep(currentStepIndex);
+      } else {
+        document.getElementById('dialogue-text').innerText = "Error: GAME_SCRIPT not found.";
+      }
+
       // Keyboard navigation
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space' || e.code === 'ArrowRight') {
           e.preventDefault();
-          handleAdvance();
+          if (isExplanationActive) {
+            advanceExplanationSlide();
+          } else {
+            handleAdvance();
+          }
         } else if (e.code === 'ArrowLeft') {
           e.preventDefault();
           handleGoBack();
@@ -238,214 +260,172 @@
 
       // Chapter jump listener
       document.getElementById('chapter-jump').addEventListener('change', (e) => {
-        currentSceneIndex = parseInt(e.target.value);
-        loadScene(currentSceneIndex);
+        currentStepIndex = parseInt(e.target.value);
+        loadStep(currentStepIndex);
       });
     });
 
-    async function loadScene(index) {
-      if (index < 0 || index >= scenePlaylist.length) return;
-      currentSceneIndex = index;
+    function loadStep(index) {
+      if (index < 0 || index >= masterPlaylist.length) return;
+      currentStepIndex = index;
       document.getElementById('chapter-jump').value = index;
 
-      const sceneId = scenePlaylist[index];
-      try {
-        const res = await fetch(`scenes/${sceneId}.json`);
-        if (!res.ok) throw new Error(`Failed to load ${sceneId}.json`);
-        currentSceneData = await res.json();
-        
-        // Split narration into step-by-step lines/sentences
-        narrationSteps = splitNarration(currentSceneData.narration || '');
-        currentNarrationStep = 0;
-
-        renderScene();
-      } catch (err) {
-        console.error(err);
-        document.getElementById('dialogue-text').innerText = `Error loading scene: ${sceneId}`;
-      }
+      currentStepData = masterPlaylist[index];
+      renderStep();
     }
 
-    function splitNarration(text) {
-      if (!text) return [""];
-      // Split by sentence boundaries (. ! ? followed by space or end of string)
-      const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g);
-      if (!sentences || sentences.length === 0) return [text];
-      return sentences.map(s => s.trim()).filter(Boolean);
-    }
+    function renderStep() {
+      const step = currentStepData;
+      if (!step) return;
 
-    function renderScene() {
-      const data = currentSceneData;
-      if (!data) return;
-      
       // Update chapter indicator & progress
       const chapterIndicator = document.getElementById('chapter-indicator');
       if (chapterIndicator) {
-        chapterIndicator.innerText = data.title || `Scene ${currentSceneIndex + 1}`;
+        chapterIndicator.innerText = step.title || `Step ${currentStepIndex + 1}`;
+      }
+
+      const sceneProgress = document.getElementById('scene-progress');
+      if (sceneProgress) {
+        sceneProgress.innerText = `${currentStepIndex + 1} / ${masterPlaylist.length}`;
       }
 
       // Background
       const bgImg = document.getElementById('bg-img');
+      const telopLayer = document.getElementById('telop-layer');
+      const telopTitle = document.getElementById('telop-title');
+      const characterLayer = document.getElementById('character-layer');
+      const familyLineupLayer = document.getElementById('family-lineup-layer');
+      const dialogueBox = document.getElementById('dialogue-box');
+
       if (bgImg) {
-        let bgSrc = data.background || ASSETS.backgrounds.homeRoom;
-        if (!bgSrc.startsWith('/')) bgSrc = '/' + bgSrc;
+        let bgSrc = step.bg || ASSETS.backgrounds.homeRoom;
+        if (!bgSrc.startsWith('/') && !bgSrc.startsWith('http')) bgSrc = '/' + bgSrc;
         bgImg.src = bgSrc;
       }
 
-      // Character Sprite Layer
-      const charImg = document.getElementById('char-img');
-      if (charImg) {
-        if (data.character && data.character.name && data.character.pose) {
-          const charName = data.character.name.toLowerCase();
-          const charKey = charName === 'yui' ? 'sister' :
-                          charName === 'kenji' ? 'dad' :
-                          charName === 'sora' ? 'brother' : null;
-          const poseKey = data.character.pose;
-          
-          if (charKey && ASSETS.characters[charKey] && ASSETS.characters[charKey][poseKey]) {
-            charImg.src = ASSETS.characters[charKey][poseKey];
-          } else if (data.character.sprite) {
-            let spritePath = data.character.sprite;
-            if (!spritePath.startsWith('/')) spritePath = '/' + spritePath;
-            charImg.src = spritePath;
+      // 2. Handle type: 'telop'
+      if (step.type === 'telop') {
+        telopLayer.classList.remove('hidden');
+        telopTitle.innerText = step.title || '';
+        characterLayer.classList.add('hidden');
+        familyLineupLayer.classList.add('hidden');
+        dialogueBox.classList.add('hidden');
+        return;
+      } else {
+        telopLayer.classList.add('hidden');
+        dialogueBox.classList.remove('hidden');
+      }
+
+      // 4. Handle Prologue p_08 Family Lineup vs Normal characters
+      if (step.id === 'p_08' || step.bg === 'bg_sato_family_lineup') {
+        familyLineupLayer.classList.remove('hidden');
+        characterLayer.classList.add('hidden');
+      } else {
+        familyLineupLayer.classList.add('hidden');
+        characterLayer.classList.remove('hidden');
+
+        const charImg1 = document.getElementById('char-img-1');
+        const charImg2 = document.getElementById('char-img-2');
+
+        // Primary Character
+        if (step.character) {
+          let src = step.character.assetKey || '';
+          if (!src && step.character.id) {
+            const id = step.character.id;
+            const emo = step.character.emotion || 'normal';
+            if (ASSETS.characters[id]) {
+              src = ASSETS.characters[id][emo] || Object.values(ASSETS.characters[id])[0];
+            }
           }
-          charImg.alt = data.character.name || 'Character';
-          charImg.style.display = 'block';
-          charImg.classList.remove('opacity-0');
-          charImg.classList.add('opacity-100');
+          if (!src.startsWith('/') && !src.startsWith('http')) src = '/' + src;
+          charImg1.src = src;
+          charImg1.classList.remove('opacity-0');
+          charImg1.classList.add('opacity-100');
+          charImg1.style.display = 'block';
         } else {
-          charImg.src = '';
-          charImg.style.display = 'none';
-          charImg.classList.add('opacity-0');
-          charImg.classList.remove('opacity-100');
+          charImg1.src = '';
+          charImg1.style.display = 'none';
+        }
+
+        // Secondary Character (2-character side-by-side layout)
+        if (step.secondaryCharacter) {
+          let secSrc = step.secondaryCharacter.assetKey || '';
+          if (!secSrc && step.secondaryCharacter.id) {
+            const id = step.secondaryCharacter.id;
+            if (ASSETS.characters[id]) {
+              secSrc = ASSETS.characters[id].happy || ASSETS.characters[id].normal || Object.values(ASSETS.characters[id])[0];
+            }
+          }
+          if (!secSrc.startsWith('/') && !secSrc.startsWith('http')) secSrc = '/' + secSrc;
+          charImg2.src = secSrc;
+          charImg2.classList.remove('opacity-0', 'hidden');
+          charImg2.classList.add('opacity-100');
+          charImg2.style.display = 'block';
+        } else {
+          charImg2.src = '';
+          charImg2.style.display = 'none';
+          charImg2.classList.add('hidden');
         }
       }
 
-      // Media Frame Layer (<MediaFrame />)
-      updateMediaFrame();
+      // Speaker & Dialogue Text
+      const speakerName = document.getElementById('speaker-name');
+      if (speakerName) {
+        speakerName.innerText = step.speaker ? step.speaker.toUpperCase() : 'NARRATOR';
+      }
 
-      // Narration & Dialogue Step Display
-      updateNarrationDisplay();
+      let text = step.text || '';
+      
+      // 3. Highlight bracketed keywords in blue and make clickable
+      text = text.replace(/\[(.*?)\]/g, (match, kw) => {
+        return `<button onclick="triggerKeywordPopup('${kw}')" class="text-blue-400 underline font-bold hover:text-blue-300">${kw}</button>`;
+      });
+
+      const dialogueText = document.getElementById('dialogue-text');
+      if (dialogueText) {
+        dialogueText.innerHTML = text;
+      }
+
+      // Data Labels if present
+      const labelsContainer = document.getElementById('data-labels-container');
+      if (step.dataLabels && step.dataLabels.length > 0) {
+        labelsContainer.innerHTML = step.dataLabels.map(l => `<span class="bg-indigo-950/80 text-indigo-300 border border-indigo-700/50 text-xs px-2.5 py-1 rounded-none">${l}</span>`).join('');
+        labelsContainer.classList.remove('hidden');
+      } else {
+        labelsContainer.classList.add('hidden');
+      }
 
       // Check for Quiz
       const quizOverlay = document.getElementById('quiz-overlay');
-      if (data.quiz) {
-        setupQuiz(data.quiz);
+      if (step.quiz) {
+        setupQuiz(step.quiz);
       } else {
         if (quizOverlay) quizOverlay.classList.add('hidden');
         isQuizActive = false;
       }
     }
 
-    function updateNarrationDisplay() {
-      const data = currentSceneData;
-      if (!data) return;
-
-      const speakerName = document.getElementById('speaker-name');
-      if (speakerName) {
-        speakerName.innerText = data.narrator ? data.narrator.toUpperCase() : 'NARRATOR';
-      }
-      
-      let text = narrationSteps[currentNarrationStep] || data.narration || '';
-      
-      // Keyword highlighting
-      text = text.replace(/Randoseru/g, '<button onclick="openKeywordModal(\'Randoseru\', \'/assets/popup_randoseru_real.jpg\', \'The sturdy leather backpack used for all 6 years of elementary school (~$350-$450), often bought by grandparents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Randoseru</button>');
-      text = text.replace(/Zenkoshukai/g, '<button onclick="openKeywordModal(\'Zenkoshukai\', \'/assets/popup_assembly_taiikuzuwari.jpg\', \'School Assembly: students lined up in the gym sitting in Taiiku-zuwari (hugging knees).\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Zenkoshukai</button>');
-      text = text.replace(/Juku/g, '<button onclick="openKeywordModal(\'Juku\', \'/assets/popup_juku_exam_real.jpg\', \'Cram schools (Juku), competitive middle/high school entrance exams, and education-focused parents.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Juku</button>');
-      text = text.replace(/Shinjuku/g, '<button onclick="openVideoModal(\'Shinjuku Station: The World\\\'s Busiest Maze\', \'/assets/shinjuku_crowd_video.mp4\', \'/assets/shinjuku_crowd_fallback.jpg\', \'Guinness World Record: 3.5+ million daily passengers, 10+ lines, 200+ exits. Even as someone from Tokyo, I STILL get lost in Shinjuku Station! Living here trains you to dodge people automatically without eye contact.\')" class="text-indigo-400 underline font-bold hover:text-indigo-300">Shinjuku</button>');
-      
-      const dialogueText = document.getElementById('dialogue-text');
-      if (dialogueText) {
-        dialogueText.innerHTML = text;
-      }
-      const sceneProgress = document.getElementById('scene-progress');
-      if (sceneProgress) {
-        sceneProgress.innerText = `Step ${currentNarrationStep + 1} / ${narrationSteps.length} (Scene ${currentSceneIndex + 1} / ${scenePlaylist.length})`;
-      }
-    }
-
-    function updateMediaFrame() {
-      const mediaFrame = document.getElementById('media-frame');
-      if (!mediaFrame) return;
-
-      const data = currentSceneData;
-      const sceneId = scenePlaylist[currentSceneIndex];
-      const mediaInfo = sceneMediaMap[sceneId];
-
-      const mediaImg = document.getElementById('media-img');
-      const mediaVid = document.getElementById('media-vid');
-      const mediaTitle = document.getElementById('media-title');
-      const mediaFact = document.getElementById('media-fact');
-
-      if (mediaInfo && mediaInfo.url) {
-        mediaFrame.classList.remove('hidden');
-        if (mediaTitle) {
-          mediaTitle.innerText = (data && data.annotation && data.annotation.title) ? data.annotation.title : 'Explanation & Media';
-        }
-        
-        const isVideo = mediaInfo.url.endsWith('.mp4');
-        if (isVideo) {
-          if (mediaImg) mediaImg.classList.add('hidden');
-          if (mediaVid) {
-            mediaVid.classList.remove('hidden');
-            mediaVid.src = mediaInfo.url;
-            mediaVid.dataset.fallback = mediaInfo.fallback || ASSETS.day3.shinjukuCrowdFallback || '';
-            mediaVid.play().catch(e => console.log("MediaFrame video autoplay blocked", e));
-          }
-        } else {
-          if (mediaVid) {
-            mediaVid.pause();
-            mediaVid.classList.add('hidden');
-          }
-          if (mediaImg) {
-            mediaImg.classList.remove('hidden');
-            mediaImg.src = mediaInfo.url;
-            mediaImg.alt = mediaInfo.caption || 'Media';
-          }
-        }
-
-        if (mediaFact) {
-          mediaFact.innerText = (data && data.annotation && data.annotation.fact) ? data.annotation.fact : (mediaInfo.caption || '');
-        }
-      } else {
-        mediaFrame.classList.add('hidden');
-        if (mediaVid) {
-          mediaVid.pause();
-        }
-      }
-    }
-
     function handleAdvance() {
-      if (isQuizActive || isModalActive) return;
+      if (isQuizActive || isExplanationActive) return;
 
-      // Advance step-by-step through narration lines/sentences first
-      if (currentNarrationStep < narrationSteps.length - 1) {
-        currentNarrationStep++;
-        updateNarrationDisplay();
-        return;
-      }
-
-      // If narration steps finished, check if quiz present
-      if (currentSceneData && currentSceneData.quiz) {
+      // If quiz present, show quiz before advancing
+      if (currentStepData && currentStepData.quiz) {
         document.getElementById('quiz-overlay').classList.remove('hidden');
         isQuizActive = true;
         return;
       }
 
-      // Otherwise advance to next scene
-      if (currentSceneIndex < scenePlaylist.length - 1) {
-        loadScene(currentSceneIndex + 1);
+      if (currentStepIndex < masterPlaylist.length - 1) {
+        loadStep(currentStepIndex + 1);
       } else {
-        loadScene(0); // loop back to prologue
+        loadStep(0); // loop back
       }
     }
 
     function handleGoBack() {
-      if (isQuizActive || isModalActive) return;
-      if (currentNarrationStep > 0) {
-        currentNarrationStep--;
-        updateNarrationDisplay();
-      } else if (currentSceneIndex > 0) {
-        loadScene(currentSceneIndex - 1);
+      if (isQuizActive || isExplanationActive) return;
+      if (currentStepIndex > 0) {
+        loadStep(currentStepIndex - 1);
       }
     }
 
@@ -462,12 +442,8 @@
         const btn = document.createElement('button');
         btn.className = 'flex flex-col items-center justify-between p-4 rounded-none bg-slate-800 hover:bg-slate-700 border border-slate-700 text-center font-medium transition shadow flex-1 min-w-[200px] max-w-[280px]';
         
-        const imgSlot = opt.image ? `<img src="${opt.image}" class="w-full h-24 object-cover mb-3 rounded-none border border-slate-700" onerror="this.style.display='none'">` : '';
-        
         btn.innerHTML = `
-          ${imgSlot}
-          <div class="w-full">
-            <span class="inline-block bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-none mb-1">Option ${String.fromCharCode(65 + idx)}</span>
+          <div class="w-full flex items-center justify-center">
             <div class="text-slate-100 text-sm md:text-base font-semibold leading-snug">${opt.text}</div>
           </div>
         `;
@@ -484,19 +460,13 @@
       const feedback = document.getElementById('quiz-feedback');
       feedback.classList.remove('hidden');
       if (opt.correct) {
-        feedback.className = 'p-4 rounded-xl text-lg font-medium mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        feedback.className = 'p-4 rounded-none text-lg font-medium mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
         feedback.innerText = `✓ Correct! ${opt.explanation}`;
         setTimeout(() => {
-          document.getElementById('quiz-overlay').classList.add('hidden');
-          isQuizActive = false;
-          if (currentSceneIndex < scenePlaylist.length - 1) {
-            loadScene(currentSceneIndex + 1);
-          } else {
-            loadScene(0);
-          }
-        }, 2000);
+          openExplanationOverlay(opt);
+        }, 1200);
       } else {
-        feedback.className = 'p-4 rounded-xl text-lg font-medium mb-4 bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse';
+        feedback.className = 'p-4 rounded-none text-lg font-medium mb-4 bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse';
         feedback.innerText = `✗ Incorrect. ${opt.explanation}`;
         document.getElementById('quiz-retry-btn').classList.remove('hidden');
       }
@@ -507,65 +477,143 @@
       document.getElementById('quiz-retry-btn').classList.add('hidden');
     }
 
-    function openKeywordModal(title, imgUrl, fact) {
-      isModalActive = true;
-      document.getElementById('modal-title').innerText = title;
-      const img = document.getElementById('modal-img');
-      const vid = document.getElementById('modal-video');
-      img.classList.remove('hidden');
-      vid.classList.add('hidden');
-      vid.pause();
-      img.src = imgUrl;
-      document.getElementById('modal-fact').innerText = fact;
-      document.getElementById('culture-modal').classList.remove('hidden');
+    function openExplanationOverlay(correctOpt) {
+      isQuizActive = false;
+      document.getElementById('quiz-overlay').classList.add('hidden');
+      
+      explanationSlides = [
+        {
+          title: "Correct Answer Insight",
+          text: correctOpt.explanation,
+          image: currentStepData.bg || ASSETS.prologue.tokyoAerial
+        }
+      ];
+      
+      currentExplanationSlideIndex = 0;
+      isExplanationActive = true;
+      document.getElementById('explanation-overlay').classList.remove('hidden');
+      renderExplanationSlide();
     }
 
-    function openVideoModal(title, videoUrl, fallbackImgUrl, fact) {
-      isModalActive = true;
-      document.getElementById('modal-title').innerText = title;
-      const img = document.getElementById('modal-img');
-      const vid = document.getElementById('modal-video');
-      img.classList.add('hidden');
-      vid.classList.remove('hidden');
-      vid.src = videoUrl;
-      vid.dataset.fallback = fallbackImgUrl;
-      vid.play().catch(e => console.log("Autoplay blocked or video missing, falling back", e));
-      document.getElementById('modal-fact').innerText = fact;
-      document.getElementById('culture-modal').classList.remove('hidden');
+    // 3. Keyword Popup with Multi-slide support
+    function triggerKeywordPopup(keyword) {
+      const step = currentStepData;
+      if (step && step.keywordPopup && step.keywordPopup.slides) {
+        openKeywordSlides(step.keywordPopup.slides, keyword);
+      } else {
+        // Fallback default info slide if popup not explicitly configured
+        openKeywordSlides([
+          {
+            title: keyword,
+            bullets: [
+              { heading: 'Cultural Concept', body: `A key aspect of everyday life and culture in Tokyo related to ${keyword}.` }
+            ],
+            mediaKey: currentStepData.bg || ASSETS.prologue.tokyoAerial
+          }
+        ], keyword);
+      }
     }
 
-    function closeModal() {
-      document.getElementById('culture-modal').classList.add('hidden');
-      const vid = document.getElementById('modal-video');
-      vid.pause();
-      isModalActive = false;
+    function openKeywordSlides(slides, badgeTitle) {
+      isExplanationActive = true;
+      explanationSlides = slides.map(s => ({
+        title: s.title,
+        bullets: s.bullets || [],
+        image: s.mediaKey || currentStepData.bg || ASSETS.prologue.tokyoAerial,
+        mediaType: s.mediaType || 'image'
+      }));
+      currentExplanationSlideIndex = 0;
+      document.getElementById('explanation-badge').innerText = `KEYWORD: ${badgeTitle.toUpperCase()}`;
+      document.getElementById('explanation-overlay').classList.remove('hidden');
+      renderExplanationSlide();
     }
 
+    function renderExplanationSlide() {
+      const slide = explanationSlides[currentExplanationSlideIndex];
+      if (!slide) return;
+      
+      document.getElementById('explanation-title').innerText = slide.title;
+      document.getElementById('explanation-slide-counter').innerText = `Slide ${currentExplanationSlideIndex + 1} / ${explanationSlides.length}`;
+      
+      const contentContainer = document.getElementById('explanation-content');
+      contentContainer.innerHTML = slide.bullets.map(b => `
+        <div class="bg-slate-800/80 p-3 rounded-none border border-slate-700">
+          <h4 class="font-bold text-indigo-400 mb-1">${b.heading}</h4>
+          <p class="text-slate-300 text-sm">${b.body}</p>
+        </div>
+      `).join('');
+      
+      const img = document.getElementById('explanation-img');
+      const vid = document.getElementById('explanation-vid');
+      
+      let mediaSrc = slide.image;
+      if (!mediaSrc.startsWith('/') && !mediaSrc.startsWith('http')) mediaSrc = '/' + mediaSrc;
+
+      if (slide.mediaType === 'video' || mediaSrc.endsWith('.mp4')) {
+        img.classList.add('hidden');
+        vid.classList.remove('hidden');
+        vid.src = mediaSrc;
+        vid.play().catch(e => console.log("Video autoplay blocked", e));
+      } else {
+        vid.pause();
+        vid.classList.add('hidden');
+        img.classList.remove('hidden');
+        img.src = mediaSrc;
+      }
+    }
+
+    function advanceExplanationSlide() {
+      if (!isExplanationActive) return;
+      
+      if (currentExplanationSlideIndex < explanationSlides.length - 1) {
+        currentExplanationSlideIndex++;
+        renderExplanationSlide();
+      } else {
+        document.getElementById('explanation-overlay').classList.add('hidden');
+        const vid = document.getElementById('explanation-vid');
+        vid.pause();
+        isExplanationActive = false;
+        
+        if (currentStepIndex < masterPlaylist.length - 1) {
+          loadStep(currentStepIndex + 1);
+        } else {
+          loadStep(0);
+        }
+      }
+    }
+
+    // Fallback handlers
     function handleImageError(img, desc) {
       const src = img.src;
       const filename = src.split('/').pop() || desc;
       img.onerror = null;
-      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="28">[Missing Asset: ' + filename + ']</text></svg>';
+      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="28">[Background: ' + filename + ']</text></svg>';
     }
 
     function handleMediaError(img) {
       const src = img.src;
-      const filename = src.split('/').pop() || 'media file';
+      const filename = src.split('/').pop() || 'media';
       img.onerror = null;
-      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ef4444" font-family="sans-serif" font-size="16">[Missing Media: ' + filename + ']</text></svg>';
+      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="100%" height="100%" fill="%231e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ef4444" font-family="sans-serif" font-size="16">[Media: ' + filename + ']</text></svg>';
     }
 
     function handleVideoError(vid) {
       vid.onerror = null;
       vid.classList.add('hidden');
-      const img = document.getElementById('modal-img');
+      const img = document.getElementById('explanation-img');
       img.classList.remove('hidden');
-      img.src = vid.dataset.fallback || '/assets/shinjuku_crowd_fallback.jpg';
+      img.src = '/assets/shinjuku_crowd_fallback.jpg';
     }
 
+    // 1. Character fallback handler to existing character image if missing
     function handleCharacterError(img) {
       img.onerror = null;
-      img.style.display = 'none';
+      // Fallback to sister_happy or brother_cool if character image is missing
+      if (!img.src.includes('sister_happy.png')) {
+        img.src = '/assets/sister_happy.png';
+      } else {
+        img.style.display = 'none';
+      }
     }
   </script>
 </body>

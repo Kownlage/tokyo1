@@ -20,7 +20,7 @@ const ASSETS = {
     parkNight: "/assets/bg_park_night.png",
   },
 
-  // 2. Character Sprites (13 files - transparent PNGs)
+  // 2. Character Sprites (Character cut-outs)
   characters: {
     sister: {
       sleepy: "/assets/sister_sleepy.png",
@@ -40,6 +40,23 @@ const ASSETS = {
       cool: "/assets/brother_cool.png",
       panic: "/assets/brother_panic.png",
       shy: "/assets/brother_shy.png",
+    },
+    mochi: {
+      happy: "/assets/char_mochi_happy.png",
+    },
+    girlfriend: {
+      happy: "/assets/char_girlfriend_happy.jpg",
+      blush: "/assets/char_girlfriend_blush.jpg",
+    },
+    boss: {
+      normal: "/assets/char_boss_normal.jpg",
+      drunk: "/assets/char_boss_drunk.jpg",
+    },
+    mother: {
+      happy: "/assets/char_mother_happy.jpg",
+    },
+    teacher: {
+      normal: "/assets/char_teacher_normal.jpg",
     },
   },
 

@@ -40,6 +40,7 @@
 
 ### After v1 — Adjustment （完成してからの調整）
 - ✅ DONE — **Adjustment: Render character sprites, step-by-step dialogue, and MediaFrame explanation slides from ASSETS** — fixed missing character cutouts, full multi-step dialogue progression, and real-world photo explanations (`ASSETS.prologue`, `day1`, `day2`, `day3`) with fallback handlers.
+- ✅ DONE — **Adjustment: GAME_SCRIPT integration, 7 new character assets with fallback, telop scenes, clickable blue keyword multi-slide popups, and 2-character / 5-member family lineup rendering** — reflected latest GAME_SCRIPT in `src/gameScript.js`, added new characters (`char_mochi_happy`, `char_girlfriend_happy`, etc.) with graceful fallback, rendered `telop` scenes with centered black background and bold title, enabled blue clickable keywords for multi-slide bullet keyword popups, and implemented side-by-side secondary characters plus Prologue p_08 family lineup.
 
 ## Session reports （各ステップの報告 — 終わったらここに書く）
 - 2026-12-01 — Step 2a done. Created Day 1 scene files (`day1-01.json` to `day1-05.json`). Checked: each has `image_brief` and a quiz object where `script.md` specifies one.
@@ -52,3 +53,5 @@
 - 2026-12-01 — Step 4b done. Performed full scene and asset validation playtest, merged engine branch into main, and tagged release `v1`. 🎉 v1 complete!
 - 2026-12-01 — Step 5 done. Added `shinjuku_crowd_video.mp4` loop with fallback handling in `index.html`. Merged branch `videos` into `main` and tagged release `v1-video`.
 - 2026-12-01 — Adjustment done. Updated `index.html` UI rendering to correctly display `ASSETS.characters` cut-outs above backgrounds, step-by-step dialogue line progression, and `<MediaFrame />` real-world photo explanations (`ASSETS.prologue`, `day1`, `day2`, `day3`) with fallback cards.
+- 2026-12-03 — Latest GAME_SCRIPT integration and 4 key adjustments done. Added 7 new character assets with graceful fallback, centered telop scenes, clickable blue keywords with multi-slide bullet popups, and secondaryCharacter / Prologue p_08 5-member family lineup rendering.
+- 2026-12-03 — Verified and updated `GAME_SCRIPT.day1` asset paths in `src/gameScript.js` to match existing `/assets/` filenames (`bg_shinjuku.png` instead of missing train rush jpg).
