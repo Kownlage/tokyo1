@@ -55,6 +55,9 @@
   - 2026-12-04 — Copied the 4 zoom files from `assets/` to `public/assets/`; new slots `ASSETS.prologue.zoom1Earth/zoom2Japan/zoom3Tokyo/zoom4Apartment` (assets.ts/.js + index.html). Prologue bg map: p_01–p_02 → zoom_1_earth, p_03 → zoom_2_japan, p_04 → zoom_3_tokyo, p_05–p_06 → zoom_4_apartment (was bunk-bed photo / old globe / aerial), p_08 lineup bg → bg_home_room (was bunk-bed photo). Dialogue box: per-scene jitter off in the prologue, so it spans 4%–96% on every page.
   - Checked (Edge + Playwright, 1280×720, p_01 → d1_01): each page loads the right photo; floor plan 22–514px, above the box tab (548−34); floor plan gone at d1_01; 5 lineup sprites all load, inside 38–1242px; box 51–1229px on all 9 pages; 0 failed requests, 0 console errors.
   - Note: p_05 ("peaceful residential streets") shares the apartment photo — no separate street photo exists. `assets/dad_drunk.png` left uncommitted (not prologue).
+- ✅ DONE — **Correction: bunk bed only in Yui's wake-up scene.** "bunk bed" is the blue keyword in Yui's line about climbing down from her bunk bed; clicking it opens the bunk-bed explanation page. Family lineup (p_08) background = bg_home_room. Remove the bunk bed photo from every other scene.
+  - 2026-12-04 — No code change needed: the prologue rebuild (commit 9a19b24) already moved p_06 to the apartment photo and p_08 to bg_home_room. `prologue_bunk_bed_real.jpg` (ASSETS.prologue.bunkBedReal) is now used ONLY by the d1_01b [bunk bed] keyword popup.
+  - Checked (Edge + Playwright): scanned all scenes in masterPlaylist — no background, scene image or popup uses the bunk bed photo except d1_01b; p_08 bg = /assets/bg_home_room.png; d1_01b shows the blue [bunk bed] keyword, click opens "Small Kids' Room & Bunk Beds — Nidan Bed" with the bunk bed photo (loads, 447px); 0 console errors.
 - ▶ CURRENT — **Waiting for Maiko's next instruction.** （次の指示を待っています）
 
 ## Session reports （各ステップの報告 — 終わったらここに書く）
