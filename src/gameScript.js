@@ -391,6 +391,7 @@ const GAME_SCRIPT = {
       id: 'd1_15',
       type: 'dialogue',
       bg: 'bg_school_classroom',
+      sceneImage: 'day1.descSchoolTimetable', // shown instead of the drawn timetable below (kept as data)
       timetable: {
         title: "Today's Timetable",
         note: 'Every period is 45 minutes',

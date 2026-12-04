@@ -213,7 +213,7 @@
     #exp-next:hover { background: var(--red); }
     /* Scene panel: a fixed image (floor plan) or drawn timetable, fitted fully ABOVE the dialogue box */
     #scene-panel { position: absolute; inset: 0; z-index: 15; background: var(--paper-2); pointer-events: none; }
-    #scene-panel .sp-area { position: absolute; left: 4%; right: 4%; top: 3%; display: flex; align-items: center; justify-content: center; }
+    #scene-panel .sp-area { position: absolute; left: 4%; right: 4%; top: calc(var(--header-h, 52px) + 10px); /* below the header bar */ display: flex; align-items: center; justify-content: center; }
     #scene-panel img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; box-shadow: 0 10px 26px -12px rgba(20,12,4,.55); }
     .timetable { background: #fff; border: 2px solid var(--ink); padding: 18px 34px 14px; min-width: 52%; box-shadow: 8px 8px 0 0 var(--red); max-height: 100%; overflow: hidden; }
     .timetable h3 { font-family: var(--f-head); font-size: 1.9rem; margin: 0; }
@@ -412,12 +412,13 @@
         popupAssemblyTaiikuzuwari: "/assets/popup_assembly_taiikuzuwari.jpg",
         popupAssemblyScene: "/assets/popup_assembly_scene.jpg",
         scheduleElementary: "/assets/schedule_elementary_real.jpg",
+        descSchoolTimetable: "/assets/desc_school_timetable.jpg",
         descChalkboard: "/assets/desc_chalkboard_fudebako.jpg",
         popupFudebako: "/assets/popup_fudebako_real.jpg",
         revealKyushoku: "/assets/reveal_kyushoku_real.jpg",
         descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
         revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
-        popupKanjiKeyword: "/assets/popup_kanji_keyword.jpg",
+        popupKanjiKeyword: "/assets/popup_kanji_keyword.png",
         popupJukuExam: "/assets/popup_juku_exam_real.jpg",
         revealKidTrain: "/assets/bg_train_interior.png",
         popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
@@ -860,6 +861,7 @@
         characterLayer.classList.add('hidden');
         familyLineupLayer.classList.add('hidden');
         dialogueBox.classList.add('hidden');
+        renderScenePanel(step); // clears a fixed image / timetable from the previous step
         hideQuiz();
         animateTelop(step);
         return;

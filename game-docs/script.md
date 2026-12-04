@@ -203,8 +203,8 @@ bell rings!!"*
 
 **1-4 — Morning schedule (fixed image) → pencil case → lunch, QUIZ #3 → cleaning.**
 `sister_happy.png`: *"Time for class! Let's check today's schedule."*
-- Fixed image, photo `day1.scheduleElementary`
-  (`schedule_elementary_real.jpg`), 2-step comments:
+- Fixed image, photo `day1.descSchoolTimetable`
+  (`desc_school_timetable.jpg`, Maiko 2026-12-04), 2-step comments:
   - Step 1: *"1st to 4th period are in the morning! Students stay in the same
     homeroom classroom all day while teachers rotate."*
   - Step 2: *"Every class is strictly timed to the chime—training punctuality
@@ -490,7 +490,7 @@ AM lecture at university today. Time to commute!"*
 - **1-1:** new Yui line (sleepy sprite) after "Good morning, Mom": *"Climbing down from the top of my [bunk bed] every morning is so hard!"* — keyword **[bunk bed]** → popup, photo `prologue.bunkBedReal`, text = the P-3 bunk bed description.
 - **QUIZ #1 question:** *"Do students enter the school building in their outdoor shoes?"* — options: No, they change shoes (correct) / Yes, they keep sneakers on / No, they walk in socks. Reveal unchanged.
 - **Zenkoshukai popup:** two photos side by side — `day1.popupAssemblyTaiikuzuwari` (sitting on the gym floor) + `day1.popupAssemblyScene` (`popup_assembly_scene.jpg`, the assembly).
-- **Kanji keyword popup:** photo `day1.popupKanjiKeyword` (`popup_kanji_keyword.jpg`); the quiz result keeps `reveal_kanji_drill_real.jpg`.
+- **Kanji keyword popup:** photo `day1.popupKanjiKeyword` (`popup_kanji_keyword.png`); the quiz result keeps `reveal_kanji_drill_real.jpg`.
 - **2-1 opening:** Mom: *"Honey, wake up! You overslept—you're going to be late for work!"* → Dad (`dad_sleepy.png`): *"What?! I didn't hear my alarm at all! Oh no, oh no, I'm going to be late!"* → Mom: *"Hurry! Don't forget your commuter pass!"* → Dad (`dad_sleepy.png`): *"No time for breakfast—I have to rush to the station!"* → train-vs-car quiz.
 - **Nikenme scene:** Boss `boss_drunk.png`, Dad `dad_hangover.png` (no dad drunk sprite exists). Popup photo `day2.popupSecondBar` (`popup_second_bar_real.jpg`).
 - **3-1:** Sora wakes in `brother_sleepy.png`; "I'm heading out!" in `brother_cool.png`.
