@@ -29,7 +29,7 @@
       --notes-top: 92px; --notes-left: 5%;
       --jitter: 0px;
     }
-    #game-container[data-chapter="prologue"] { --dlg-left: 7%;  --dlg-right: 22%; --dlg-bottom: 6%;   --notes-top: 96px;  --notes-left: 6%; }
+    #game-container[data-chapter="prologue"] { --dlg-left: 4%;  --dlg-right: 4%;  --dlg-bottom: 6%;   --notes-top: 96px;  --notes-left: 6%; }
     #game-container[data-chapter="day1"]     { --dlg-left: 11%; --dlg-right: 4%;  --dlg-bottom: 3.5%; --notes-top: 104px; --notes-left: 9%; }
     #game-container[data-chapter="day2"]     { --dlg-left: 3.5%; --dlg-right: 10%; --dlg-bottom: 5%;  --notes-top: 88px;  --notes-left: 4%; }
     #game-container[data-chapter="day3"]     { --dlg-left: 15%; --dlg-right: 6%;  --dlg-bottom: 2.5%; --notes-top: 110px; --notes-left: 12%; }
@@ -112,9 +112,10 @@
     .char-slot.listening { transform: scale(.95); filter: brightness(.72) saturate(.8); opacity: .9; z-index: 1; }
     .char-slot img { max-height: 72vh; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 0 rgba(20,10,4,.18)); }
 
-    #family-lineup-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; display: flex; align-items: flex-end; justify-content: flex-start; gap: 1.4vw; padding: 0 0 7.5rem 9%; }
-    #family-lineup-layer figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
-    #family-lineup-layer img { max-height: 54vh; object-fit: contain; }
+    #family-lineup-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; gap: 1vw; padding: 0 3% 12rem; }
+    #family-lineup-layer figure { margin: 0; display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-width: 0; }
+    /* sprite PNGs are wide canvases with the person in the middle third: crop the empty sides so all 5 fit at a readable size */
+    #family-lineup-layer img { height: min(42vh, 25vw); width: 100%; object-fit: cover; object-position: 50% 0; }
     #family-lineup-layer figcaption { margin-top: 6px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .85rem; padding: 2px 10px; }
 
     /* ===== God's Annotations: taped sticky notes ===== */
@@ -128,6 +129,9 @@
       clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 2%, 82% 0, 88% 9%, 94% 1%, 100% 10%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 98%, 12% 90%, 6% 100%, 0 90%); }
     .note .note-kicker { display: block; width: 22px; height: 3px; background: var(--red); margin-bottom: 10px; }
     .note.wide { width: min(520px, 46vw); font-size: 1.3rem; }
+    /* p_08 family lineup: one note per person, in one row above the 5 sprites */
+    #annotation-layer.lineup { left: 3%; right: 3%; flex-wrap: nowrap; gap: 1vw; }
+    #annotation-layer.lineup .note { flex: 1 1 0; width: auto; min-width: 0; font-size: clamp(.8rem, 1.25vw, 1.05rem); padding: 20px 12px 12px; margin-top: 0 !important; }
 
     /* ===== Dialogue box: paper panel, black name tab ===== */
     #dialogue-box { position: absolute; z-index: 20; left: calc(var(--dlg-left) + var(--jitter)); right: var(--dlg-right); bottom: var(--dlg-bottom);
@@ -541,8 +545,8 @@
         if (g === 'mochi') {
           // mochi_happy.png is missing: fall back to mochi_happy.png.jpg (white background, landscape) -> crop + multiply
           img.dataset.fallbacks = JSON.stringify([ASSETS.characters.mochi.happyJpg]);
-          img.style.maxHeight = '40vh';
-          img.onload = () => { if (/\.jpg$/.test(img.src)) Object.assign(img.style, { height: '40vh', width: '24vh', objectFit: 'cover', mixBlendMode: 'multiply' }); };
+          img.style.height = 'min(36vh, 21vw)'; img.style.objectFit = 'contain';
+          img.onload = () => { if (/\.jpg$/.test(img.src)) Object.assign(img.style, { height: 'min(36vh, 21vw)', width: '100%', objectFit: 'contain', objectPosition: '50% 100%', mixBlendMode: 'multiply' }); };
         }
         const cap = document.createElement('figcaption');
         cap.textContent = name;
@@ -739,8 +743,8 @@
 
       const nameMap = {
         'yui': ['yui', 'sister'],
-        'mother': ['mother', 'kaori'],
-        'kaori': ['mother', 'kaori'],
+        'mother': ['mother', 'kaori', 'mom'],
+        'kaori': ['mother', 'kaori', 'mom'],
         'kenji': ['kenji', 'dad', 'father', 'sato'],
         'dad': ['kenji', 'dad', 'father'],
         'boss': ['boss'],
@@ -829,6 +833,7 @@
           return `<div class="note${wide}" style="transform: rotate(${r}deg); margin-top:${dy}px; --tape-rot:${-r * 1.6}deg"><span class="note-kicker"></span>${escapeHtml(l)}</div>`;
         }).join('');
         annotationLayer.classList.remove('hidden');
+        annotationLayer.classList.toggle('lineup', step.id === 'p_08');
         // summary: notes sit low, under the title card
         annotationLayer.style.top = step.type === 'summary' ? 'auto' : '';
         annotationLayer.style.bottom = step.type === 'summary' ? '11vh' : '';
@@ -907,6 +912,9 @@
       const changed = bgSrc !== previousBgSrc;
       if (changed) {
         if (previousBgSrc) { bgPrev.style.display = ''; bgPrev.src = previousBgSrc; }
+        // drop the old background (e.g. the p_09 floor plan) once the new one has wiped in
+        clearTimeout(setBackground.t);
+        setBackground.t = setTimeout(() => { bgPrev.style.display = 'none'; bgPrev.removeAttribute('src'); }, hasGsap() ? 1000 : 0);
         bgImg.setAttribute('onerror', "handleImageError(this, 'Background image')");
         bgImg.src = bgSrc;
         previousBgSrc = bgSrc;
@@ -1141,11 +1149,15 @@
       document.getElementById('quiz-retry-btn').classList.add('hidden');
       document.getElementById('quiz-stamp').classList.add('hidden');
 
-      quiz.options.forEach((optText, idx) => {
+      const n = quiz.options.length;
+      const shift = hashStr(quiz.question) % n;
+      const order = quiz.options.map((_, i) => (i + shift) % n);
+      order.forEach((idx, pos) => {
+        const optText = quiz.options[idx];
         const btn = document.createElement('button');
         btn.className = 'quiz-opt';
         btn.style.transform = `rotate(${((hashStr(optText) % 3) - 1) * 0.4}deg)`;
-        btn.innerHTML = `<span class="num">${String(idx + 1).padStart(2, '0')}</span>${optText}`;
+        btn.innerHTML = `<span class="num">${String(pos + 1).padStart(2, '0')}</span>${optText}`;
         btn.onclick = (e) => {
           e.stopPropagation();
           handleQuizAnswer(idx, quiz, btn);

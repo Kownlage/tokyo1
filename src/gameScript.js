@@ -83,6 +83,7 @@ const GAME_SCRIPT = {
       bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'sleepy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: "Ugh... I'm so sleepy, but I have to go to school. Good morning, Mom."
     },
     {
@@ -90,6 +91,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_home_room',
       speaker: 'Mom',
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'yui', emotion: 'happy' },
       text: "Morning! Here's your breakfast—rice, miso soup, and grilled fish."
     },
     {
@@ -98,6 +101,7 @@ const GAME_SCRIPT = {
       bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'happy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: 'Thank you! Munch, munch... That was so good!'
     },
     {
@@ -105,6 +109,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_home_room',
       speaker: 'Mom',
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'yui', emotion: 'happy' },
       text: 'Look at the clock! You only have five minutes left—hurry up!'
     },
     {
@@ -113,6 +119,7 @@ const GAME_SCRIPT = {
       bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'panic' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: "Oh no, I'm gonna be late! Okay, I'll hurry!"
     },
     {
@@ -120,6 +127,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_home_room',
       speaker: 'Mom',
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'yui', emotion: 'panic' },
       text: 'Make sure you grab your backpack before you run out!'
     },
     {
@@ -128,6 +137,7 @@ const GAME_SCRIPT = {
       bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', assetKey: 'sister_randoseru.png' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: 'Got it! I really love this color on my [Randoseru]!',
       keywordPopup: {
         keyword: 'Randoseru',
@@ -177,6 +187,7 @@ const GAME_SCRIPT = {
       bg: 'bg_home_room',
       speaker: 'Yui',
       character: { id: 'yui', assetKey: 'sister_randoseru.png' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: "Alright, I'm off! Ittekimasu!",
       quiz: {
         question: 'How does Yui get to her elementary school?',
@@ -456,7 +467,7 @@ const GAME_SCRIPT = {
       },
       quiz: {
         question: 'How many Kanji characters do students learn in elementary school alone?',
-        options: ['100', '500', '1,026'],
+        options: ['100', '500', '1,000'],
         correctIndex: 2,
         wrongFeedback: {
           0: 'Way more than 100!',
@@ -565,6 +576,7 @@ const GAME_SCRIPT = {
       bg: 'bg_sato_living_night',
       speaker: 'Yui',
       character: { id: 'yui', emotion: 'happy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: "I'm home!!"
     },
     {
@@ -572,6 +584,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_sato_living_night',
       speaker: 'Mom',
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'yui', emotion: 'happy' },
       text: 'Welcome home!'
     },
     {
@@ -610,18 +624,14 @@ const GAME_SCRIPT = {
     {
       id: 'd2_04',
       type: 'quiz',
-      bg: 'bg_tokyo_train_rush',
+      bg: 'bg_home_room',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'panic' },
       text: "Oof, packed like sardines again... Welcome to Tokyo's morning rush hour.",
       quiz: {
-        question: "What is a famous feature of Tokyo's rush-hour trains?",
-        options: ['Station pushers', 'Free breakfast', 'Assigned seats'],
+        question: "You're about to be late. Do you take the train or a car?",
+        options: ['Train', 'Car'],
         correctIndex: 0,
-        wrongFeedback: {
-          1: 'Eating on regular commuter trains is actually frowned upon in Tokyo!',
-          2: 'Most commuter trains are standing-room only—packed tightly during rush hour!'
-        },
         revealSlides: [
           {
             mediaKey: 'day2.failTokyoTraffic',
@@ -699,7 +709,7 @@ const GAME_SCRIPT = {
       type: 'quiz',
       bg: 'bg_office_door',
       speaker: 'Kenji',
-      character: { id: 'kenji', emotion: 'panic' },
+      character: { id: 'kenji', emotion: 'suit' },
       text: "Phew, I barely made it in time! My meeting starts right now—let's head into the conference room!",
       quiz: {
         question: 'How many times do you knock on a meeting room door in Japanese business etiquette?',
@@ -751,11 +761,10 @@ const GAME_SCRIPT = {
       text: 'Your presentation was excellent today, Sato-kun!',
       quiz: {
         question: 'How does a Japanese worker typically respond when praised by their boss?',
-        options: ['Humble thanks', 'High-five', 'Brag about skill'],
+        options: ['That is not true at all — it is thanks to everyone.', 'Thank you. I will keep working hard.', '"Yeah!" and a high-five'],
         correctIndex: 0,
         wrongFeedback: {
-          1: 'A high-five would shock a traditional Japanese manager!',
-          2: 'Bragging openly goes against Japanese workplace humility!'
+          2: 'A high-five would shock a traditional Japanese manager!'
         },
         revealSlides: [
           {
@@ -1032,13 +1041,9 @@ const GAME_SCRIPT = {
       character: { id: 'sora', emotion: 'normal' },
       text: "I'm heading out!",
       quiz: {
-        question: 'Where do most university students in Tokyo live while attending college?',
-        options: ['Commute by train', 'On-campus dorms', 'Fraternity houses'],
-        correctIndex: 0,
-        wrongFeedback: {
-          1: 'Unlike US campuses, most urban Tokyo universities have almost no on-campus dorms!',
-          2: 'Fraternity houses are not a thing in Japan—students commute by train!'
-        },
+        question: 'How many minutes does a university student in Tokyo spend on the one-way commute?',
+        options: ['5 minutes', '30 minutes', '1 hour'],
+        correctIndex: 2,
         revealSlides: [
           {
             mediaKey: 'day3.descUniNoDorms',
@@ -1408,8 +1413,8 @@ const GAME_SCRIPT = {
       type: 'quiz',
       bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
-      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_blush.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_shy.png' },
       text: 'Wow, it really is gorgeous here! There is so much nature too—I never knew a spot like this existed!',
       quiz: {
         question: 'The mood is romantic and Sora wants to tell his girlfriend she looks beautiful—what does he say in classic Japanese style?',
@@ -1442,8 +1447,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
-      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_blush.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_shy.png' },
       text: 'Saying the moon is pretty... You sure know how to be romantic!'
     },
     {
@@ -1470,13 +1475,9 @@ const GAME_SCRIPT = {
       secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'Alright, see you soon!',
       quiz: {
-        question: "Why don't Japanese couples usually hug or kiss goodbye at a crowded train station?",
-        options: ['Avoid public PDA', 'Illegal on trains', 'Blocked by gates'],
-        correctIndex: 0,
-        wrongFeedback: {
-          1: "It's not against the law—it's all about social manners and avoiding stares!",
-          2: "Ticket gates aren't in the way—it's cultural modesty in public spaces!"
-        },
+        question: 'When his girlfriend has to leave, what should Sora do?',
+        options: ['Kiss her', 'Hug her', 'Just see her off'],
+        correctIndex: 2,
         revealSlides: [
           {
             mediaKey: 'day3.revealNoPublicPda',
