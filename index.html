@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3 Days in Tokyo: Everyday Life Through One Family</title>
+  <link rel="icon" href="data:,">
   <!-- Fonts: Kaisei Decol = headings, Yuji Syuku = God's Annotations, Zen Maru Gothic = dialogue/UI (rounded Gothic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -358,7 +359,7 @@
         },
         mochi: {
           happy: "/assets/mochi_happy.png",
-          happyJpg: "/assets/mochi_happy.png.jpg", // fallback while mochi_happy.png is missing
+          happyJpg: "/assets/mochi_happy.png.jpg", // original white-background source; mochi_happy.png is its transparent cutout
         },
         girlfriend: {
           happy: "/assets/girlfriend_happy.png",
@@ -452,15 +453,15 @@
     };
 
     // ---------------------------------------------------------------------
-    // Sound slots (Howler.js). There are NO audio files in public/assets yet,
-    // so every slot is probed once and silently skipped if the file is missing.
-    // To add a sound later: drop a file with exactly this name into public/assets/.
+    // Sound slots (Howler.js). There are NO audio files in public/assets yet.
+    // A slot is only requested when present: true (so a missing file never logs a 404).
+    // To add a sound later: drop a file with exactly this name into public/assets/ and set present: true.
     // ---------------------------------------------------------------------
     const SOUND_SLOTS = {
-      chime:     { src: '/assets/sfx_chime.mp3',     volume: 0.35 },              // school chime (step.sfx: 'chime')
-      door_open: { src: '/assets/sfx_door_open.mp3', volume: 0.35 },              // step.sfx: 'door_open'
-      train:     { src: '/assets/amb_train.mp3',     volume: 0.14, loop: true },  // train / station scenes
-      izakaya:   { src: '/assets/amb_izakaya.mp3',   volume: 0.12, loop: true },  // izakaya scenes
+      chime:     { src: '/assets/sfx_chime.mp3',     volume: 0.35, present: false },              // school chime (step.sfx: 'chime')
+      door_open: { src: '/assets/sfx_door_open.mp3', volume: 0.35, present: false },              // step.sfx: 'door_open'
+      train:     { src: '/assets/amb_train.mp3',     volume: 0.14, loop: true, present: false },  // train / station scenes
+      izakaya:   { src: '/assets/amb_izakaya.mp3',   volume: 0.12, loop: true, present: false },  // izakaya scenes
     };
     const AMBIENT_BY_BG = {
       bg_tokyo_train_rush: 'train', bg_station_gate_night: 'train', bg_tokyo_station_midnight: 'train',
@@ -543,7 +544,7 @@
         img.setAttribute('onerror', 'handleCharacterError(this)');
         img.src = ASSETS.characters[g][e];
         if (g === 'mochi') {
-          // mochi_happy.png is missing: fall back to mochi_happy.png.jpg (white background, landscape) -> crop + multiply
+          // if mochi_happy.png fails: fall back to mochi_happy.png.jpg (white background, landscape) -> crop + multiply
           img.dataset.fallbacks = JSON.stringify([ASSETS.characters.mochi.happyJpg]);
           img.style.height = 'min(36vh, 21vw)'; img.style.objectFit = 'contain';
           img.onload = () => { if (/\.jpg$/.test(img.src)) Object.assign(img.style, { height: 'min(36vh, 21vw)', width: '100%', objectFit: 'contain', objectPosition: '50% 100%', mixBlendMode: 'multiply' }); };
@@ -1081,6 +1082,7 @@
       applyMute(muted);
       if (typeof window.Howl === 'undefined') return;
       Object.entries(SOUND_SLOTS).forEach(([name, slot]) => {
+        if (!slot.present) return; // file not in public/assets yet
         // Only register a sound if its file really exists - never generate sounds.
         fetch(slot.src, { method: 'HEAD' }).then(r => {
           const type = r.headers.get('content-type') || '';

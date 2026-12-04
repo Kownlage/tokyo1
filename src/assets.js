@@ -49,7 +49,7 @@ const ASSETS = {
     },
     mochi: {
       happy: "/assets/mochi_happy.png",
-      happyJpg: "/assets/mochi_happy.png.jpg", // fallback while mochi_happy.png is missing
+      happyJpg: "/assets/mochi_happy.png.jpg", // original white-background source; mochi_happy.png is its transparent cutout
     },
     girlfriend: {
       happy: "/assets/girlfriend_happy.png",
