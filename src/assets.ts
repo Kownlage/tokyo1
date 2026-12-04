@@ -92,7 +92,7 @@ export const ASSETS = {
     revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
     popupJukuExam: "/assets/popup_juku_exam_real.jpg",
     revealKidTrain: "/assets/bg_train_interior.png",
-    popupJuku9pm: "/assets/bg_juku_night.png",
+    popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
     descJukuNight: "/assets/bg_juku_night.png",
   },
 

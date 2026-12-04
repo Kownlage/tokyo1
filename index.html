@@ -393,7 +393,7 @@
         revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
         popupJukuExam: "/assets/popup_juku_exam_real.jpg",
         revealKidTrain: "/assets/bg_train_interior.png",
-        popupJuku9pm: "/assets/bg_juku_night.png",
+        popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
         descJukuNight: "/assets/bg_juku_night.png",
       },
       day2: {
@@ -625,9 +625,13 @@
       return ASSETS.backgrounds.homeRoom;
     }
 
+    // Reveal / keyword-popup photo resolver. Builds the path exactly like a background
+    // ('/assets/<file>' from ASSETS), but NEVER silently falls back to the scene background:
+    // an unknown key returns '' so the slide shows the fallback card naming the missing key.
     function resolveMediaKey(key) {
-      if (!key) return resolveBg(currentStepData && currentStepData.bg);
-      if (key.startsWith('/') || key.startsWith('http')) return key;
+      if (!key) return '';
+      if (key.startsWith('/') || key.startsWith('http') || key.startsWith('data:')) return key;
+      if (/\.(png|jpe?g|mp4|webp)$/i.test(key)) return '/assets/' + key.split('/').pop(); // bare filename
 
       const mediaMap = {
         'day2.revealTrainFrequency': ASSETS.day2.trainFact1Frequency,
@@ -655,7 +659,8 @@
         if (ASSETS[cat] && ASSETS[cat][key]) return ASSETS[cat][key];
       }
 
-      return resolveBg(currentStepData && currentStepData.bg);
+      console.warn('Reveal/popup mediaKey not found in ASSETS:', key);
+      return '';
     }
 
     // Character id -> ASSETS.characters group
@@ -1197,7 +1202,7 @@
         openKeywordSlides(quiz.revealSlides.map(s => ({
           title: s.title,
           bullets: s.bullets || [],
-          mediaKey: s.mediaKey || currentStepData.bg || ASSETS.prologue.tokyoAerial,
+          mediaKey: s.mediaKey || '',
           mediaType: s.mediaType || 'image'
         })), "QUIZ REVEAL");
       } else {
@@ -1205,7 +1210,7 @@
           {
             title: "Correct Answer Insight",
             bullets: [{ heading: 'Correct Answer', body: 'You successfully answered the quiz!' }],
-            mediaKey: currentStepData.bg || ASSETS.prologue.tokyoAerial
+            mediaKey: resolveBg(currentStepData.bg)
           }
         ], "QUIZ REVEAL");
       }
@@ -1223,7 +1228,7 @@
             bullets: [
               { heading: 'Cultural Concept', body: `A key aspect of everyday life and culture in Tokyo related to ${keyword}.` }
             ],
-            mediaKey: currentStepData.bg || ASSETS.prologue.tokyoAerial
+            mediaKey: resolveBg(currentStepData.bg)
           }
         ], keyword);
       }
@@ -1237,7 +1242,8 @@
       explanationSlides = slides.map(s => ({
         title: s.title,
         bullets: s.bullets || [],
-        image: resolveMediaKey(s.mediaKey) || resolveBg(currentStepData && currentStepData.bg),
+        image: resolveMediaKey(s.mediaKey),
+        mediaKey: s.mediaKey || '',
         mediaType: s.mediaType || 'image'
       }));
       currentExplanationSlideIndex = 0;
@@ -1277,9 +1283,16 @@
       const img = document.getElementById('explanation-img');
       const vid = document.getElementById('explanation-vid');
 
-      let mediaSrc = slide.image;
+      let mediaSrc = slide.image || fallbackCard(960, 540, slide.mediaKey || 'no mediaKey', 'Reveal / keyword slide photo — key not found in ASSETS');
       if (!mediaSrc.startsWith('/') && !mediaSrc.startsWith('http') && !mediaSrc.startsWith('data:')) {
         mediaSrc = '/' + mediaSrc;
+      }
+
+      // A previous slide's photo tween may have been killed mid-way (fast Next click),
+      // leaving the photo clipped to nothing or faded. Always reset before showing a new photo.
+      if (hasGsap()) {
+        gsap.killTweensOf(['#explanation-media', '#explanation-img']);
+        gsap.set(['#explanation-media', '#explanation-img'], { clearProps: 'clipPath,opacity,transform' });
       }
 
       if (slide.mediaType === 'video' || mediaSrc.endsWith('.mp4')) {
@@ -1352,14 +1365,8 @@
     }
 
     function handleMediaError(img) {
+      // Never swap a missing reveal photo for the scene background: show the card with the expected filename.
       if (img.src.startsWith('data:')) return;
-      if (currentStepData && currentStepData.bg) {
-        const bgFallback = resolveBg(currentStepData.bg);
-        if (bgFallback && !bgFallback.startsWith('data:') && !img.src.endsWith(bgFallback)) {
-          img.src = bgFallback;
-          return;
-        }
-      }
       const filename = decodeURIComponent(img.src.split('/').pop() || 'media');
       img.src = fallbackCard(960, 540, filename, 'Reveal / keyword slide photo — expected in public/assets/');
     }

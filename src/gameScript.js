@@ -297,6 +297,7 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_school_classroom',
       speaker: 'Teacher',
+      character: { id: 'teacher', assetKey: 'teacher_normal.png' },
       text: 'Everyone, line up in the hallway right now—we have [Zenkoshukai] today!',
       keywordPopup: {
         keyword: 'Zenkoshukai',
@@ -424,6 +425,7 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_school_classroom',
       speaker: 'Teacher',
+      character: { id: 'teacher', assetKey: 'teacher_normal.png' },
       text: "Next up is Japanese class—we're starting with a Kanji quiz today!"
     },
     {
@@ -506,7 +508,7 @@ const GAME_SCRIPT = {
         },
         revealSlides: [
           {
-            mediaKey: 'day1.descJukuNight',
+            mediaKey: 'day1.popupJuku9pm',
             title: 'Correct! Cram School — Juku',
             bullets: [
               {
@@ -520,7 +522,7 @@ const GAME_SCRIPT = {
             ]
           },
           {
-            mediaKey: 'day1.revealKidTrain',
+            mediaKey: 'day1.popupJukuExam',
             title: 'Commuting Alone at Night',
             bullets: [
               {
@@ -622,7 +624,7 @@ const GAME_SCRIPT = {
         },
         revealSlides: [
           {
-            mediaKey: 'day2.revealTokyoTrainNetwork',
+            mediaKey: 'day2.failTokyoTraffic',
             title: "Correct! Tokyo's Incredible Train System",
             bullets: [
               {
@@ -1039,7 +1041,7 @@ const GAME_SCRIPT = {
         },
         revealSlides: [
           {
-            mediaKey: 'day3.revealCommuterCampus',
+            mediaKey: 'day3.descUniNoDorms',
             title: 'Correct! Commuter Campuses in Tokyo',
             bullets: [
               {
