@@ -41,21 +41,21 @@ export const ASSETS = {
       shy: "/assets/brother_shy.png",
     },
     mochi: {
-      happy: "/assets/char_mochi_happy.png",
+      happy: "/assets/mochi_happy.png",
     },
     girlfriend: {
-      happy: "/assets/char_girlfriend_happy.png",
-      blush: "/assets/char_girlfriend_blush.jpg",
+      happy: "/assets/girlfriend_happy.png",
+      blush: "/assets/girlfriend_blush.png",
     },
     boss: {
-      normal: "/assets/char_boss_normal.png",
-      drunk: "/assets/char_boss_drunk.png",
+      normal: "/assets/boss_normal.png",
+      drunk: "/assets/boss_drunk.png",
     },
     mother: {
-      happy: "/assets/char_mother_happy.png",
+      happy: "/assets/mother_happy.png",
     },
     teacher: {
-      normal: "/assets/char_teacher_normal.png",
+      normal: "/assets/teacher_normal.png",
     },
   },
 

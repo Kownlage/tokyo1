@@ -1,11 +1,11 @@
 // ============================================================================
 // 3 Days in Tokyo: Everyday Life Through One Family — Master Script Data
-// ※既存アセットキー（bg_*, char_*, reveal*, popup*）は一切変更せず再利用
+// ※既存アセットキー（bg_*, キャラ名_*, reveal*, popup*）は一切変更せず再利用
 // ※新規追加サブキャラ4体（後ほど画像追加）:
-//   - char_teacher_normal
-//   - char_boss_normal
-//   - char_girlfriend_happy
-//   - char_mother_happy
+//   - teacher_normal
+//   - boss_normal
+//   - girlfriend_happy
+//   - mother_happy
 // ============================================================================
 
 export type Emotion = 'normal' | 'happy' | 'panic' | 'sleepy';
@@ -196,7 +196,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_home_room',
       speaker: 'Yui',
-      character: { id: 'yui', assetKey: 'yui_randoseru' },
+      character: { id: 'yui', assetKey: 'sister_randoseru.png' },
       text: 'Got it! I really love this color on my [Randoseru]!',
       keywordPopup: {
         keyword: 'Randoseru',
@@ -245,7 +245,7 @@ export const GAME_SCRIPT: {
       type: 'quiz',
       bg: 'bg_home_room',
       speaker: 'Yui',
-      character: { id: 'yui', assetKey: 'yui_randoseru' },
+      character: { id: 'yui', assetKey: 'sister_randoseru.png' },
       text: "Alright, I'm off! Ittekimasu!",
       quiz: {
         question: 'How does Yui get to her elementary school?',
@@ -674,7 +674,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_sato_entrance_morning',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'normal' },
-      secondaryCharacter: { id: 'kaori', assetKey: 'char_mother_happy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: 'Alright, time to head to the office. Have a good day!'
     },
     {
@@ -682,8 +682,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_sato_entrance_morning',
       speaker: 'Mother',
-      character: { id: 'kaori', assetKey: 'char_mother_happy' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'kenji_normal' },
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'kenji', assetKey: 'dad_suit.png' },
       text: "Have a safe trip! Don't forget your commuter pass!"
     },
     {
@@ -835,8 +835,8 @@ export const GAME_SCRIPT: {
       type: 'quiz',
       bg: 'bg_office_day',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'char_boss_normal' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'kenji_happy' },
+      character: { id: 'boss', assetKey: 'boss_normal.png' },
+      secondaryCharacter: { id: 'kenji', assetKey: 'dad_suit.png' },
       text: 'Your presentation was excellent today, Sato-kun!',
       quiz: {
         question: 'How does a Japanese worker typically respond when praised by their boss?',
@@ -920,8 +920,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_office_night',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'char_boss_normal' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'kenji_normal' },
+      character: { id: 'boss', assetKey: 'boss_normal.png' },
+      secondaryCharacter: { id: 'kenji', assetKey: 'dad_suit.png' },
       text: 'Heading out already? A few of us from the team are going out for drinks right now—care to join us?'
     },
     {
@@ -939,7 +939,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_office_night',
       speaker: 'Kenji',
       character: { id: 'kenji', emotion: 'happy' },
-      secondaryCharacter: { id: 'boss', assetKey: 'char_boss_normal' },
+      secondaryCharacter: { id: 'boss', assetKey: 'boss_normal.png' },
       text: 'I would love to join you!'
     },
     {
@@ -947,7 +947,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_office_night',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'char_boss_normal' },
+      character: { id: 'boss', assetKey: 'boss_normal.png' },
       text: "Great! Let's go!"
     },
     {
@@ -1016,8 +1016,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_izakaya_night',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'char_boss_normal' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'kenji_panic' },
+      character: { id: 'boss', assetKey: 'boss_normal.png' },
+      secondaryCharacter: { id: 'kenji', assetKey: 'dad_panic.png' },
       text: "Kenji! Let's head to [Nikenme]!",
       keywordPopup: {
         keyword: 'Nikenme',
@@ -1331,8 +1331,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_shinjuku_meetup',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: 'Sorry to keep you waiting!'
     },
     {
@@ -1341,7 +1341,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_shinjuku_meetup',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'Not at all! I actually just got here myself!'
     },
     {
@@ -1349,8 +1349,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_shinjuku_meetup',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: "So, right off the bat—I'm feeling a little peckish. Mind if we stop by a [Konbini]?"
     },
 
@@ -1367,7 +1367,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_konbini_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'We made it to the [Konbini]! Hmm, what should I grab?',
       keywordPopup: {
         keyword: 'Konbini',
@@ -1395,7 +1395,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_konbini_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: "Konbini fried chicken is seriously unbeatable—I can't believe it's only $1.50! I could eat this every day. What did you get?"
     },
     {
@@ -1403,8 +1403,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_konbini_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: 'I got bubble tea!'
     },
     {
@@ -1413,7 +1413,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_konbini_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'Nice! Want to take a walk while we finish these?'
     },
     {
@@ -1428,7 +1428,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'normal' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'This is fun! Oh, by the way—these empty wrappers are getting annoying to carry around.',
       quiz: {
         question: 'Why is it so hard to find public trash cans on Japanese streets, even though the cities are spotless?',
@@ -1466,7 +1466,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: "Here, give me your trash—I'll carry it home in my bag."
     },
     {
@@ -1474,8 +1474,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_shinjuku_street_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: 'Thank you! Oh, look at the time—our dinner reservation is coming right up!'
     },
 
@@ -1492,7 +1492,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_shinjuku_street_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'happy' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: "Dinner was so good! Hey, there's a park nearby with a really pretty night view—want to check it out?"
     },
     {
@@ -1500,8 +1500,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_shinjuku_street_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: "Sounds great! Let's go!"
     },
     {
@@ -1515,8 +1515,8 @@ export const GAME_SCRIPT: {
       type: 'quiz',
       bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: 'Wow, it really is gorgeous here! There is so much nature too—I never knew a spot like this existed!',
       quiz: {
         question: 'The mood is romantic and Sora wants to tell his girlfriend she looks beautiful—what does he say in classic Japanese style?',
@@ -1549,8 +1549,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_tokyo_park_view_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: 'Saying the moon is pretty... You sure know how to be romantic!'
     },
     {
@@ -1564,8 +1564,8 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_station_gate_night',
       speaker: 'Girlfriend',
-      character: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
-      secondaryCharacter: { id: 'sora', assetKey: 'sora_happy' },
+      character: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
+      secondaryCharacter: { id: 'sora', assetKey: 'brother_cool.png' },
       text: "Well, this is my train line, so I'll head off here today!"
     },
     {
@@ -1574,7 +1574,7 @@ export const GAME_SCRIPT: {
       bg: 'bg_station_gate_night',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'normal' },
-      secondaryCharacter: { id: 'girlfriend', assetKey: 'char_girlfriend_happy' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'Alright, see you soon!',
       quiz: {
         question: "Why don't Japanese couples usually hug or kiss goodbye at a crowded train station?",
