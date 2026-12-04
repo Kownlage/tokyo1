@@ -57,3 +57,4 @@
 - 2026-12-03 — Verified and updated `GAME_SCRIPT.day1` asset paths in `src/gameScript.js` to match existing `/assets/` filenames (`bg_shinjuku.png` instead of missing train rush jpg).
 - 2026-12-03 — Verified and updated `GAME_SCRIPT.day2` asset paths in `src/gameScript.js` to match existing `/assets/` filenames.
 - 2026-12-03 — Verified and updated `GAME_SCRIPT.day3` asset paths in `src/gameScript.js` to match existing `/assets/` filenames.
+- 2026-12-03 — Integrated `GAME_SCRIPT.day3` (`d3_16` to `d3_end`) and `GAME_SCRIPT.finale` into `src/gameScript.js` with valid asset paths and syntax check passed.

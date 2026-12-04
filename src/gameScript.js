@@ -715,8 +715,14 @@ const GAME_SCRIPT = {
             mediaKey: '/assets/bg_park_night.png',
             title: 'Japanese Convenience Stores — Konbini',
             bullets: [
-              { heading: 'Open 24/7 Everywhere', body: 'Chains like 7-Eleven and FamilyMart offer hot snacks and ATMs around the clock.' },
-              { heading: 'Hot Fried Chicken', body: 'Inexpensive and surprisingly delicious.' }
+              {
+                heading: 'Open 24/7 Everywhere',
+                body: 'Chains like 7-Eleven, FamilyMart, and Lawson sit on nearly every block, offering hot fried snacks, fresh rice balls, ATMs, and bill payments around the clock.'
+              },
+              {
+                heading: 'Restaurant-Quality Hot Food',
+                body: 'Freshly fried convenience store chicken costs only around $1.50 and rivals fast-food restaurants in taste and crispiness.'
+              }
             ]
           }
         ]
@@ -766,9 +772,29 @@ const GAME_SCRIPT = {
       quiz: {
         question: 'Why is it so hard to find public trash cans on Japanese streets, even though the cities are spotless?',
         options: [
-          { text: 'Carry trash home', correct: true, explanation: 'Trash cans were removed for security and maintenance, so people carry trash home.' },
-          { text: 'Robots collect it', correct: false, explanation: 'No robots yet.' },
-          { text: 'Littering is legal', correct: false, explanation: 'Littering is strictly illegal.' }
+          { text: 'Carry trash home', correct: true, explanation: 'Trash cans were widely removed from stations and public spaces to prevent suspicious or dangerous items from being hidden inside.' },
+          { text: 'Robots collect it', correct: false, explanation: 'No robots yet—people actually carry their own trash all the way home!' },
+          { text: 'Littering is legal', correct: false, explanation: 'No way! The streets stay spotless because everyone takes their trash home!' }
+        ],
+        revealSlides: [
+          {
+            mediaKey: '/assets/bg_shinjuku.png',
+            title: 'Correct! Why Japan Has Almost No Street Trash Cans',
+            bullets: [
+              {
+                heading: 'Security & Anti-Terrorism',
+                body: 'Trash cans were widely removed from stations and public spaces to prevent suspicious or dangerous items from being hidden inside.'
+              },
+              {
+                heading: 'High Maintenance Costs',
+                body: 'Emptying bins, paying sanitation staff, and cleaning around overflowing cans creates heavy labor and disposal costs—even convenience stores have reduced outdoor bins.'
+              },
+              {
+                heading: 'Household Dumping & Sorting Issues',
+                body: 'Public bins often attract illegal household trash, sorting violations, crows, and odor problems, so people carry trash home in a small bag.'
+              }
+            ]
+          }
         ]
       }
     },
@@ -832,8 +858,24 @@ const GAME_SCRIPT = {
         question: 'The mood is romantic and Sora wants to tell his girlfriend she looks beautiful—what does he say in classic Japanese style?',
         options: [
           { text: 'The moon is pretty', correct: true, explanation: 'Saying "The moon is beautiful" (Tsuki ga kirei desu ne) is a famous poetic indirect way to express affection in Japanese.' },
-          { text: 'You are gorgeous', correct: false, explanation: 'Too direct for a shy Japanese guy.' },
-          { text: 'Say nothing at all', correct: false, explanation: 'Too passive.' }
+          { text: 'You are gorgeous', correct: false, explanation: "Too direct for a shy Japanese guy—there's a much more poetic phrase!" },
+          { text: 'Say nothing at all', correct: false, explanation: "Don't chicken out completely! There's a famous indirect way to say it!" }
+        ],
+        revealSlides: [
+          {
+            mediaKey: '/assets/bg_park_night.png',
+            title: 'Correct! Indirect Romance — Tsuki ga Kirei Desu Ne',
+            bullets: [
+              {
+                heading: 'High-Context Communication',
+                body: 'Japanese is a deeply high-context language where people rely on shared atmosphere and subtle hints rather than spelling every feeling out directly.'
+              },
+              {
+                heading: 'Modesty as a Virtue',
+                body: 'Because humility and restraint are prized, expressing romantic affection indirectly—famously phrased as saying the moon is beautiful—is considered poetic and sincere.'
+              }
+            ]
+          }
         ]
       }
     },
@@ -859,31 +901,90 @@ const GAME_SCRIPT = {
       speaker: 'Girlfriend',
       character: { id: 'girlfriend', assetKey: '/assets/char_girlfriend_happy.jpg' },
       secondaryCharacter: { id: 'sora', assetKey: '/assets/brother_cool.png' },
-      text: 'Thanks for walking me to the station! See you tomorrow!'
+      text: "Well, this is my train line, so I'll head off here today!"
     },
     {
       id: 'd3_33',
+      type: 'quiz',
+      bg: '/assets/bg_shinjuku.png',
+      speaker: 'Sora',
+      character: { id: 'sora', emotion: 'normal' },
+      secondaryCharacter: { id: 'girlfriend', assetKey: '/assets/char_girlfriend_happy.jpg' },
+      text: 'Alright, see you soon!',
+      quiz: {
+        question: "Why don't Japanese couples usually hug or kiss goodbye at a crowded train station?",
+        options: [
+          { text: 'Avoid public PDA', correct: true, explanation: 'Public displays of affection like kissing or hugging at stations are generally discouraged.' },
+          { text: 'Illegal on trains', correct: false, explanation: "It's not against the law—it's all about social manners and avoiding stares!" },
+          { text: 'Blocked by gates', correct: false, explanation: "Ticket gates aren't in the way—it's cultural modesty in public spaces!" }
+        ],
+        revealSlides: [
+          {
+            mediaKey: '/assets/bg_shinjuku.png',
+            title: 'Correct! Public Restraint & Reading the Room',
+            bullets: [
+              {
+                heading: 'Low Public Affection',
+                body: 'Public displays of affection like kissing or hugging at stations are generally discouraged, and many people feel shy saying I love you out loud in public.'
+              },
+              {
+                heading: 'Reading the Air — Kuuki wo Yomu',
+                body: "Japanese culture assumes partners can sense each other's feelings without exaggerated gestures or overt words."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'd3_34',
       type: 'dialogue',
       bg: '/assets/bg_shinjuku.png',
       speaker: 'Sora',
       character: { id: 'sora', assetKey: '/assets/brother_cool.png' },
-      text: 'Goodnight! Have a safe ride home.'
+      text: 'See you next time!'
+    },
+    {
+      id: 'd3_35',
+      type: 'dialogue',
+      bg: '/assets/bg_shinjuku.png',
+      speaker: 'Sora',
+      isMonologue: true,
+      character: { id: 'sora', assetKey: '/assets/brother_cool.png' },
+      text: "Today was so much fun—I'm already looking forward to our next date."
+    },
+    {
+      id: 'd3_36',
+      type: 'dialogue',
+      bg: '/assets/bg_shinjuku.png',
+      speaker: 'Sora',
+      character: { id: 'sora', assetKey: '/assets/brother_cool.png' },
+      text: 'Now then, time for me to head home too.'
     },
     {
       id: 'd3_end',
       type: 'day_end',
       bg: '/assets/bg_black.png',
-      title: 'DAY 3 END'
+      title: 'END'
     }
   ],
+
   finale: [
     {
-      id: 'fin_01',
-      type: 'dialogue',
-      bg: '/assets/bg_park_night.png',
-      speaker: 'Narrator',
-      title: 'Finale: Q&A',
-      text: 'Thank You for Experiencing 3 Days in Tokyo! Questions?'
+      id: 'f_01',
+      type: 'summary',
+      bg: '/assets/prologue_globe_tokyo.jpg',
+      title: 'Life in Tokyo — A Place of Contrasts',
+      dataLabels: [
+        'A Little Weird at First: Especially in Tokyo, life can look pretty strange compared to the US—huge crowds, tons of rules, and unique daily habits everywhere you look.',
+        'Amazing Tech, Food & Order: At the same time, behind all those rules is an awesome country powered by high-tech innovation, incredible food, and a super smooth, organized system.'
+      ]
+    },
+    {
+      id: 'f_02',
+      type: 'thank_you',
+      bg: '/assets/prologue_globe_tokyo.jpg',
+      title: 'THANK YOU FOR PLAYING!'
     }
   ]
 };
