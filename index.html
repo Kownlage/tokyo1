@@ -87,6 +87,9 @@
     @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-18px,12px)} 40%{transform:translate(14px,-22px)} 60%{transform:translate(-26px,-8px)} 80%{transform:translate(20px,24px)} 100%{transform:translate(0,0)} }
 
     /* ===== Telop / chapter cards: off-centre, editorial ===== */
+    #title-screen { position: absolute; inset: 0; z-index: 100; background: #000; cursor: pointer; }
+    #title-screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #title-screen.hidden { display: none; }
     #telop-layer { position: absolute; inset: 0; z-index: 20; background: var(--paper); display: flex; align-items: center; padding: 0 0 0 13%; }
     #telop-layer .telop-bar { width: 10px; height: 34vh; background: var(--red); margin-right: 3.2vw; transform-origin: 50% 0; }
     #telop-kicker { font-family: var(--f-ui); font-weight: 700; font-size: .95rem; letter-spacing: .32em; color: var(--red); margin-bottom: 1.4rem; text-transform: uppercase; }
@@ -229,6 +232,8 @@
 <body>
 
   <div id="game-container" data-chapter="prologue">
+    <!-- Title screen: first screen, before the prologue zoom. Click / Space / Arrow → prologue. -->
+    <div id="title-screen"><img id="title-screen-img" alt="3 Days in Tokyo — title" onerror="handleImageError(this, 'Title screen (black background, title text)')"></div>
 
     <header>
       <div class="brand">
@@ -402,6 +407,7 @@
         zoom2Japan: "/assets/prologue_zoom_2_japan.jpg",
         zoom3Tokyo: "/assets/prologue_zoom_3_tokyo.jpg",
         zoom4Apartment: "/assets/prologue_zoom_4_apartment.png",
+        titleCard: "/assets/title_card.png",
       },
       day1: {
         popupRandoseru: "/assets/popup_randoseru_real.jpg",
@@ -520,19 +526,35 @@
 
     const hasGsap = () => typeof window.gsap !== 'undefined';
 
+    let isTitleScreenActive = true;
+    function dismissTitleScreen() {
+      isTitleScreenActive = false;
+      document.getElementById('title-screen').classList.add('hidden');
+      if (masterPlaylist.length > 0) loadStep(currentStepIndex); // prologue starts only now, so its zoom plays visibly
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      const titleScreen = document.getElementById('title-screen');
+      document.getElementById('title-screen-img').src = resolveMediaKey('prologue.titleCard');
+      titleScreen.addEventListener('click', (e) => { e.stopPropagation(); dismissTitleScreen(); });
+
       buildChapterJump();
       buildFamilyLineup();
       initSound();
 
-      if (masterPlaylist.length > 0) {
-        loadStep(currentStepIndex);
-      } else {
+      if (masterPlaylist.length === 0) {
         document.getElementById('dialogue-text').innerText = "Error: GAME_SCRIPT not found.";
       }
 
       // Keyboard navigation
       window.addEventListener('keydown', (e) => {
+        if (isTitleScreenActive) {
+          if (['Space', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Enter'].includes(e.code)) {
+            e.preventDefault();
+            dismissTitleScreen();
+          }
+          return;
+        }
         if (e.code === 'Space' || e.code === 'ArrowRight') {
           e.preventDefault();
           if (isExplanationActive) {
@@ -663,6 +685,8 @@
       if (/\.(png|jpe?g|mp4|webp)$/i.test(key)) return '/assets/' + key.split('/').pop(); // bare filename
 
       const mediaMap = {
+        'prologue.titleCard': ASSETS.prologue.titleCard,
+        'title_card': ASSETS.prologue.titleCard,
         'day2.revealTrainFrequency': ASSETS.day2.trainFact1Frequency,
         'day2.revealTrainQueue': ASSETS.day2.trainFact2Lineup,
         'day2.revealOshiya': ASSETS.day2.trainFact3PackedQuiet,

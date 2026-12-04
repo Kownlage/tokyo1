@@ -78,6 +78,7 @@ export const ASSETS = {
     zoom2Japan: "/assets/prologue_zoom_2_japan.jpg",
     zoom3Tokyo: "/assets/prologue_zoom_3_tokyo.jpg",
     zoom4Apartment: "/assets/prologue_zoom_4_apartment.png",
+    titleCard: "/assets/title_card.png",
   },
 
   // 4. Day 1: Elementary School Sister Photos
