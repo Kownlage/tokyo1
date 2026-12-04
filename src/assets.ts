@@ -84,12 +84,14 @@ export const ASSETS = {
     revealUwabaki: "/assets/reveal_uwabaki_real.jpg",
     descNafuda: "/assets/desc_nafuda_real.jpg",
     popupAssemblyTaiikuzuwari: "/assets/popup_assembly_taiikuzuwari.jpg",
+    popupAssemblyScene: "/assets/popup_assembly_scene.jpg",
     scheduleElementary: "/assets/schedule_elementary_real.jpg",
     descChalkboard: "/assets/desc_chalkboard_fudebako.jpg",
     popupFudebako: "/assets/popup_fudebako_real.jpg",
     revealKyushoku: "/assets/reveal_kyushoku_real.jpg",
     descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
     revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
+    popupKanjiKeyword: "/assets/popup_kanji_keyword.jpg",
     popupJukuExam: "/assets/popup_juku_exam_real.jpg",
     revealKidTrain: "/assets/bg_train_interior.png",
     popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
@@ -119,7 +121,8 @@ export const ASSETS = {
     popupShudenGate: "/assets/popup_last_train_real.jpg",
     popupMissedLastTrain: "/assets/desc_street_drinking_chaos.jpg",
     descKaraokeKaikatsu: "/assets/desc_karaoke_kaikatsu.jpg",
-    popupNikenme: "/assets/desc_karaoke_kaikatsu.jpg",
+    popupNikenme: "/assets/popup_second_bar_real.jpg",
+    popupSecondBar: "/assets/popup_second_bar_real.jpg",
     descStreetDrinkingChaos: "/assets/desc_street_drinking_chaos.jpg",
   },
 
@@ -143,7 +146,7 @@ export const ASSETS = {
     revealMoonIsPretty: "/assets/reveal_beautiful_moon.jpg",
     revealStationWaveGoodbye: "/assets/reveal_station_wave_goodbye.jpg",
     revealNoPublicPda: "/assets/reveal_station_wave_goodbye.jpg",
-    popupShinjukuMaze: "/assets/prologue_tokyo_aerial.jpg",
+    popupShinjukuMaze: "/assets/shinjuku_crowd_fallback.jpg",
   },
 
   // 7. Finale Summary

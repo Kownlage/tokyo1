@@ -72,6 +72,7 @@ const GAME_SCRIPT = {
       id: 'p_09',
       type: 'narration',
       bg: 'bg_sato_floorplan',
+      sceneImage: 'prologue.madoriBase',
       text: "Inside this compact Japanese floor plan, three very different daily journeys are about to begin. Let's step into their shoes—one day at a time."
     }
   ],
@@ -85,6 +86,34 @@ const GAME_SCRIPT = {
       character: { id: 'yui', emotion: 'sleepy' },
       secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
       text: "Ugh... I'm so sleepy, but I have to go to school. Good morning, Mom."
+    },
+    {
+      id: 'd1_01b',
+      type: 'dialogue',
+      bg: 'bg_home_room',
+      speaker: 'Yui',
+      character: { id: 'yui', emotion: 'sleepy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
+      text: 'Climbing down from the top of my [bunk bed] every morning is so hard!',
+      keywordPopup: {
+        keyword: 'bunk bed',
+        slides: [
+          {
+            mediaKey: 'prologue.bunkBedReal',
+            title: "Small Kids' Room & Bunk Beds — Nidan Bed",
+            bullets: [
+              {
+                heading: 'Shared Bedrooms',
+                body: 'Because Tokyo has very limited land and high rent, siblings often share a bedroom instead of getting private rooms.'
+              },
+              {
+                heading: 'Bunk Beds Are Everywhere',
+                body: "Bunk beds are super common—in fact, I (the presenter) didn't even have my own private room until I was in high school!"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       id: 'd1_02',
@@ -237,8 +266,8 @@ const GAME_SCRIPT = {
       character: { id: 'yui', emotion: 'happy' },
       text: 'Made it to school! Okay, first thing inside the entrance...',
       quiz: {
-        question: 'What is the very first thing students do at the school entrance?',
-        options: ['Change shoes', 'Keep sneakers on', 'Walk in socks'],
+        question: 'Do students enter the school building in their outdoor shoes?',
+        options: ['No, they change shoes', 'Yes, they keep sneakers on', 'No, they walk in socks'],
         correctIndex: 0,
         wrongFeedback: {
           1: 'Wearing outdoor sneakers inside a Japanese school building is a big no-no!',
@@ -315,6 +344,7 @@ const GAME_SCRIPT = {
         slides: [
           {
             mediaKey: 'day1.popupAssemblyTaiikuzuwari',
+            mediaKeys: ['day1.popupAssemblyTaiikuzuwari', 'day1.popupAssemblyScene'],
             title: 'School Assembly — Zenkoshukai',
             bullets: [
               {
@@ -360,7 +390,19 @@ const GAME_SCRIPT = {
     {
       id: 'd1_15',
       type: 'dialogue',
-      bg: 'day1.scheduleElementary',
+      bg: 'bg_school_classroom',
+      timetable: {
+        title: "Today's Timetable",
+        note: 'Every period is 45 minutes',
+        rows: [
+          ['1st period', 'Moral Education'],
+          ['2nd–4th period', 'Morning classes'],
+          ['Lunch', 'Kyushoku'],
+          ['Cleaning', 'Soji'],
+          ['5th period', 'Japanese — Kanji quiz'],
+          ['After school', 'Juku']
+        ]
+      },
       speaker: 'Yui',
       text: "Each period is 45 minutes long! Looks like we have Moral Education first today. I can't wait!"
     },
@@ -450,7 +492,7 @@ const GAME_SCRIPT = {
         keyword: 'Kanji',
         slides: [
           {
-            mediaKey: 'day1.revealKanjiDrill',
+            mediaKey: 'day1.popupKanjiKeyword',
             title: 'Japanese Writing System — Kanji',
             bullets: [
               {
@@ -601,19 +643,37 @@ const GAME_SCRIPT = {
       id: 'd2_01',
       type: 'dialogue',
       bg: 'bg_sato_entrance_morning',
-      speaker: 'Kenji',
-      character: { id: 'kenji', emotion: 'normal' },
-      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
-      text: 'Alright, time to head to the office. Have a good day!'
+      speaker: 'Mother',
+      character: { id: 'kaori', assetKey: 'mother_happy.png' },
+      secondaryCharacter: { id: 'kenji', emotion: 'sleepy' },
+      text: "Honey, wake up! You overslept—you're going to be late for work!"
     },
     {
       id: 'd2_02',
       type: 'dialogue',
       bg: 'bg_sato_entrance_morning',
+      speaker: 'Kenji',
+      character: { id: 'kenji', emotion: 'sleepy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
+      text: "What?! I didn't hear my alarm at all! Oh no, oh no, I'm going to be late!"
+    },
+    {
+      id: 'd2_02b',
+      type: 'dialogue',
+      bg: 'bg_sato_entrance_morning',
       speaker: 'Mother',
       character: { id: 'kaori', assetKey: 'mother_happy.png' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'dad_suit.png' },
-      text: "Have a safe trip! Don't forget your commuter pass!"
+      secondaryCharacter: { id: 'kenji', emotion: 'sleepy' },
+      text: "Hurry! Don't forget your commuter pass!"
+    },
+    {
+      id: 'd2_02c',
+      type: 'dialogue',
+      bg: 'bg_sato_entrance_morning',
+      speaker: 'Kenji',
+      character: { id: 'kenji', emotion: 'sleepy' },
+      secondaryCharacter: { id: 'kaori', assetKey: 'mother_happy.png' },
+      text: "No time for breakfast—I have to rush to the station!"
     },
     {
       id: 'd2_03',
@@ -930,14 +990,14 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_izakaya_night',
       speaker: 'Boss',
-      character: { id: 'boss', assetKey: 'boss_normal.png' },
-      secondaryCharacter: { id: 'kenji', assetKey: 'dad_panic.png' },
+      character: { id: 'boss', assetKey: 'boss_drunk.png' },
+      secondaryCharacter: { id: 'kenji', assetKey: 'dad_hangover.png' },
       text: "Kenji! Let's head to [Nikenme]!",
       keywordPopup: {
         keyword: 'Nikenme',
         slides: [
           {
-            mediaKey: 'day2.popupNikenme',
+            mediaKey: 'day2.popupSecondBar',
             title: 'Bar Hopping Culture — Nikenme',
             bullets: [
               {
@@ -954,7 +1014,8 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_izakaya_night',
       speaker: 'Kenji',
-      character: { id: 'kenji', emotion: 'panic' },
+      character: { id: 'kenji', assetKey: 'dad_hangover.png' },
+      secondaryCharacter: { id: 'boss', assetKey: 'boss_drunk.png' },
       text: 'A second bar?! ... ... ... Yes, sir!'
     },
     {
@@ -1030,7 +1091,7 @@ const GAME_SCRIPT = {
       type: 'dialogue',
       bg: 'bg_sato_entrance_morning',
       speaker: 'Sora',
-      character: { id: 'sora', emotion: 'tired' },
+      character: { id: 'sora', emotion: 'sleepy' },
       text: 'Ugh... I have an 8:50 AM lecture today. Time to catch the train to [campus].'
     },
     {
@@ -1038,7 +1099,7 @@ const GAME_SCRIPT = {
       type: 'quiz',
       bg: 'bg_sato_entrance_morning',
       speaker: 'Sora',
-      character: { id: 'sora', emotion: 'normal' },
+      character: { id: 'sora', emotion: 'cool' },
       text: "I'm heading out!",
       quiz: {
         question: 'How many minutes does a university student in Tokyo spend on the one-way commute?',
@@ -1132,7 +1193,7 @@ const GAME_SCRIPT = {
     {
       id: 'd3_08',
       type: 'dialogue',
-      bg: 'bg_shinjuku_station',
+      bg: 'bg_shinjuku',
       speaker: 'Sora',
       character: { id: 'sora', emotion: 'panic' },
       text: 'Man, [Shinjuku] is way too huge and complicated—I totally got lost!',
@@ -1331,7 +1392,7 @@ const GAME_SCRIPT = {
       secondaryCharacter: { id: 'girlfriend', assetKey: 'girlfriend_happy.png' },
       text: 'This is fun! Oh, by the way—these empty wrappers are getting annoying to carry around.',
       quiz: {
-        question: 'Why is it so hard to find public trash cans on Japanese streets, even though the cities are spotless?',
+        question: 'What should you do with trash from food you ate while walking?',
         options: ['Carry trash home', 'Robots collect it', 'Littering is legal'],
         correctIndex: 0,
         wrongFeedback: {

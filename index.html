@@ -211,6 +211,19 @@
     #explanation-slide-counter b { color: var(--red); font-size: 1.6rem; }
     #exp-next { background: var(--ink); color: var(--paper); border: 0; font-weight: 700; font-size: 1.15rem; padding: 13px 36px 13px 32px; cursor: pointer; border-radius: 2px; }
     #exp-next:hover { background: var(--red); }
+    /* Scene panel: a fixed image (floor plan) or drawn timetable, fitted fully ABOVE the dialogue box */
+    #scene-panel { position: absolute; inset: 0; z-index: 15; background: var(--paper-2); pointer-events: none; }
+    #scene-panel .sp-area { position: absolute; left: 4%; right: 4%; top: 3%; display: flex; align-items: center; justify-content: center; }
+    #scene-panel img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; box-shadow: 0 10px 26px -12px rgba(20,12,4,.55); }
+    .timetable { background: #fff; border: 2px solid var(--ink); padding: 18px 34px 14px; min-width: 52%; box-shadow: 8px 8px 0 0 var(--red); max-height: 100%; overflow: hidden; }
+    .timetable h3 { font-family: var(--f-head); font-size: 1.9rem; margin: 0; }
+    .timetable .tt-note { color: var(--red); font-weight: 900; letter-spacing: .08em; margin: 2px 0 8px; font-size: 1rem; }
+    .timetable table { width: 100%; border-collapse: collapse; font-size: 1.22rem; }
+    .timetable td { border-top: 1px solid var(--rule); padding: 6px 10px; }
+    .timetable td:first-child { font-weight: 900; white-space: nowrap; width: 38%; }
+    /* two photos side by side in one slide */
+    .photo-frame.two { gap: 12px; }
+    .photo-frame.two img { width: calc(50% - 6px); }
   </style>
 </head>
 <body>
@@ -269,6 +282,8 @@
       <!-- God's Annotations (dataLabels) as taped sticky notes -->
       <div id="annotation-layer" class="hidden"></div>
 
+      <div id="scene-panel" class="hidden"><div class="sp-area" id="scene-panel-area"></div></div>
+
       <div id="dialogue-box">
         <div class="name-tab"><span id="speaker-name">NARRATOR</span></div>
         <p id="dialogue-text"></p>
@@ -300,6 +315,7 @@
           <div id="explanation-media">
             <div class="photo-frame" id="photo-frame">
               <img id="explanation-img" alt="Photo" onerror="handleMediaError(this)">
+              <img id="explanation-img-2" alt="Photo" class="hidden" onerror="handleMediaError(this)">
               <video id="explanation-vid" autoplay loop muted playsinline class="hidden" onerror="handleVideoError(this)"></video>
             </div>
           </div>
@@ -390,12 +406,14 @@
         revealUwabaki: "/assets/reveal_uwabaki_real.jpg",
         descNafuda: "/assets/desc_nafuda_real.jpg",
         popupAssemblyTaiikuzuwari: "/assets/popup_assembly_taiikuzuwari.jpg",
+        popupAssemblyScene: "/assets/popup_assembly_scene.jpg",
         scheduleElementary: "/assets/schedule_elementary_real.jpg",
         descChalkboard: "/assets/desc_chalkboard_fudebako.jpg",
         popupFudebako: "/assets/popup_fudebako_real.jpg",
         revealKyushoku: "/assets/reveal_kyushoku_real.jpg",
         descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
         revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
+        popupKanjiKeyword: "/assets/popup_kanji_keyword.jpg",
         popupJukuExam: "/assets/popup_juku_exam_real.jpg",
         revealKidTrain: "/assets/bg_train_interior.png",
         popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
@@ -423,7 +441,8 @@
         popupShudenGate: "/assets/popup_last_train_real.jpg",
         popupMissedLastTrain: "/assets/desc_street_drinking_chaos.jpg",
         descKaraokeKaikatsu: "/assets/desc_karaoke_kaikatsu.jpg",
-        popupNikenme: "/assets/desc_karaoke_kaikatsu.jpg",
+        popupNikenme: "/assets/popup_second_bar_real.jpg",
+        popupSecondBar: "/assets/popup_second_bar_real.jpg",
         descStreetDrinkingChaos: "/assets/desc_street_drinking_chaos.jpg",
       },
       day3: {
@@ -445,7 +464,7 @@
         revealMoonIsPretty: "/assets/reveal_beautiful_moon.jpg",
         revealStationWaveGoodbye: "/assets/reveal_station_wave_goodbye.jpg",
         revealNoPublicPda: "/assets/reveal_station_wave_goodbye.jpg",
-        popupShinjukuMaze: "/assets/prologue_tokyo_aerial.jpg",
+        popupShinjukuMaze: "/assets/shinjuku_crowd_fallback.jpg",
       },
       finale: {
         summaryTokyo: "/assets/prologue_tokyo_aerial.jpg",
@@ -653,6 +672,9 @@
         'day1.revealKyushoku': ASSETS.day1.revealKyushoku,
         'day1.descSojiCleaning': ASSETS.day1.descSojiCleaning,
         'day1.revealKanjiDrill': ASSETS.day1.revealKanjiDrill,
+        'day1.popupKanjiKeyword': ASSETS.day1.popupKanjiKeyword,
+        'day1.popupAssemblyScene': ASSETS.day1.popupAssemblyScene,
+        'prologue.bunkBedReal': ASSETS.prologue.bunkBedReal,
         'day1.popupJuku9pm': ASSETS.day1.popupJuku9pm,
         'day1.popupJukuExam': ASSETS.day1.popupJukuExam,
         'day2.failTokyoTraffic': ASSETS.day2.failTokyoTraffic,
@@ -661,7 +683,8 @@
         'day2.popupZangyo': ASSETS.day2.descZangyoOvertime,
         'day2.popupIzakayaNomihodai': ASSETS.day2.descOtoshiNomihodai,
         'day2.popupIzakayaEtiquette': ASSETS.day2.revealKamizaShimoza,
-        'day2.popupNikenme': ASSETS.day2.descKaraokeKaikatsu,
+        'day2.popupNikenme': ASSETS.day2.popupSecondBar,
+        'day2.popupSecondBar': ASSETS.day2.popupSecondBar,
         'day2.popupShudenGate': ASSETS.day2.popupLastTrain,
         'day2.popupMissedLastTrain': ASSETS.day2.descStreetDrinkingChaos,
         'day3.descUniNoDorms': ASSETS.day3.descUniNoDorms,
@@ -882,13 +905,37 @@
       if (hasText) {
         const html = escapeHtml(step.text).replace(/\[(.*?)\]/g, (match, kw) =>
           `<button class="kw" onclick="triggerKeywordPopup('${kw.replace(/'/g, "\\'")}')">${kw}</button>`);
+        dialogueText.innerHTML = html;
+        renderScenePanel(step);
         startTypewriter(dialogueText, html);
       } else {
         dialogueText.innerHTML = '';
+        renderScenePanel(step);
       }
 
       hideQuiz();
       animateStepIn(step, bgChanged);
+    }
+
+    // Fixed image (step.sceneImage = ASSETS key) or timetable (step.timetable), scaled to fit
+    // completely between the top of the scene and the top of the dialogue box.
+    function renderScenePanel(step) {
+      const panel = document.getElementById('scene-panel');
+      const area = document.getElementById('scene-panel-area');
+      if (!step.sceneImage && !step.timetable) { panel.classList.add('hidden'); area.innerHTML = ''; return; }
+      panel.classList.remove('hidden');
+      const vp = document.getElementById('viewport');
+      const box = document.getElementById('dialogue-box');
+      const boxTop = box.classList.contains('hidden') ? vp.clientHeight * 0.97 : box.offsetTop - 34; // 34px = name tab
+      area.style.bottom = ((1 - boxTop / vp.clientHeight) * 100) + '%';
+      if (step.sceneImage) {
+        const src = resolveMediaKey(step.sceneImage);
+        area.innerHTML = `<img alt="${escapeHtml(step.sceneImage)}" onerror="handleMediaError(this)" src="${src || fallbackCard(960, 540, step.sceneImage, 'Scene image — key not found in ASSETS')}">`;
+      } else {
+        const t = step.timetable;
+        area.innerHTML = `<div class="timetable"><h3>${escapeHtml(t.title || '')}</h3><div class="tt-note">${escapeHtml(t.note || '')}</div>` +
+          `<table>${(t.rows || []).map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td></tr>`).join('')}</table></div>`;
+      }
     }
 
     function renderCharacters(step) {
@@ -1248,6 +1295,7 @@
           title: s.title,
           bullets: s.bullets || [],
           mediaKey: s.mediaKey || '',
+          mediaKeys: s.mediaKeys || null,
           mediaType: s.mediaType || 'image'
         })), "QUIZ REVEAL");
       } else {
@@ -1289,6 +1337,7 @@
         bullets: s.bullets || [],
         image: resolveMediaKey(s.mediaKey),
         mediaKey: s.mediaKey || '',
+        mediaKeys: s.mediaKeys || null,
         mediaType: s.mediaType || 'image'
       }));
       currentExplanationSlideIndex = 0;
@@ -1353,6 +1402,13 @@
         img.setAttribute('onerror', 'handleMediaError(this)');
         img.src = mediaSrc;
       }
+      // optional second photo, side by side (slide.mediaKeys = [first, second])
+      const img2 = document.getElementById('explanation-img-2');
+      const second = slide.mediaKeys && slide.mediaKeys[1];
+      document.getElementById('photo-frame').classList.toggle('two', !!second);
+      img2.classList.toggle('hidden', !second);
+      if (second) img2.src = resolveMediaKey(second) || fallbackCard(960, 540, second, 'Second slide photo — key not found in ASSETS');
+      else img2.removeAttribute('src');
 
       if (hasGsap()) {
         const ov = document.getElementById('explanation-overlay');
