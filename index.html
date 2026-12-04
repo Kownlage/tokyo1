@@ -354,6 +354,7 @@
         },
         mochi: {
           happy: "/assets/mochi_happy.png",
+          happyJpg: "/assets/mochi_happy.png.jpg", // fallback while mochi_happy.png is missing
         },
         girlfriend: {
           happy: "/assets/girlfriend_happy.png",
@@ -537,7 +538,12 @@
         img.alt = name;
         img.setAttribute('onerror', 'handleCharacterError(this)');
         img.src = ASSETS.characters[g][e];
-        if (g === 'mochi') img.style.maxHeight = '40vh';
+        if (g === 'mochi') {
+          // mochi_happy.png is missing: fall back to mochi_happy.png.jpg (white background, landscape) -> crop + multiply
+          img.dataset.fallbacks = JSON.stringify([ASSETS.characters.mochi.happyJpg]);
+          img.style.maxHeight = '40vh';
+          img.onload = () => { if (/\.jpg$/.test(img.src)) Object.assign(img.style, { height: '40vh', width: '24vh', objectFit: 'cover', mixBlendMode: 'multiply' }); };
+        }
         const cap = document.createElement('figcaption');
         cap.textContent = name;
         cap.style.transform = `rotate(${[-2, 1.5, -1, 2, -2.5][i]}deg)`;
@@ -586,9 +592,9 @@
         'bg_sato_living_night': ASSETS.backgrounds.homeRoom,
         'bg_residential_street_morning': ASSETS.backgrounds.parkNight,
         'bg_school_entrance': ASSETS.backgrounds.schoolClassroom,
-        'bg_juku_classroom_evening': ASSETS.backgrounds.office,
-        'bg_tokyo_train_night': ASSETS.backgrounds.shinjuku,
-        'bg_tokyo_train_rush': ASSETS.day2.trainFact3PackedQuiet,
+        'bg_juku_classroom_evening': ASSETS.backgrounds.jukuNight,
+        'bg_tokyo_train_night': ASSETS.backgrounds.trainInterior,
+        'bg_tokyo_train_rush': ASSETS.backgrounds.trainInterior,
         'bg_tokyo_station_midnight': ASSETS.backgrounds.shinjuku,
         'bg_office_door': ASSETS.backgrounds.office,
         'bg_office_day': ASSETS.backgrounds.office,
@@ -598,7 +604,7 @@
         'bg_university_campus': ASSETS.backgrounds.universityCampus,
         'bg_dirty_street_night': ASSETS.backgrounds.dirtyStreetNight,
         'bg_shinjuku_station': ASSETS.day3.shinjukuCrowdFallback,
-        'bg_konbini_night': ASSETS.day3.popupKonbiniServices,
+        'bg_konbini_night': ASSETS.backgrounds.shinjuku,
         'bg_shinjuku_meetup': ASSETS.backgrounds.shinjuku,
         'bg_shinjuku_woman_trip': ASSETS.backgrounds.shinjuku,
         'bg_shinjuku_street_night': ASSETS.backgrounds.shinjuku,

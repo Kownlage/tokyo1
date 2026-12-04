@@ -49,6 +49,7 @@ export const ASSETS = {
     },
     mochi: {
       happy: "/assets/mochi_happy.png",
+      happyJpg: "/assets/mochi_happy.png.jpg", // fallback while mochi_happy.png is missing
     },
     girlfriend: {
       happy: "/assets/girlfriend_happy.png",
