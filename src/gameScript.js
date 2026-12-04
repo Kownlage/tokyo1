@@ -278,7 +278,7 @@ const GAME_SCRIPT = {
     {
       id: 'd2_04',
       type: 'quiz',
-      bg: '/assets/bg_tokyo_train_rush.jpg',
+      bg: '/assets/bg_shinjuku.png',
       speaker: 'Kenji',
       character: { id: 'kenji', assetKey: '/assets/dad_panic.png' },
       text: "Oof, packed like sardines again... Welcome to Tokyo's morning rush hour.",
@@ -493,7 +493,7 @@ const GAME_SCRIPT = {
     {
       id: 'd2_24',
       type: 'dialogue',
-      bg: '/assets/bg_tokyo_train_rush.jpg',
+      bg: '/assets/bg_shinjuku.png',
       speaker: 'Kenji',
       character: { id: 'kenji', assetKey: '/assets/dad_hangover.png' },
       text: 'Oh no... I missed the [Shuden]!!',
@@ -501,7 +501,7 @@ const GAME_SCRIPT = {
         keyword: 'Shuden',
         slides: [
           {
-            mediaKey: '/assets/bg_tokyo_train_rush.jpg',
+            mediaKey: '/assets/bg_shinjuku.png',
             title: 'The Last Train — Shuden',
             bullets: [
               { heading: 'No 24-Hour Trains', body: 'Most Japanese trains stop running around 1:00 AM until 5:00 AM.' },

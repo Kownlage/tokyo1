@@ -55,3 +55,4 @@
 - 2026-12-01 — Adjustment done. Updated `index.html` UI rendering to correctly display `ASSETS.characters` cut-outs above backgrounds, step-by-step dialogue line progression, and `<MediaFrame />` real-world photo explanations (`ASSETS.prologue`, `day1`, `day2`, `day3`) with fallback cards.
 - 2026-12-03 — Latest GAME_SCRIPT integration and 4 key adjustments done. Added 7 new character assets with graceful fallback, centered telop scenes, clickable blue keywords with multi-slide bullet popups, and secondaryCharacter / Prologue p_08 5-member family lineup rendering.
 - 2026-12-03 — Verified and updated `GAME_SCRIPT.day1` asset paths in `src/gameScript.js` to match existing `/assets/` filenames (`bg_shinjuku.png` instead of missing train rush jpg).
+- 2026-12-03 — Verified and updated `GAME_SCRIPT.day2` asset paths in `src/gameScript.js` to match existing `/assets/` filenames.
