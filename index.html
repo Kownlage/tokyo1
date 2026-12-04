@@ -70,25 +70,20 @@
         <div class="flex flex-col items-center"><img src="/assets/mochi_happy.png" class="max-h-[45%] object-contain" onerror="handleCharacterError(this)"><span class="text-xs bg-slate-900/80 px-2 py-0.5 text-slate-200 mt-1 font-semibold">Mochi</span></div>
       </div>
 
-      <!-- Explanation / Keyword Slide Overlay (Full-screen, hidden by default) -->
-      <div id="explanation-overlay" class="absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-8 hidden" onclick="advanceExplanationSlide()">
-        <div class="bg-slate-900 border border-slate-700 rounded-none p-8 max-w-4xl w-full shadow-2xl flex flex-col items-center relative" onclick="event.stopPropagation()">
-          <div class="absolute top-4 left-4 bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold px-3 py-1 rounded-none uppercase tracking-widest" id="explanation-badge">CULTURAL INSIGHT</div>
-          <div class="absolute top-4 right-4 text-xs font-mono text-slate-400" id="explanation-slide-counter">Slide 1 / 1</div>
-          
-          <h2 id="explanation-title" class="text-2xl font-bold text-white mb-4 mt-6 text-center"></h2>
-          
-          <div class="w-full aspect-video bg-slate-800 rounded-none overflow-hidden mb-6 flex items-center justify-center border border-slate-700 relative max-h-[40vh]">
-            <img id="explanation-img" src="" alt="Photo" class="w-full h-full object-cover" onerror="handleMediaError(this)">
-            <video id="explanation-vid" src="" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onerror="handleVideoError(this)"></video>
+      <!-- Explanation / Keyword Slide Overlay (revealSlides / keywordPopup). Full-screen, no header bar:
+           title at the very top, photo as large as possible (object-fit: contain, never cropped), large text. -->
+      <div id="explanation-overlay" class="absolute inset-0 z-50 bg-slate-950 flex flex-col px-8 pt-5 pb-4 gap-4 hidden" onclick="advanceExplanationSlide()">
+        <h2 id="explanation-title" class="font-extrabold text-white leading-tight shrink-0" style="font-size: 2.4rem; line-height: 1.25;"></h2>
+        <div class="flex-1 min-h-0 flex gap-6" onclick="event.stopPropagation()">
+          <div id="explanation-media" class="flex-[3] min-w-0 min-h-0 bg-black flex items-center justify-center">
+            <img id="explanation-img" src="" alt="Photo" class="w-full h-full" style="object-fit: contain;" onerror="handleMediaError(this)">
+            <video id="explanation-vid" src="" autoplay loop muted playsinline class="w-full h-full hidden" style="object-fit: contain;" onerror="handleVideoError(this)"></video>
           </div>
-          
-          <div id="explanation-content" class="w-full text-slate-200 text-base leading-relaxed mb-6 space-y-3 overflow-y-auto max-h-[30vh] px-2"></div>
-          
-          <div class="flex items-center justify-between w-full">
-            <span class="text-xs font-medium text-indigo-400 animate-pulse">▶ Click Anywhere / Space to Advance</span>
-            <button onclick="advanceExplanationSlide()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-none transition">Next Slide →</button>
-          </div>
+          <div id="explanation-content" class="flex-[2] min-w-0 overflow-y-auto space-y-4 pr-2 text-slate-100" style="font-size: 1.4rem; line-height: 1.6;"></div>
+        </div>
+        <div class="flex items-center justify-between shrink-0" onclick="event.stopPropagation()">
+          <span id="explanation-slide-counter" class="font-mono text-slate-400" style="font-size: 1.1rem;">1 / 1</span>
+          <button onclick="advanceExplanationSlide()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-none transition" style="font-size: 1.2rem;">Next →</button>
         </div>
       </div>
 
@@ -130,6 +125,10 @@
         izakaya: "/assets/bg_izakaya.png",
         shinjuku: "/assets/bg_shinjuku.png",
         parkNight: "/assets/bg_park_night.png",
+        jukuNight: "/assets/bg_juku_night.png",
+        trainInterior: "/assets/bg_train_interior.png",
+        universityCampus: "/assets/bg_university_campus.png",
+        dirtyStreetNight: "/assets/bg_dirty_street_night.png",
       },
       characters: {
         sister: {
@@ -137,6 +136,7 @@
           happy: "/assets/sister_happy.png",
           panic: "/assets/sister_panic.png",
           randoseru: "/assets/sister_randoseru.png",
+          tired: "/assets/sister_tired.png",
         },
         dad: {
           sleepy: "/assets/dad_sleepy.png",
@@ -144,12 +144,14 @@
           suit: "/assets/dad_suit.png",
           bow: "/assets/dad_bow.png",
           hangover: "/assets/dad_hangover.png",
+          tired: "/assets/dad_tired.png",
         },
         brother: {
           sleepy: "/assets/brother_sleepy.png",
           cool: "/assets/brother_cool.png",
           panic: "/assets/brother_panic.png",
           shy: "/assets/brother_shy.png",
+          tired: "/assets/brother_tired.png",
         },
         mochi: {
           happy: "/assets/mochi_happy.png",
@@ -190,9 +192,9 @@
         descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
         revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
         popupJukuExam: "/assets/popup_juku_exam_real.jpg",
-        revealKidTrain: "/assets/reveal_kid_train_real.jpg",
-        popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
-        descJukuNight: "/assets/popup_juku_9pm_real.jpg",
+        revealKidTrain: "/assets/bg_train_interior.png",
+        popupJuku9pm: "/assets/bg_juku_night.png",
+        descJukuNight: "/assets/bg_juku_night.png",
       },
       day2: {
         popupSalarymanSuit: "/assets/popup_salaryman_suit_real.jpg",
@@ -221,7 +223,7 @@
       },
       day3: {
         descUniNoDorms: "/assets/desc_uni_no_dorms.jpg",
-        revealCommuterCampus: "/assets/desc_uni_no_dorms.jpg",
+        revealCommuterCampus: "/assets/bg_university_campus.png",
         descUniStemSchedule: "/assets/desc_uni_stem_schedule.jpg",
         popupUniversitySchedule: "/assets/desc_uni_stem_schedule.jpg",
         popupUniversityWorkload: "/assets/desc_uni_stem_schedule.jpg",
@@ -338,7 +340,8 @@
         'bg_office_night': ASSETS.backgrounds.office,
         'bg_izakaya_night': ASSETS.backgrounds.izakaya,
         'bg_tokyo_park_night': ASSETS.backgrounds.parkNight,
-        'bg_university_campus': ASSETS.backgrounds.schoolClassroom,
+        'bg_university_campus': ASSETS.backgrounds.universityCampus,
+        'bg_dirty_street_night': ASSETS.backgrounds.dirtyStreetNight,
         'bg_shinjuku_station': ASSETS.backgrounds.shinjuku,
         'bg_konbini_night': ASSETS.backgrounds.shinjuku,
         'bg_shinjuku_meetup': ASSETS.backgrounds.shinjuku,
@@ -379,9 +382,9 @@
         'day1.descSojiCleaning': '/assets/desc_soji_cleaning.jpg',
         'day1.revealKanjiDrill': '/assets/reveal_kanji_drill_real.jpg',
         'day1.popupJukuExam': '/assets/popup_juku_exam_real.jpg',
-        'day1.revealKidTrain': '/assets/reveal_kid_train_real.jpg',
-        'day1.popupJuku9pm': '/assets/popup_juku_9pm_real.jpg',
-        'day1.descJukuNight': '/assets/popup_juku_9pm_real.jpg',
+        'day1.revealKidTrain': ASSETS.day1.revealKidTrain,
+        'day1.popupJuku9pm': ASSETS.day1.popupJuku9pm,
+        'day1.descJukuNight': ASSETS.day1.descJukuNight,
         
         'day2.popupSalarymanSuit': '/assets/popup_salaryman_suit_real.jpg',
         'day2.failTokyoTraffic': '/assets/fail_tokyo_traffic_real.jpg',
@@ -408,7 +411,7 @@
         'day2.popupNikenme': '/assets/desc_karaoke_kaikatsu.jpg',
         
         'day3.descUniNoDorms': '/assets/desc_uni_no_dorms.jpg',
-        'day3.revealCommuterCampus': '/assets/desc_uni_no_dorms.jpg',
+        'day3.revealCommuterCampus': ASSETS.day3.revealCommuterCampus,
         'day3.descUniStemSchedule': '/assets/desc_uni_stem_schedule.jpg',
         'day3.popupUniversitySchedule': '/assets/desc_uni_stem_schedule.jpg',
         'day3.popupUniversityWorkload': '/assets/desc_uni_stem_schedule.jpg',
@@ -459,44 +462,73 @@
       return resolveBg(currentStepData && currentStepData.bg);
     }
 
-    function resolveCharacterSrc(charInfo) {
-      if (!charInfo) return '';
-      let src = '';
+    // Character id -> ASSETS.characters group
+    const CHARACTER_GROUP = {
+      yui: 'sister', sister: 'sister', kenji: 'dad', dad: 'dad', sora: 'brother', brother: 'brother',
+      kaori: 'mother', mother: 'mother', boss: 'boss', teacher: 'teacher', girlfriend: 'girlfriend', mochi: 'mochi'
+    };
+    // Default sprite when the requested emotion has no file. Never the sleepy/pajama sprite:
+    // pajamas are only used when a scene asks for 'sleepy' explicitly (d1_01).
+    const CHARACTER_DEFAULT = { sister: 'happy', dad: 'suit', brother: 'cool', mother: 'happy', boss: 'normal', teacher: 'normal', girlfriend: 'happy', mochi: 'happy' };
+    // Fallback chains: if the first file fails to load, try the next one, then show the fallback card.
+    const EMOTION_CHAIN = {
+      sister: { tired: ['tired', 'panic', 'happy'] },
+      dad: { tired: ['tired', 'panic', 'suit'], hangover: ['hangover', 'panic'] },
+      brother: { tired: ['tired', 'panic', 'cool'] }
+    };
+    // Script asset keys that are not filenames in ASSETS (accepted with or without the char_ prefix)
+    const ASSET_KEY_ALIAS = {
+      mother_happy: 'mother.happy', boss_normal: 'boss.normal', girlfriend_happy: 'girlfriend.happy',
+      yui_happy: 'sister.happy', yui_randoseru: 'sister.randoseru',
+      kenji_normal: 'dad.suit', kenji_happy: 'dad.suit', kenji_panic: 'dad.panic', sora_happy: 'brother.cool'
+    };
+
+    function characterPath(group, emo) {
+      return (ASSETS.characters[group] && ASSETS.characters[group][emo]) || '';
+    }
+
+    // Returns the list of sprite paths to try, in order (first = wanted sprite).
+    function resolveCharacterChain(charInfo) {
+      if (!charInfo) return [];
       const key = charInfo.assetKey || charInfo.sprite || '';
       if (key) {
-        // assetKey is a filename that must exist in ASSETS.characters (e.g. 'boss_normal.png')
         const file = key.split('/').pop();
+        const base = file.replace(/^char_/, '').replace(/\.(png|jpg)$/, '');
+        // 1) exact filename in ASSETS.characters (with or without char_)
         for (const group of Object.values(ASSETS.characters)) {
           for (const path of Object.values(group)) {
-            if (path.split('/').pop() === file) return path;
+            if (path.split('/').pop().replace(/\.(png|jpg)$/, '') === base) return [path];
           }
         }
-        console.warn('assetKey not found in ASSETS.characters:', key);
-        return '/assets/' + file; // not in ASSETS: load fails and the fallback card shows this filename
-      }
-      if (charInfo.id) {
-        const id = charInfo.id.toLowerCase();
-        const emo = charInfo.emotion || 'normal';
-        const mapId = {
-          'yui': 'sister',
-          'sister': 'sister',
-          'kenji': 'dad',
-          'dad': 'dad',
-          'sora': 'brother',
-          'brother': 'brother',
-          'kaori': 'mother',
-          'mother': 'mother',
-          'boss': 'boss',
-          'teacher': 'teacher',
-          'girlfriend': 'girlfriend',
-          'mochi': 'mochi'
-        };
-        const mapped = mapId[id] || id;
-        if (ASSETS.characters[mapped]) {
-          src = ASSETS.characters[mapped][emo] || ASSETS.characters[mapped].happy || ASSETS.characters[mapped].normal || Object.values(ASSETS.characters[mapped])[0];
+        // 2) known script aliases
+        if (ASSET_KEY_ALIAS[base]) {
+          const [g, e] = ASSET_KEY_ALIAS[base].split('.');
+          return [characterPath(g, e)];
         }
+        // 3) <id>_<emotion> form, e.g. 'kenji_tired'
+        const m = base.match(/^([a-z]+)_([a-z]+)$/);
+        if (m && CHARACTER_GROUP[m[1]]) return resolveCharacterChain({ id: m[1], emotion: m[2] });
+        console.warn('assetKey not found in ASSETS.characters:', key);
+        return ['/assets/' + base + '.png']; // load fails -> fallback card shows the expected filename
       }
-      return src || '';
+      if (!charInfo.id) return [];
+      const group = CHARACTER_GROUP[charInfo.id.toLowerCase()] || charInfo.id.toLowerCase();
+      if (!ASSETS.characters[group]) return [];
+      const emo = charInfo.emotion || CHARACTER_DEFAULT[group];
+      const chain = (EMOTION_CHAIN[group] && EMOTION_CHAIN[group][emo]) || [emo];
+      const paths = chain.map(e => characterPath(group, e)).filter(Boolean);
+      if (paths.length === 0) paths.push(characterPath(group, CHARACTER_DEFAULT[group]) || Object.values(ASSETS.characters[group])[0]);
+      return paths;
+    }
+
+    function resolveCharacterSrc(charInfo) {
+      return resolveCharacterChain(charInfo)[0] || '';
+    }
+
+    // Set a sprite <img> with its fallback chain (used by handleCharacterError).
+    function setCharacterImage(img, chain) {
+      img.dataset.fallbacks = JSON.stringify(chain.slice(1));
+      img.src = chain[0];
     }
 
     function isSpeaking(speaker, charInfo) {
@@ -583,9 +615,9 @@
         const subChar = step.secondaryCharacter || step.subCharacter || (step.subCharacters && step.subCharacters[0]);
 
         if (step.character) {
-          let src = resolveCharacterSrc(step.character);
-          if (src) {
-            charImg1.src = src;
+          const chain1 = resolveCharacterChain(step.character);
+          if (chain1.length) {
+            setCharacterImage(charImg1, chain1);
             charImg1.classList.remove('opacity-0');
             charImg1.classList.add('opacity-100');
             charImg1.style.display = 'block';
@@ -599,9 +631,10 @@
         }
 
         if (subChar) {
-          let secSrc = resolveCharacterSrc(subChar);
-          if (secSrc) {
-            charImg2.src = secSrc;
+          const chain2 = resolveCharacterChain(subChar);
+          if (chain2.length) {
+            setCharacterImage(charImg2, chain2);
+            charImg2.style.display = 'block';
             charImg2.classList.remove('opacity-0', 'hidden');
             charImg2.classList.add('opacity-100');
             charContainer2.classList.remove('hidden');
@@ -803,7 +836,6 @@
         mediaType: s.mediaType || 'image'
       }));
       currentExplanationSlideIndex = 0;
-      document.getElementById('explanation-badge').innerText = `KEYWORD: ${badgeTitle.toUpperCase()}`;
       document.getElementById('explanation-overlay').classList.remove('hidden');
       renderExplanationSlide();
     }
@@ -813,15 +845,17 @@
       if (!slide) return;
       
       document.getElementById('explanation-title').innerText = slide.title;
-      document.getElementById('explanation-slide-counter').innerText = `Slide ${currentExplanationSlideIndex + 1} / ${explanationSlides.length}`;
+      document.getElementById('explanation-slide-counter').innerText = `${currentExplanationSlideIndex + 1} / ${explanationSlides.length}`;
       
       const contentContainer = document.getElementById('explanation-content');
+      // Text sizes: body/bullets 1.4rem (heading slightly larger), line-height 1.6 - readable from the back of a classroom
       contentContainer.innerHTML = slide.bullets.map(b => `
-        <div class="bg-slate-800/80 p-3 rounded-none border border-slate-700">
-          <h4 class="font-bold text-indigo-400 mb-1">${b.heading}</h4>
-          <p class="text-slate-300 text-sm">${b.body}</p>
+        <div class="bg-slate-800/80 p-4 rounded-none border-l-4 border-indigo-500">
+          ${b.heading ? `<h4 class="font-bold text-indigo-300" style="font-size: 1.5rem; line-height: 1.6;">${b.heading}</h4>` : ''}
+          <p class="text-slate-100" style="font-size: 1.4rem; line-height: 1.6;">${b.body || ''}</p>
         </div>
       `).join('');
+      contentContainer.classList.toggle('hidden', slide.bullets.length === 0); // no text -> photo uses the full width
       
       const img = document.getElementById('explanation-img');
       const vid = document.getElementById('explanation-vid');
@@ -897,6 +931,12 @@
     function handleCharacterError(img) {
       // Keep the onerror handler (do NOT null it): the same <img> is reused for later scenes.
       if (img.src.startsWith('data:')) return;
+      const rest = JSON.parse(img.dataset.fallbacks || '[]');
+      if (rest.length) { // try the next sprite in the fallback chain first
+        img.dataset.fallbacks = JSON.stringify(rest.slice(1));
+        img.src = rest[0];
+        return;
+      }
       const filename = decodeURIComponent(img.src.split('/').pop() || 'character sprite');
       const caption = (img.id === 'char-img-2' ? 'Secondary character sprite' : img.id === 'char-img-1' ? 'Main character sprite' : 'Family lineup sprite') + ' — expected in public/assets/';
       img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(

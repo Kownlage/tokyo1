@@ -400,7 +400,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_school_classroom',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'sleepy' },
+      character: { id: 'yui', emotion: 'tired' },
       text: 'Ugh, Zenkoshukai was the absolute worst... Sitting on that hard gym floor is so boring.'
     },
 
@@ -575,7 +575,7 @@ export const GAME_SCRIPT: {
       type: 'quiz',
       bg: 'bg_school_classroom',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'sleepy' },
+      character: { id: 'yui', emotion: 'tired' },
       text: "School's finally over for today! Phew, I'm exhausted!",
       quiz: {
         question: 'What do many elementary school students in Tokyo do right after school?',
@@ -630,7 +630,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_sato_entrance_night',
       speaker: 'Yui',
-      character: { id: 'yui', emotion: 'sleepy' },
+      character: { id: 'yui', emotion: 'tired' },
       text: "Finally made it home... It's already 10:00 PM! What a long day."
     },
     {
@@ -877,7 +877,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_office_night',
       speaker: 'Kenji',
-      character: { id: 'kenji', emotion: 'sleepy' },
+      character: { id: 'kenji', emotion: 'tired' },
       text: "It's already closing time, yet I'm nowhere near done... Nobody else around me is leaving either. Looks like I'm working [Zangyo] again tonight.",
       keywordPopup: {
         keyword: 'Zangyo',
@@ -1099,10 +1099,10 @@ export const GAME_SCRIPT: {
     {
       id: 'd2_25',
       type: 'dialogue',
-      bg: 'bg_tokyo_park_night',
+      bg: 'bg_dirty_street_night',
       speaker: 'Kenji',
-      character: { id: 'kenji', emotion: 'sleepy' },
-      text: "No choice... I don't have enough cash on me anyway, so I guess I'm spending the night at the park."
+      character: { id: 'kenji', emotion: 'hangover' },
+      text: "No choice... I don't have enough cash on me anyway, so I guess I'm spending the night on the street."
     },
     {
       id: 'd2_end',
@@ -1122,7 +1122,7 @@ export const GAME_SCRIPT: {
       type: 'dialogue',
       bg: 'bg_sato_entrance_morning',
       speaker: 'Sora',
-      character: { id: 'sora', emotion: 'sleepy' },
+      character: { id: 'sora', emotion: 'tired' },
       text: 'Ugh... I have an 8:50 AM lecture today. Time to catch the train to [campus].'
     },
     {

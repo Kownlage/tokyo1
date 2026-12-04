@@ -17,6 +17,10 @@ export const ASSETS = {
     izakaya: "/assets/bg_izakaya.png",
     shinjuku: "/assets/bg_shinjuku.png",
     parkNight: "/assets/bg_park_night.png",
+    jukuNight: "/assets/bg_juku_night.png",
+    trainInterior: "/assets/bg_train_interior.png",
+    universityCampus: "/assets/bg_university_campus.png",
+    dirtyStreetNight: "/assets/bg_dirty_street_night.png",
   },
 
   // 2. Character Sprites (Character cut-outs)
@@ -26,6 +30,7 @@ export const ASSETS = {
       happy: "/assets/sister_happy.png",
       panic: "/assets/sister_panic.png",
       randoseru: "/assets/sister_randoseru.png",
+      tired: "/assets/sister_tired.png",
     },
     dad: {
       sleepy: "/assets/dad_sleepy.png",
@@ -33,12 +38,14 @@ export const ASSETS = {
       suit: "/assets/dad_suit.png",
       bow: "/assets/dad_bow.png",
       hangover: "/assets/dad_hangover.png",
+      tired: "/assets/dad_tired.png",
     },
     brother: {
       sleepy: "/assets/brother_sleepy.png",
       cool: "/assets/brother_cool.png",
       panic: "/assets/brother_panic.png",
       shy: "/assets/brother_shy.png",
+      tired: "/assets/brother_tired.png",
     },
     mochi: {
       happy: "/assets/mochi_happy.png",
@@ -83,9 +90,9 @@ export const ASSETS = {
     descSojiCleaning: "/assets/desc_soji_cleaning.jpg",
     revealKanjiDrill: "/assets/reveal_kanji_drill_real.jpg",
     popupJukuExam: "/assets/popup_juku_exam_real.jpg",
-    revealKidTrain: "/assets/reveal_kid_train_real.jpg",
-    popupJuku9pm: "/assets/popup_juku_9pm_real.jpg",
-    descJukuNight: "/assets/popup_juku_9pm_real.jpg",
+    revealKidTrain: "/assets/bg_train_interior.png",
+    popupJuku9pm: "/assets/bg_juku_night.png",
+    descJukuNight: "/assets/bg_juku_night.png",
   },
 
   // 5. Day 2: Salaryman Father Photos
@@ -118,7 +125,7 @@ export const ASSETS = {
   // 6. Day 3: University Brother Photos & Video
   day3: {
     descUniNoDorms: "/assets/desc_uni_no_dorms.jpg",
-    revealCommuterCampus: "/assets/desc_uni_no_dorms.jpg",
+    revealCommuterCampus: "/assets/bg_university_campus.png",
     descUniStemSchedule: "/assets/desc_uni_stem_schedule.jpg",
     popupUniversitySchedule: "/assets/desc_uni_stem_schedule.jpg",
     popupUniversityWorkload: "/assets/desc_uni_stem_schedule.jpg",
